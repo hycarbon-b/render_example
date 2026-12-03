@@ -41,9 +41,9 @@ LUCY_EXTRA = 0.35
 LUCY_CENTER = OPENING_CENTER + np.array([LUCY_EXTRA, -LUCY_EXTRA])
 PEDESTAL_HEIGHT = 0.06
 PEDESTAL_RADIUS = 1.05
-# Extra yaw past the camera-facing pose. -50 deg puts the torch on the viewer's
-# left and the open hand on the viewer's right, matching the reference gap.
-PHOTO_YAW_DEG = -50.0
+# Extra yaw past the camera-facing pose. -68 deg is the left turn that keeps
+# the torch on the viewer's left and the open hand out to the right.
+PHOTO_YAW_DEG = -68.0
 
 
 def camera_forward():
