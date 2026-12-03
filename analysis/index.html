@@ -11,10 +11,14 @@
 </head>
 <body>
   <h1>分析总览</h1>
-  <p>当前总体状态：场景用的 Lucy 雕塑网格已经从 Git LFS 下载到 <code>rendercomp/rendercomp/code/geometry/sculpture/Lucy_marmo_statuario.obj</code>。文件 307273740 字节，SHA-256 为 <code>9680117111261f9fb5f687dfce64766177c3d4ca5ffb8e2022ca8cf15dc3a9f3</code>，1402794 个顶点、2805572 个三角形，和 <code>scene.json</code> 一致。课程程序 <code>main.cpp</code> 仍只渲染空房间，还没有把这尊雕塑接进去。另一份 <code>meshes/large/lucy.obj</code> 仍是 108289229 字节的 LFS 指针。下一步是用 Blender 按场景相机把已有网格，包括这尊雕塑，渲出来。</p>
+  <p>当前总体状态：<code>rendercomp</code> 下没有 <code>.blend</code> 工程。说明文字点名的 <code>Lucy_RayTracer_Export/lucy_natural_optical_caustics.blend</code> 也不在目录里。现有的是 OBJ、带 <code>blender</code> 坐标的 JSON，以及 <code>algorithms/</code> 里的 Python。Lucy 雕塑网格已在 <code>geometry/sculpture/Lucy_marmo_statuario.obj</code>，307273740 字节、2805572 个三角形。课程 <code>main.cpp</code> 仍只渲染空房间。<code>meshes/large/lucy.obj</code> 仍是 LFS 指针。下一步若用 Blender 出图，只能从这些 OBJ 和 JSON 重新装配，不能打开一个现成工程。</p>
 
   <h2>各次分析</h2>
   <ul>
+    <li>
+      <p>2026-12-04 01:18（Asia/Shanghai） · <a href="20261204-0118-rendercomp-no-blend.html">rendercomp 里没有 Blender 工程</a> · 已完成</p>
+      <p>整个 <code>rendercomp</code> 和仓库里都是 0 个 <code>.blend</code>。<code>algorithms/README.md</code> 要打开的 <code>lucy_natural_optical_caustics.blend</code> 不在 <code>Lucy_RayTracer_Export/</code>。</p>
+    </li>
     <li>
       <p>2026-12-04 01:15（Asia/Shanghai） · <a href="20261204-0115-lucy-download.html">下载 Lucy 雕塑网格</a> · 已完成</p>
       <p><code>Lucy_marmo_statuario.obj</code> 已从 LFS 落到工作区，307273740 字节，2805572 个三角形，哈希与清单一致。<code>meshes/large/lucy.obj</code> 还没下载。</p>
