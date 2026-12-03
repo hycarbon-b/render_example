@@ -52,3 +52,5 @@ loaded_meshes 29
 rendered /workspace/samples/sample-001/render.png
 
 second pass: Cycles CPU 128 samples, 960x540, Time 00:58.42, wrote samples/sample-001/render.png and resaved sample-001.blend
+
+full frame: Cycles CPU 128 samples, 3840x2160, Time 15:00.58, bytes 13017740, sha256 a1839421633fca779dd7e2177b68afe1d278ae624674a59c6ead92ade62df808, path samples/sample-001/render-3840x2160.png

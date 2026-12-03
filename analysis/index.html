@@ -11,10 +11,14 @@
 </head>
 <body>
   <h1>分析总览</h1>
-  <p>当前总体状态：sample 001 已放在 <code>samples/sample-001/</code>。它用 <code>code/geometry/</code> 的 29 个 OBJ 和四份 JSON 在 Blender 4.0.2 里搭出房间，29 个包围盒与 <code>scene.json</code> 一致。960×540 的 Cycles 预览里，Lucy 站在转角，天花开口里是玻璃和水面。材质只用了记录里的底色和 Principled 标量，噪波、凹凸和焦散缓存没有重建。原来的 <code>.blend</code> 工程仍然不在 <code>rendercomp</code> 里。</p>
+  <p>当前总体状态：sample 001 在 <code>samples/sample-001/</code>。完整图是 <code>render-3840x2160.png</code>，宽高与 <code>camera.json</code> 的 3840×2160 一致，Cycles CPU 128 采样，用时 15:00.58。画面里 Lucy 在转角，天花开口是玻璃和水面。材质仍只用记录里的底色和 Principled 标量。960×540 那张是同一机位的预览。</p>
 
   <h2>各次分析</h2>
   <ul>
+    <li>
+      <p>2026-12-04 01:53（Asia/Shanghai） · <a href="20261204-0153-sample-001-full.html">sample 001 的完整分辨率渲染</a> · 已完成</p>
+      <p><code>render-3840x2160.png</code> 是 3840×2160、13017740 字节。同一机位，Lucy 在转角，天花开口是玻璃和水面。用时 15:00.58。</p>
+    </li>
     <li>
       <p>2026-12-04 01:24（Asia/Shanghai） · <a href="20261204-0124-sample-001.html">sample 001：用 OBJ 和 JSON 搭出的场景</a> · 已完成</p>
       <p>29 个网格按清单位置放进 <code>samples/sample-001/sample-001.blend</code>。960×540、128 采样的图里，Lucy 在转角，天花开口是玻璃和水面。</p>
