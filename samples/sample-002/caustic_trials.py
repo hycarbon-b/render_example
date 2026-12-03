@@ -1,6 +1,7 @@
 """Compare caustic recipes on the moved opening. Does not save the blend.
 
-C-mid-waves is the recipe build_caustics.py writes into the blend.
+C-mid-waves was the flat-glass recipe. build_caustics.py now writes the
+crossing glass slab from caustic_survey.py, X03.
 
   blender --background samples/sample-002/sample-002.blend --python samples/sample-002/caustic_trials.py
 
@@ -86,8 +87,24 @@ def write_water(height):
     mesh.update()
 
 
-def trace(self, fr, count, extra_wall):
-    """photon_cache.Tracer.frame, with the aperture on the moved opening."""
+def write_glass_bottom(height):
+    glass = bpy.data.objects["glass"]
+    mesh = glass.data
+    count = 113 * 113
+    coords = np.empty(len(mesh.vertices) * 3, np.float32)
+    mesh.vertices.foreach_get("co", coords)
+    coords = coords.reshape(-1, 3)
+    coords[:count, 2] = height.reshape(-1).astype(np.float32)
+    mesh.vertices.foreach_set("co", coords.reshape(-1))
+    mesh.update()
+
+
+def trace(self, fr, count, extra_wall, glass_top=None):
+    """photon_cache.Tracer.frame, with the aperture on the moved opening.
+
+    glass_top is an optional 113×113 world-Z field for the water–glass
+    interface. None keeps that interface flat at z = 4.028.
+    """
     import math
 
     from mathutils import Vector
@@ -123,8 +140,17 @@ def trace(self, fr, count, extra_wall):
     P = photon_cache.P
     for band, nw, ng, warm in [(1, 1.333, 1.505, 0.94), (0, 1.331, 1.488, 1.0), (2, 1.338, 1.538, 0.85)]:
         v, tr = self.bend(d, n, 1, nw)
-        q = start + v * ((4.028 - z) / v[:, 2])[:, None]
-        v, f = self.bend(v, np.array([[0, 0, 1]]), nw, ng)
+        if glass_top is None:
+            q = start + v * ((4.028 - z) / v[:, 2])[:, None]
+            normal = np.array([[0.0, 0.0, 1.0]])
+        else:
+            surf = np.full(len(start), 4.028)
+            q = start
+            normal = np.array([[0.0, 0.0, 1.0]])
+            for _ in range(3):
+                q = start + v * ((surf - z) / v[:, 2])[:, None]
+                surf, normal = self.surface(glass_top, q[:, :2] - CENTER)
+        v, f = self.bend(v, normal, nw, ng)
         tr *= f
         surf = np.full(len(q), 4.004)
         for _ in range(3):

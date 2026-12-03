@@ -1,11 +1,13 @@
-"""Caustics through the moved opening, with the mid-wave recipe.
+"""Caustics through a rippled glass slab, with a little of the water left in.
 
 Run with:
   blender --background samples/sample-002/sample-002.blend --python samples/sample-002/build_caustics.py
 
-The aperture is (-1.6, 1.6), the opening after the 0.40 m inset. Water keeps
-cycles up to 9 at gain 1.8. Dispersion is 5.5. Walls are blurred once. The
-form lights, including the G key, are restored after the trace.
+The aperture is (-1.6, 1.6). The glass bottom carries two crossing waves,
+0.38 m at 24 degrees and 0.62 m at 70 degrees, each 5 mm peak. The water-glass
+top carries the 0.38 m wave at 4 mm. Water keeps cycles up to 9 at gain 1.2.
+Dispersion is 7. The blur kernel center weight is 10. The form lights,
+including the G key, are restored after the trace.
 """
 
 import math
@@ -29,6 +31,7 @@ sys.path.insert(0, str(EXPORT / "algorithms"))
 import photon_cache  # noqa: E402
 from photon_cache import Tracer  # noqa: E402
 import caustic_trials  # noqa: E402
+import caustic_survey  # noqa: E402
 
 
 def reconnect_caustics():
@@ -55,7 +58,7 @@ def reconnect_caustics():
 
 
 scene = bpy.context.scene
-shaped = caustic_trials.longer_waves(caustic_trials.WATER, 9.0, 1.8)
+shaped = caustic_survey.water_for({"kind": "band", "cycles": 9.0, "gain": 1.2})
 caustic_trials.write_water(shaped)
 print(
     "WATER_PTP",
@@ -85,13 +88,27 @@ key.data.spot_size = 1.40
 key.data.spot_blend = 0.45
 key.data.shadow_soft_size = 0.02
 
-photon_cache.filt = caustic_trials.kernel(6.0)
+photon_cache.filt = caustic_trials.kernel(10.0)
 scene["Optical spot watts"] = 1000.0
-scene["Dispersion gain"] = 5.5
-print("TRACE_START watts 1000 dispersion 5.5 cycles 9 gain 1.8 center -1.6 1.6", flush=True)
+scene["Dispersion gain"] = 7.0
+print("TRACE_START watts 1000 dispersion 7 cycles 9 gain 1.2 cross glass center -1.6 1.6", flush=True)
 started = time.perf_counter()
 tracer = Tracer()
-rgb, _kept = caustic_trials.trace(tracer, 240, 768, 0)
+bottom = caustic_survey.relief_for(
+    {"kind": "cross", "wavelength": 0.38, "wavelength2": 0.62, "amp": 0.005, "angle": 24, "angle2": 70},
+    tracer.glass,
+)
+caustic_trials.write_glass_bottom(bottom)
+tracer.glass = bottom.astype(float)
+glass_top = caustic_survey.glass_top_for({"wavelength": 0.38, "amp": 0.004, "angle": 24})
+print(
+    "GLASS_BOTTOM_PTP",
+    round(float(bottom.max() - bottom.min()), 5),
+    "TOP_PTP",
+    round(float(glass_top.max() - glass_top.min()), 5),
+    flush=True,
+)
+rgb, _kept = caustic_trials.trace(tracer, 240, 768, 0, glass_top=glass_top)
 rgb = rgb[:, :, :3].astype(np.float32)
 print("TRACE_SECONDS", round(time.perf_counter() - started, 2), flush=True)
 arr = np.ones((rgb.shape[0], rgb.shape[1], 4), dtype=np.float32)

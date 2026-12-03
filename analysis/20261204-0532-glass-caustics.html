@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>玻璃不再是平面之后的 44 组焦散</title>
+  <style>
+    body { font-family: "Source Han Sans SC", "Noto Sans CJK SC", sans-serif; max-width: 72rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.65; color: #1c1c1c; }
+    h1 { font-size: 1.55rem; line-height: 1.3; }
+    h2 { font-size: 1.2rem; margin-top: 2rem; }
+    .meta { color: #444; }
+    code { font-family: ui-monospace, monospace; font-size: 0.92em; }
+    img { max-width: 100%; height: auto; background: #111; }
+    figcaption { font-size: 0.95rem; color: #333; }
+    a { color: #0b4f8a; }
+    table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+    th, td { border-bottom: 1px solid #ddd; text-align: left; padding: 0.25rem 0.4rem; vertical-align: top; }
+    th { font-weight: 600; }
+    .grid { display: grid; grid-template-columns: 1fr; gap: 1.2rem; }
+    .cell img { width: 100%; }
+  </style>
+</head>
+<body>
+  <p><a href="index.html">回到总览</a> · 上一份：<a href="20261204-0516-caustic-lines.html">焦散改成有芯的亮线</a></p>
+  <h1>玻璃不再是平面之后的 44 组焦散</h1>
+  <p class="meta">时间：2026-12-04 05:32（Asia/Shanghai） · 状态：已完成</p>
+
+  <p>要回答的是：参考图里那些又长又锐、边上只有一条薄彩虹的光，是不是必须来自一块不平的玻璃。位置和 G 的光比都没动。Lucy 中心仍是 (−1.25, 1.25)，偏航 −68°。主光仍是 140 W，在 (−2.117, 0.349, 3.55)。</p>
+
+  <h2>平面玻璃为什么做不出这个图案</h2>
+
+  <p>开口里的玻璃底面是 113×113 个点。读进追踪器之后，高低差只有 0.00045 m，也就是 0.45 mm。一块真正的平面只让每条光线偏一个固定的斯涅尔角，不会把光收成线。上一版墙上和地上的格子，全部来自水面那些各向同性的小波。水面原始高低差是 0.0214 m。空气到水的折射率差大约 0.33，玻璃到空气大约 0.5。最后一面的台阶更大，所以底面一旦有起伏，出射方向就由它决定。</p>
+
+  <p>焦散是光线相交、挤在一起的那张面。它碰到墙或地面，交线本来就是一条锐线，不是一块慢慢模糊的光斑。颜色是色散：不同波长的焦散错开一点，所以彩虹留在线边上。参考图里的彩边是这种错开，不是整条带子被涂成红、绿、蓝三块。</p>
+
+  <p>Upstill 在 1979 年的 <cite>Light caustics from rippling water</cite>（Proceedings of the Royal Society A, 365:95–104）里用两列交叉的平面波代表水面，并且用刻了正弦槽的玻璃片做出同样的焦散网。Berry 和 Upstill 在 1980 年的 <cite>Catastrophe optics</cite> 里也写到，起伏玻璃上的静止焦散网和水底那些会动的网是同一类图案。Atmospheric Optics 的 <cite>Rippled glass caustics</cite>（atoptics.org.uk/fz994.htm）用一只截面不均匀的苏打玻璃杯和一只平滑的铅晶杯对照：不均匀的截面把午后的阳光收成墙上的亮线，样子就是冻住的水池光斑。平滑的晶杯没有这层起伏，就没有那张网。烟灰缸的同心环、教堂天窗的长条波纹、水晶的小平面，是三种不同的厚度变化，会收出三种不同的线。</p>
+
+  <figure>
+    <img src="assets/20261204-0532-glass-caustics/reference.jpg" alt="参考图：天窗下的长条彩虹焦散，地面是交叉的亮网">
+    <figcaption>参考图。墙上是很多条斜向的长光，边缘带薄彩虹。地面是交叉的亮网，线芯白，两边很快暗下去。开口本身看不出是一块平板。</figcaption>
+  </figure>
+
+  <h2>44 组怎么追的</h2>
+
+  <p>三条路线分开跑，之后又补了四组两列交叉的玻璃。玻璃底面 14 组，编号 G01 到 G14：把原来 0.45 mm 的起伏放大，或者在底面上加教堂波纹、同心环、小平面。水面 12 组，编号 W01 到 W12：玻璃保持平面，只把水面拉长、改成定向波，或加大增益。上下两个界面 14 组，编号 T01 到 T14：上表面不再锁在 z = 4.028 的平面上，有的和底面同相，有的反相，有的把水面增益降到 0.25，让图案几乎只从玻璃出来。交叉 4 组，编号 X01 到 X04：底面同时有两列不同方向的波。</p>
+
+  <p>每组都打到开口中心 (−1.60, 1.60)。灯临时放在 (−1.60, 1.65, 5.85)，光斑 1.40 rad，过渡 0.45，缓存功率 1000 W，种子 514，448 个分层样本。模糊核的中心权重是 10，墙上不再额外模糊。色散按组改，从 5.5 到 18。一组大约 1.6 秒。工程在这 44 组里都没有保存。地面亮区占比是亮度超过非零像素 99 百分位四分之一的面积比例，越小表示线越集中。通道差是地面最亮一成里，每个像素最大通道减最小通道的平均。方向性用结构张量算，越接近 1 越像一组平行条纹。</p>
+
+  <figure>
+    <img src="assets/20261204-0532-glass-caustics/sheet.png" alt="44 组接收面缩略图，从左到右是地面、左墙、后墙">
+    <figcaption>44 组的接收面。每格从左到右是地面、左墙、后墙，按 99.5 百分位拉伸。顺序是 G、W、T、X。同心环是靶心，小平面是碎格，定向水面是整齐的白线，教堂玻璃和交叉玻璃是带色边的长条。</figcaption>
+  </figure>
+
+  <h2>哪几条路不像参考图</h2>
+
+  <p>同心环走不通。G06、G07、G13、T05、T12 的地面亮区占比在 0.172 到 0.384 之间，墙的方向性最高只有 0.175。光铺成一圈一圈的靶心，墙上没有长条。T12 把水面几乎拿掉、只留环，亮区占比 0.384，能量散得最开。</p>
+
+  <p>小平面也走不通。G08、G09、G14、T06、T13 的墙方向性在 0.269 到 0.511。图案是一块块碎格子，不是参考图里那种能顺着墙走很远的线。</p>
+
+  <p>玻璃仍是平面时，只改水面也缺少那条薄彩虹。W01 到 W03 把水面拉长，通道差只有 0.169 到 0.192，线是白的。W04 的墙方向性最高，0.873，亮区占比 0.081，可是通道差只有 0.666，房间里会是一组很齐的白线。W05 的亮区占比最低，0.045，通道差更低，0.304。W06 和 W12 的亮区占比是 0.255 和 0.390，波太长或太陡，线又摊开了。把原来 0.45 mm 的玻璃放大 8 倍（G01）只是让水面格子更锐，亮区占比 0.051，图案的种类没有变。</p>
+
+  <h2>接近参考图的是整块起伏的玻璃</h2>
+
+  <p>T07 让整块玻璃上下同相起伏 8 mm，水面增益降到 0.6，色散 8。墙方向性 0.823，亮区占比 0.056，通道差 1.378。接收面上是白芯、两边有色边的长条。放进 G 的房间、12 采样之后，墙上是几条平行的宽光幕，地面是斜格。比上一版的封闭小格更像参考图，方向却太齐，条数也太少。</p>
+
+  <p>T11 把水面增益降到 0.25，只留教堂底面，色散 10。墙方向性 0.861，通道差 2.122。颜色拆成红、绿、蓝三根，线是霓虹，不是参考图里贴在白芯边上的薄彩虹。T08 把同相起伏加到 12 mm，墙方向性 0.789，通道差 1.857，条纹更宽。</p>
+
+  <p>X02 在底面放两列波，0.42 m 朝 18°、0.58 m 朝 78°，振幅各 6 mm，水面增益 0.3，色散 9。亮区占比 0.055，地面方向性 0.826，通道差 0.974。地面是交叉网，墙上仍偏平行。12 采样的房间里，地面格子清楚，墙是两三条宽幕，色边留在边上。</p>
+
+  <p>X03 是这 44 组里最接近参考图的一张。底面两列波是 0.38 m 朝 24°、0.62 m 朝 70°，振幅各 5 mm。上表面只带 0.38 m 那一列，振幅 4 mm。水面保留到 9 个周期，增益 1.2，色散 7。墙方向性降到 0.547，亮区占比 0.053，通道差 1.245，地面方向性 0.573，地面 99 百分位 5.50。方向性变低，是因为线开始分叉，不再是一组平行帘。12 采样的房间里，墙光会弯、会分叉，地面是交叉的亮网，彩虹贴在线边上。朝向镜头的脸仍在阴影里，火炬一侧仍是亮的。</p>
+
+  <figure>
+    <img src="assets/20261204-0532-glass-caustics/room-t07.png" alt="T07 放进房间：几条平行的宽光幕">
+    <figcaption>T07，960×720，12 采样。整块玻璃同相起伏。墙光平行，地面是斜格。噪点来自 12 采样，不是焦散本身。</figcaption>
+  </figure>
+  <figure>
+    <img src="assets/20261204-0532-glass-caustics/room-x02.png" alt="X02 放进房间：地面交叉，墙上仍是宽幕">
+    <figcaption>X02，同样 12 采样。地面交叉更清楚。墙上仍是少数几条宽幕，色边比 T07 更分开。</figcaption>
+  </figure>
+  <figure>
+    <img src="assets/20261204-0532-glass-caustics/room-x03-12.png" alt="X03 的 12 采样：墙光分叉，地面是交叉网">
+    <figcaption>X03，12 采样。墙光分叉、弯曲，地面是交叉网。这一张用来和上面两张比图案，正式核对用的是下面 32 采样的图。</figcaption>
+  </figure>
+
+  <h2>写入工程的是 X03</h2>
+
+  <p>X03 用 768 个分层样本重追了一次，写入 <code>samples/sample-002/sample-002.blend</code> 和 <code>samples/sample-002/cache/irradiance_0240.exr</code>。追踪 7.34 秒。图集 768×616，非零像素 115563。三通道最大值 18.405、20.792、12.743，平均值 0.084、0.078、0.070。水面高低差从 0.0214 m 变成 0.0237 m。玻璃底面高低差 0.02033 m，上表面那列波的高低差 0.008 m。上表面的波只加在追踪里，因为原来的水与玻璃交界是锁死的平面 z = 4.028。底面写进了 <code>glass</code> 网格的前 113×113 个顶点。四个材质的自发光重新接上缓存权重。追完主光放回 G，相机放回 (3.0625, −2.7839, 1.8375)，偏航 136.11°，俯仰 −5°，滚转 1.40°，焦距 27.26 mm。</p>
+
+  <p>核对图是 <code>samples/sample-002/render-caustic.png</code>，960×720，32 采样，Blender 打印 <code>Time: 01:19.75</code>。画面下方一块地面平均亮度 121.8、99 百分位 213。画面左侧墙一块平均 67.5、99 百分位 171。雕像身体一块平均 93.3、99 百分位 195。身体没有被焦散照成一块白板，朝向镜头的脸仍在阴影里。</p>
+
+  <figure>
+    <img src="assets/20261204-0532-glass-caustics/room-x03-32.png" alt="X03 写入工程后的 32 采样核对图">
+    <figcaption>写入工程之后的 X03，32 采样。墙光分叉，地面是交叉的亮网，色边贴在线上。火炬一侧亮，朝向镜头的脸在阴影里。颗粒是 32 采样留下的。</figcaption>
+  </figure>
+
+  <h2>结论</h2>
+
+  <p>平面玻璃解释不了参考图。0.45 mm 的底面几乎不改变出射方向，图案只能是水面的小格子。同心环和小平面会把光收成靶心和碎格。玻璃保持平面、只拉水面，线可以很锐，但颜色出不来。整块玻璃带上两列交叉的长波，再留一点水面，线才会分叉，彩虹才会留在边上。44 组里选了 X03。它依赖的前提是：缓存仍是第 240 帧、三波长、开口中心 (−1.60, 1.60)，造型光仍是 G。参考图里的条纹更多、更细，并且从开口向外散开。我们用的仍是两列正弦，不是一块真正不规则的教堂玻璃。Lucy 在追踪里仍是 40×40×72 的体素。姿态也还是 −68°，不是参考图里更正面的站法。这些都还没改。</p>
+
+  <h2>44 组接收面</h2>
+
+  <p>下面每张图都是地面、左墙、后墙拼在一起。打不开图时，说明里的五个数字仍然可以复核。脚本是 <code>samples/sample-002/caustic_survey.py</code>，这 44 组的原始接收面和统计在跑实验时写在 <code>/tmp/caustic-survey/</code>，页面用的是复制进 <code>analysis/assets/20261204-0532-glass-caustics/</code> 的图。</p>
+
+  <div class="grid">
+<figure class="cell"><img src="assets/20261204-0532-glass-caustics/G01-scale8.png" alt="G01-scale8"><figcaption><strong>G01-scale8</strong>。原玻璃 0.45 mm 的起伏放大 8 倍，水面仍是 9 个周期。墙的方向性 0.527，地面亮区占比 0.051，最亮一成的通道差 0.704，地面方向性 0.053，地面 99 百分位 5.01。</figcaption></figure>
+<figure class="cell"><img src="assets/20261204-0532-glass-caustics/G02-scale20.png" alt="G02-scale20"><figcaption><strong>G02-scale20</strong>。同一块玻璃放大 20 倍。墙的方向性 0.315，地面亮区占比 0.064，最亮一成的通道差 1.388，地面方向性 0.079，地面 99 百分位 5.57。</figcaption></figure>
+<figure class="cell"><img src="assets/20261204-0532-glass-caustics/G03-cath-4mm.png" alt="G03-cath-4mm"><figcaption><strong>G03-cath-4mm</strong>。底面加教堂波纹，波长 0.45 m，振幅 4 mm。墙的方向性 0.340，地面亮区占比 0.060，最亮一成的通道差 1.209，地面方向性 0.147，地面 99 百分位 5.45。</figcaption></figure>
+<figure class="cell"><img src="assets/20261204-0532-glass-caustics/G04-cath-6mm.png" alt="G04-cath-6mm"><figcaption><strong>G04-cath-6mm</strong>。教堂波纹更密，波长 0.28 m，振幅 6 mm。墙的方向性 0.421，地面亮区占比 0.119，最亮一成的通道差 1.806，地面方向性 0.166，地面 99 百分位 4.71。</figcaption></figure>
+<figure class="cell"><img src="assets/20261204-0532-glass-caustics/G05-cath-fine.png" alt="G05-cath-fine"><figcaption><strong>G05-cath-fine</strong>。更细的教堂波纹，波长 0.16 m，振幅 3 mm。墙的方向性 0.230，地面亮区占比 0.126，最亮一成的通道差 1.483，地面方向性 0.307，地面 99 百分位 4.14。</figcaption></figure>
+<figure class="cell"><img src="assets/20261204-0532-glass-caustics/G06-ash-4mm.png" alt="G06-ash-4mm"><figcaption><strong>G06-ash-4mm</strong>。底面是同心环，波长 0.14 m，振幅 4 mm。墙的方向性 0.175，地面亮区占比 0.180，最亮一成的通道差 1.137，地面方向性 0.130，地面 99 百分位 2.96。</figcaption></figure>
+<figure class="cell"><img src="assets/20261204-0532-glass-caustics/G07-ash-8mm.png" alt="G07-ash-8mm"><figcaption><strong>G07-ash-8mm</strong>。更大的同心环，波长 0.24 m，振幅 8 mm。墙的方向性 0.175，地面亮区占比 0.177，最亮一成的通道差 1.436，地面方向性 0.110，地面 99 百分位 3.24。</figcaption></figure>
+<figure class="cell"><img src="assets/20261204-0532-glass-caustics/G08-facet6.png" alt="G08-facet6"><figcaption><strong>G08-facet6</strong>。底面分成 8 乘 8 块小平面，振幅 6 mm。墙的方向性 0.435，地面亮区占比 0.087，最亮一成的通道差 0.973，地面方向性 0.116，地面 99 百分位 4.36。</figcaption></figure>
+<figure class="cell"><img src="assets/20261204-0532-glass-caustics/G09-facet14.png" alt="G09-facet14"><figcaption><strong>G09-facet14</strong>。14 乘 14 块小平面，振幅 5 mm。墙的方向性 0.511，地面亮区占比 0.109，最亮一成的通道差 1.064，地面方向性 0.086，地面 99 百分位 4.01。</figcaption></figure>
+<figure class="cell"><img src="assets/20261204-0532-glass-caustics/G10-cath-stretch.png" alt="G10-cath-stretch"><figcaption><strong>G10-cath-stretch</strong>。水面沿 30° 拉长 2.5 倍，玻璃是教堂波纹，色散 8。墙的方向性 0.668，地面亮区占比 0.057，最亮一成的通道差 1.254，地面方向性 0.346，地面 99 百分位 5.38。</figcaption></figure>
+<figure class="cell"><img src="assets/20261204-0532-glass-caustics/G11-scale20-disp12.png" alt="G11-scale20-disp12"><figcaption><strong>G11-scale20-disp12</strong>。放大 20 倍，色散提到 12。墙的方向性 0.368，地面亮区占比 0.072，最亮一成的通道差 1.857，地面方向性 0.067，地面 99 百分位 5.79。</figcaption></figure>
+<figure class="cell"><img src="assets/20261204-0532-glass-caustics/G12-cath-disp12.png" alt="G12-cath-disp12"><figcaption><strong>G12-cath-disp12</strong>。教堂波纹波长 0.36 m、振幅 6 mm，色散 12。墙的方向性 0.479，地面亮区占比 0.089，最亮一成的通道差 2.132，地面方向性 0.163，地面 99 百分位 5.59。</figcaption></figure>
+<figure class="cell"><img src="assets/20261204-0532-glass-caustics/G13-ash-disp10.png" alt="G13-ash-disp10"><figcaption><strong>G13-ash-disp10</strong>。同心环，色散 10。墙的方向性 0.101，地面亮区占比 0.199，最亮一成的通道差 1.458，地面方向性 0.035，地面 99 百分位 2.97。</figcaption></figure>
+<figure class="cell"><img src="assets/20261204-0532-glass-caustics/G14-facet-disp10.png" alt="G14-facet-disp10"><figcaption><strong>G14-facet-disp10</strong>。10 乘 10 块小平面，色散 10。墙的方向性 0.417，地面亮区占比 0.103，最亮一成的通道差 1.465，地面方向性 0.084，地面 99 百分位 4.28。</figcaption></figure>
+<figure class="cell"><img src="assets/20261204-0532-glass-caustics/W01-stretch3.png" alt="W01-stretch3"><figcaption><strong>W01-stretch3</strong>。玻璃保持平面，水面沿 20° 拉长 3 倍。墙的方向性 0.519，地面亮区占比 0.201，最亮一成的通道差 0.169，地面方向性 0.825，地面 99 百分位 2.12。</figcaption></figure>
+<figure class="cell"><img src="assets/20261204-0532-glass-caustics/W02-stretch4.png" alt="W02-stretch4"><figcaption><strong>W02-stretch4</strong>。水面沿 35° 拉长 4 倍。墙的方向性 0.216，地面亮区占比 0.134，最亮一成的通道差 0.184，地面方向性 0.892，地面 99 百分位 2.53。</figcaption></figure>
+<figure class="cell"><img src="assets/20261204-0532-glass-caustics/W03-stretch25.png" alt="W03-stretch25"><figcaption><strong>W03-stretch25</strong>。水面沿 70° 拉长 2.5 倍。墙的方向性 0.510，地面亮区占比 0.166，最亮一成的通道差 0.192，地面方向性 0.767，地面 99 百分位 2.32。</figcaption></figure>
+<figure class="cell"><img src="assets/20261204-0532-glass-caustics/W04-dir-short.png" alt="W04-dir-short"><figcaption><strong>W04-dir-short</strong>。水面上加一列 0.22 m 的定向波，振幅 4 mm。墙的方向性 0.873，地面亮区占比 0.081，最亮一成的通道差 0.666，地面方向性 0.877，地面 99 百分位 3.80。</figcaption></figure>
+<figure class="cell"><img src="assets/20261204-0532-glass-caustics/W05-dir-cross.png" alt="W05-dir-cross"><figcaption><strong>W05-dir-cross</strong>。水面两列波，0.30 m 与 0.46 m，玻璃仍平。墙的方向性 0.821，地面亮区占比 0.045，最亮一成的通道差 0.304，地面方向性 0.867，地面 99 百分位 4.48。</figcaption></figure>
+<figure class="cell"><img src="assets/20261204-0532-glass-caustics/W06-dir-long.png" alt="W06-dir-long"><figcaption><strong>W06-dir-long</strong>。一列 0.55 m 的长波，振幅 10 mm。墙的方向性 0.081，地面亮区占比 0.255，最亮一成的通道差 0.162，地面方向性 0.741，地面 99 百分位 1.82。</figcaption></figure>
+<figure class="cell"><img src="assets/20261204-0532-glass-caustics/W07-stretch-disp12.png" alt="W07-stretch-disp12"><figcaption><strong>W07-stretch-disp12</strong>。拉长 3 倍的水面，色散 12。墙的方向性 0.561，地面亮区占比 0.119，最亮一成的通道差 0.278，地面方向性 0.837，地面 99 百分位 2.71。</figcaption></figure>
+<figure class="cell"><img src="assets/20261204-0532-glass-caustics/W08-stretch-disp18.png" alt="W08-stretch-disp18"><figcaption><strong>W08-stretch-disp18</strong>。同一块拉长的水面，色散 18。墙的方向性 0.612，地面亮区占比 0.104，最亮一成的通道差 0.391，地面方向性 0.805，地面 99 百分位 2.90。</figcaption></figure>
+<figure class="cell"><img src="assets/20261204-0532-glass-caustics/W09-long-disp14.png" alt="W09-long-disp14"><figcaption><strong>W09-long-disp14</strong>。长波水面，色散 14。墙的方向性 0.519，地面亮区占比 0.195，最亮一成的通道差 0.280，地面方向性 0.785，地面 99 百分位 2.17。</figcaption></figure>
+<figure class="cell"><img src="assets/20261204-0532-glass-caustics/W10-gain32.png" alt="W10-gain32"><figcaption><strong>W10-gain32</strong>。水面增益 3.2，玻璃平。墙的方向性 0.525，地面亮区占比 0.083，最亮一成的通道差 0.914，地面方向性 0.059，地面 99 百分位 4.84。</figcaption></figure>
+<figure class="cell"><img src="assets/20261204-0532-glass-caustics/W11-gain45.png" alt="W11-gain45"><figcaption><strong>W11-gain45</strong>。增益 4.5，周期上限降到 7。墙的方向性 0.298，地面亮区占比 0.075，最亮一成的通道差 0.951，地面方向性 0.098，地面 99 百分位 4.97。</figcaption></figure>
+<figure class="cell"><img src="assets/20261204-0532-glass-caustics/W12-dir-steep.png" alt="W12-dir-steep"><figcaption><strong>W12-dir-steep</strong>。0.18 m 的陡波，振幅 7 mm，方向 40°。墙的方向性 0.572，地面亮区占比 0.390，最亮一成的通道差 0.759，地面方向性 0.689，地面 99 百分位 1.63。</figcaption></figure>
+<figure class="cell"><img src="assets/20261204-0532-glass-caustics/T01-top2.png" alt="T01-top2"><figcaption><strong>T01-top2</strong>。只让玻璃上表面起伏 2 mm。墙的方向性 0.490，地面亮区占比 0.059，最亮一成的通道差 0.780，地面方向性 0.079，地面 99 百分位 4.62。</figcaption></figure>
+<figure class="cell"><img src="assets/20261204-0532-glass-caustics/T02-top5.png" alt="T02-top5"><figcaption><strong>T02-top5</strong>。上表面振幅 5 mm。墙的方向性 0.367，地面亮区占比 0.069，最亮一成的通道差 1.617，地面方向性 0.051，地面 99 百分位 5.63。</figcaption></figure>
+<figure class="cell"><img src="assets/20261204-0532-glass-caustics/T03-both.png" alt="T03-both"><figcaption><strong>T03-both</strong>。底面教堂波纹，上表面同一波长但相位不同。墙的方向性 0.431，地面亮区占比 0.074，最亮一成的通道差 1.868，地面方向性 0.093，地面 99 百分位 5.85。</figcaption></figure>
+<figure class="cell"><img src="assets/20261204-0532-glass-caustics/T04-lens.png" alt="T04-lens"><figcaption><strong>T04-lens</strong>。上下反相，厚度像一块柱透镜。墙的方向性 0.443，地面亮区占比 0.088，最亮一成的通道差 2.006，地面方向性 0.156，地面 99 百分位 5.44。</figcaption></figure>
+<figure class="cell"><img src="assets/20261204-0532-glass-caustics/T05-ash-top.png" alt="T05-ash-top"><figcaption><strong>T05-ash-top</strong>。底面同心环，上表面再加一列波。墙的方向性 0.162，地面亮区占比 0.172，最亮一成的通道差 1.408，地面方向性 0.061，地面 99 百分位 3.15。</figcaption></figure>
+<figure class="cell"><img src="assets/20261204-0532-glass-caustics/T06-facet-top.png" alt="T06-facet-top"><figcaption><strong>T06-facet-top</strong>。底面小平面，上表面一列波。墙的方向性 0.394，地面亮区占比 0.103，最亮一成的通道差 1.382，地面方向性 0.104，地面 99 百分位 4.46。</figcaption></figure>
+<figure class="cell"><img src="assets/20261204-0532-glass-caustics/T07-slab8.png" alt="T07-slab8"><figcaption><strong>T07-slab8</strong>。整块玻璃上下同相起伏 8 mm，水面增益 0.6，色散 8。墙的方向性 0.823，地面亮区占比 0.056，最亮一成的通道差 1.378，地面方向性 0.758，地面 99 百分位 5.41。</figcaption></figure>
+<figure class="cell"><img src="assets/20261204-0532-glass-caustics/T08-slab12.png" alt="T08-slab12"><figcaption><strong>T08-slab12</strong>。同相起伏 12 mm，水面增益 0.4，色散 10。墙的方向性 0.789，地面亮区占比 0.114，最亮一成的通道差 1.857，地面方向性 0.676，地面 99 百分位 4.47。</figcaption></figure>
+<figure class="cell"><img src="assets/20261204-0532-glass-caustics/T09-slab-finewater.png" alt="T09-slab-finewater"><figcaption><strong>T09-slab-finewater</strong>。玻璃同相长波，水面放到 12 个周期。墙的方向性 0.155，地面亮区占比 0.065，最亮一成的通道差 1.407，地面方向性 0.126，地面 99 百分位 5.28。</figcaption></figure>
+<figure class="cell"><img src="assets/20261204-0532-glass-caustics/T10-slab-stretch.png" alt="T10-slab-stretch"><figcaption><strong>T10-slab-stretch</strong>。水面拉长，玻璃同相 9 mm，色散 12。墙的方向性 0.563，地面亮区占比 0.166，最亮一成的通道差 0.716，地面方向性 0.623，地面 99 百分位 2.59。</figcaption></figure>
+<figure class="cell"><img src="assets/20261204-0532-glass-caustics/T11-glass-only-cath.png" alt="T11-glass-only-cath"><figcaption><strong>T11-glass-only-cath</strong>。水面增益只留 0.25，图案主要来自教堂底面，色散 10。墙的方向性 0.861，地面亮区占比 0.110，最亮一成的通道差 2.122，地面方向性 0.808，地面 99 百分位 5.08。</figcaption></figure>
+<figure class="cell"><img src="assets/20261204-0532-glass-caustics/T12-glass-only-ash.png" alt="T12-glass-only-ash"><figcaption><strong>T12-glass-only-ash</strong>。水面几乎去掉，只留同心环。墙的方向性 0.163，地面亮区占比 0.384，最亮一成的通道差 0.985，地面方向性 0.082，地面 99 百分位 1.77。</figcaption></figure>
+<figure class="cell"><img src="assets/20261204-0532-glass-caustics/T13-glass-only-facet.png" alt="T13-glass-only-facet"><figcaption><strong>T13-glass-only-facet</strong>。水面几乎去掉，只留小平面。墙的方向性 0.269，地面亮区占比 0.249，最亮一成的通道差 0.868，地面方向性 0.035，地面 99 百分位 2.45。</figcaption></figure>
+<figure class="cell"><img src="assets/20261204-0532-glass-caustics/T14-mixed.png" alt="T14-mixed"><figcaption><strong>T14-mixed</strong>。拉长的水面，加上教堂底面和一列较小的上表面波。墙的方向性 0.606，地面亮区占比 0.058，最亮一成的通道差 1.326，地面方向性 0.400，地面 99 百分位 5.33。</figcaption></figure>
+<figure class="cell"><img src="assets/20261204-0532-glass-caustics/X01-cross-d6.png" alt="X01-cross-d6"><figcaption><strong>X01-cross-d6</strong>。两列交叉波，0.42 m 与 0.58 m，水面增益 0.3，色散 6。墙的方向性 0.686，地面亮区占比 0.056，最亮一成的通道差 0.723，地面方向性 0.838，地面 99 百分位 4.30。</figcaption></figure>
+<figure class="cell"><img src="assets/20261204-0532-glass-caustics/X02-cross-d9.png" alt="X02-cross-d9"><figcaption><strong>X02-cross-d9</strong>。同一块交叉玻璃，色散提到 9。墙的方向性 0.708，地面亮区占比 0.055，最亮一成的通道差 0.974，地面方向性 0.826，地面 99 百分位 4.67。</figcaption></figure>
+<figure class="cell"><img src="assets/20261204-0532-glass-caustics/X03-cross-water.png" alt="X03-cross-water"><figcaption><strong>X03-cross-water</strong>。两列波 0.38 m / 24° 与 0.62 m / 70°，振幅各 5 mm，水面增益 1.2，色散 7。写入工程的是这一组。墙的方向性 0.547，地面亮区占比 0.053，最亮一成的通道差 1.245，地面方向性 0.573，地面 99 百分位 5.50。</figcaption></figure>
+<figure class="cell"><img src="assets/20261204-0532-glass-caustics/X04-cross-fine.png" alt="X04-cross-fine"><figcaption><strong>X04-cross-fine</strong>。更密的交叉，0.22 m 与 0.34 m，振幅 4 mm。墙的方向性 0.573，地面亮区占比 0.092，最亮一成的通道差 1.531，地面方向性 0.348，地面 99 百分位 5.00。</figcaption></figure>
+  </div>
+</body>
+</html>
