@@ -1,14 +1,11 @@
-"""Sharper caustics for the sample 002 look.
+"""Caustics through the moved opening, with the mid-wave recipe.
 
 Run with:
   blender --background samples/sample-002/sample-002.blend --python samples/sample-002/build_caustics.py
 
-The direct key stays under the glass and lights the upper body. The photon
-cache is traced from a separate overhead pose, then the key is put back.
-Water height keeps waves longer than about half a metre and amplifies them,
-so the folds are sharp streaks instead of the dense web from the 30 cm ripples.
-Dispersion gain is 2.6, not 14, so each streak keeps a single core and a fringe.
-Cache watts are 1000 so that core stays bright and the shoulder can still fade.
+The aperture is (-1.6, 1.6), the opening after the 0.40 m inset. Water keeps
+cycles up to 9 at gain 1.8. Dispersion is 5.5. Walls are blurred once. The
+form lights, including the G key, are restored after the trace.
 """
 
 import math
@@ -26,79 +23,12 @@ EXPORT = ROOT / "rendercomp/rendercomp/Lucy_RayTracer_Export"
 OUT = ROOT / "samples/sample-002"
 CACHE = OUT / "cache"
 CACHE.mkdir(parents=True, exist_ok=True)
+sys.path.insert(0, str(OUT))
 sys.path.insert(0, str(EXPORT / "algorithms"))
 
 import photon_cache  # noqa: E402
 from photon_cache import Tracer  # noqa: E402
-
-_surface = Tracer.surface
-
-
-def surface(self, height, xy):
-    # The baked OBJ is already world Z. photon_cache adds 4.016 for a local mesh.
-    return _surface(self, height - 4.016, xy)
-
-
-Tracer.surface = surface
-
-
-def filt(a):
-    # One light pass. The tracer calls this more than once; 1-6-1 stays sharp.
-    for axis in range(a.ndim):
-        pad = [(0, 0)] * a.ndim
-        pad[axis] = (1, 1)
-        padded = np.pad(a, pad, mode="edge")
-        left = np.take(padded, range(a.shape[axis]), axis=axis)
-        right = np.take(padded, range(2, a.shape[axis] + 2), axis=axis)
-        a = (left + 6 * a + right) / 8
-    return a
-
-
-photon_cache.filt = filt
-
-
-def longer_waves(height, max_cycles=3.2, gain=10.0):
-    field = np.fft.rfft2(height - height.mean())
-    ky = np.fft.fftfreq(height.shape[0]) * height.shape[0]
-    kx = np.fft.rfftfreq(height.shape[1]) * height.shape[1]
-    cycles_y, cycles_x = np.meshgrid(ky, kx, indexing="ij")
-    field = np.where(np.hypot(cycles_y, cycles_x) <= max_cycles, field, 0)
-    shaped = height.mean() + np.fft.irfft2(field, s=height.shape) * gain
-    return shaped.astype(np.float32)
-
-
-def original_water_top():
-    # Read the baked OBJ, not the mesh already stored in the blend. A second
-    # run must not low-pass an already amplified surface.
-    count = 113 * 113
-    heights = []
-    obj_path = ROOT / "rendercomp/rendercomp/code/geometry/optics/Water.obj"
-    with obj_path.open() as handle:
-        for line in handle:
-            if line.startswith("v "):
-                heights.append(float(line.split()[3]))
-    return np.array(heights[-count:], dtype=np.float64).reshape(113, 113)
-
-
-def reshape_water():
-    water = bpy.data.objects["Water"]
-    mesh = water.data
-    count = 113 * 113
-    coords = np.empty(len(mesh.vertices) * 3, np.float32)
-    mesh.vertices.foreach_get("co", coords)
-    coords = coords.reshape(-1, 3)
-    top = original_water_top()
-    shaped = longer_waves(top, max_cycles=4.4, gain=5.5)
-    print(
-        "WATER_PTP",
-        round(float(top.max() - top.min()), 4),
-        "->",
-        round(float(shaped.max() - shaped.min()), 4),
-        flush=True,
-    )
-    coords[-count:, 2] = shaped.reshape(-1).astype(np.float32)
-    mesh.vertices.foreach_set("co", coords.reshape(-1))
-    mesh.update()
+import caustic_trials  # noqa: E402
 
 
 def reconnect_caustics():
@@ -125,7 +55,15 @@ def reconnect_caustics():
 
 
 scene = bpy.context.scene
-reshape_water()
+shaped = caustic_trials.longer_waves(caustic_trials.WATER, 9.0, 1.8)
+caustic_trials.write_water(shaped)
+print(
+    "WATER_PTP",
+    round(float(caustic_trials.WATER.max() - caustic_trials.WATER.min()), 4),
+    "->",
+    round(float(shaped.max() - shaped.min()), 4),
+    flush=True,
+)
 
 key = bpy.data.objects["Spot"]
 direct = {
@@ -138,36 +76,49 @@ direct = {
     "color": tuple(key.data.color),
 }
 
-# Overhead pose for the cache only. The pool is the 2 m opening above the corner.
-key.location = (-2.00, 2.05, 5.85)
-overhead_aim = Vector((-2.00, 1.70, 0.20)) - key.location
+# Overhead pose for the cache only. The pool is the inset opening.
+key.location = (-1.60, 1.65, 5.85)
+overhead_aim = Vector((-1.60, 1.25, 0.25)) - key.location
 key.rotation_euler = overhead_aim.to_track_quat("-Z", "Y").to_euler()
 key.data.energy = 896.0
-key.data.spot_size = 1.25
-key.data.spot_blend = 0.62
+key.data.spot_size = 1.40
+key.data.spot_blend = 0.45
 key.data.shadow_soft_size = 0.02
 
+photon_cache.filt = caustic_trials.kernel(6.0)
 scene["Optical spot watts"] = 1000.0
-scene["Dispersion gain"] = 2.6
-print("TRACE_START watts 1000 dispersion 2.6 cycles 4.4 gain 5.5", flush=True)
+scene["Dispersion gain"] = 5.5
+print("TRACE_START watts 1000 dispersion 5.5 cycles 9 gain 1.8 center -1.6 1.6", flush=True)
 started = time.perf_counter()
 tracer = Tracer()
-timing = tracer.frame(240, count=768)
-print("TRACE_TIMING", timing, "seconds", round(time.perf_counter() - started, 2), flush=True)
-
-source = EXPORT / "algorithms" / "cache" / "irradiance_0240.exr"
+rgb, _kept = caustic_trials.trace(tracer, 240, 768, 0)
+rgb = rgb[:, :, :3].astype(np.float32)
+print("TRACE_SECONDS", round(time.perf_counter() - started, 2), flush=True)
+arr = np.ones((rgb.shape[0], rgb.shape[1], 4), dtype=np.float32)
+arr[:, :, :3] = rgb
 target = CACHE / "irradiance_0240.exr"
-shutil.copyfile(source, target)
+exr = bpy.data.images.new("caustic exr", rgb.shape[1], rgb.shape[0], alpha=False, float_buffer=True)
+exr.colorspace_settings.name = "Non-Color"
+exr.pixels.foreach_set(arr.ravel())
+exr.filepath_raw = str(target)
+_old = (
+    scene.render.image_settings.file_format,
+    scene.render.image_settings.color_depth,
+    scene.render.image_settings.color_mode,
+)
+scene.render.image_settings.file_format = "OPEN_EXR"
+scene.render.image_settings.color_depth = "16"
+scene.render.image_settings.color_mode = "RGB"
+exr.save_render(str(target), scene=scene)
+scene.render.image_settings.file_format = _old[0]
+scene.render.image_settings.color_depth = _old[1]
+scene.render.image_settings.color_mode = _old[2]
+bpy.data.images.remove(exr)
 shutil.rmtree(EXPORT / "algorithms" / "cache", ignore_errors=True)
-
-loaded = bpy.data.images.load(str(target))
-arr = np.empty(loaded.size[0] * loaded.size[1] * 4, dtype=np.float32)
-loaded.pixels.foreach_get(arr)
-rgb = arr.reshape(loaded.size[1], loaded.size[0], 4)[:, :, :3]
 print(
     "ATLAS",
-    loaded.size[0],
-    loaded.size[1],
+    rgb.shape[1],
+    rgb.shape[0],
     "max",
     [round(float(v), 6) for v in rgb.reshape(-1, 3).max(axis=0)],
     "mean",
@@ -180,18 +131,18 @@ if float(rgb.max()) <= 0:
     raise RuntimeError("caustic atlas is empty")
 
 atlas = bpy.data.images.get("Optical irradiance | animated atlas")
-if atlas is None or tuple(atlas.size) != tuple(loaded.size):
+if atlas is None or tuple(atlas.size) != (rgb.shape[1], rgb.shape[0]):
     if atlas is not None:
         bpy.data.images.remove(atlas)
     atlas = bpy.data.images.new(
         "Optical irradiance | animated atlas",
-        loaded.size[0],
-        loaded.size[1],
+        rgb.shape[1],
+        rgb.shape[0],
         alpha=False,
         float_buffer=True,
     )
 atlas.colorspace_settings.name = "Non-Color"
-atlas.pixels.foreach_set(arr)
+atlas.pixels.foreach_set(np.ascontiguousarray(arr, dtype=np.float32).ravel())
 atlas.pack()
 for image in list(bpy.data.images):
     if image != atlas and image.name.startswith("Optical irradiance"):
