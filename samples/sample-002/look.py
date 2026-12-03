@@ -50,7 +50,7 @@ for name, energy in (
 
 world = scene.world
 background = world.node_tree.nodes["Background"]
-background.inputs["Strength"].default_value = 0.022
+background.inputs["Strength"].default_value = 0.012
 
 scene.render.resolution_x = 960
 scene.render.resolution_y = 720

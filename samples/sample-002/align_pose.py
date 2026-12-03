@@ -184,8 +184,8 @@ def apply_camera_and_key(nose):
 def apply_form_lights():
     """Key, torch, and a wide fill from the same front-above direction.
 
-    The key edge is soft. The fill continues that light down the skirt so the
-    lower body stays darker without dropping into a hard shadow.
+    The key edge stays soft. The fill is only a low floor, so the skirt is
+    darker than the chest and the folds stay visible.
     """
     forward = camera_forward()
     front = Vector((-forward.x, -forward.y, 0.0)).normalized()
@@ -200,7 +200,7 @@ def apply_form_lights():
     key = bpy.data.objects["Spot"]
     key.location = key_pos
     key.rotation_euler = (chest - key_pos).to_track_quat("-Z", "Y").to_euler()
-    key.data.energy = 125.0
+    key.data.energy = 140.0
     key.data.spot_size = 0.90
     key.data.spot_blend = 0.85
     key.data.color = (1.16, 0.96, 0.78)
@@ -230,7 +230,7 @@ def apply_form_lights():
         bpy.context.scene.collection.objects.link(sky)
     sky.location = (-1.60, 1.60, 3.78)
     sky.rotation_euler = (0.0, 0.0, 0.0)
-    sky.data.energy = 16.0
+    sky.data.energy = 8.0
     sky.data.shape = "SQUARE"
     sky.data.size = 2.0
     sky.data.color = (1.14, 0.97, 0.82)
@@ -245,7 +245,7 @@ def apply_form_lights():
         bpy.context.scene.collection.objects.link(fill)
     fill.location = fill_pos
     fill.rotation_euler = (fill_aim - fill_pos).to_track_quat("-Z", "Y").to_euler()
-    fill.data.energy = 22.0
+    fill.data.energy = 8.0
     fill.data.shape = "SQUARE"
     fill.data.size = 2.2
     fill.data.color = (1.10, 0.96, 0.82)
@@ -258,7 +258,7 @@ def apply_form_lights():
         obj.data.energy = 0.0
         obj.hide_render = True
     background = bpy.context.scene.world.node_tree.nodes["Background"]
-    background.inputs["Strength"].default_value = 0.022
+    background.inputs["Strength"].default_value = 0.012
     print(
         "FORM_KEY",
         [round(v, 3) for v in key_pos],
