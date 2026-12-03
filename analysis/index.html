@@ -11,10 +11,14 @@
 </head>
 <body>
   <h1>分析总览</h1>
-  <p>当前总体状态：课程程序 <code>rendercomp/rendercomp/code/main.cpp</code> 已经在本机用 g++ 13.3.0 渲染完成。画面是 960×540 的空房间，天花开口下一束暖光照在转角的墙和地面上，用时 9.16053 秒。场景装配了 26 个建筑网格、332 个三角形，没有雕像。已提交的 <code>result.ppm</code> 与这次输出只差 2 个颜色通道、各 1 级。Lucy 雕塑文件仍是 Git LFS 指针，<code>sceneDefinition()</code> 也没有引用它或 <code>geometry/optics/</code> 里的玻璃和水面。下一步若要看到雕塑，需要先取得那份 LFS 网格，并把它接进场景。</p>
+  <p>当前总体状态：场景用的 Lucy 雕塑网格已经从 Git LFS 下载到 <code>rendercomp/rendercomp/code/geometry/sculpture/Lucy_marmo_statuario.obj</code>。文件 307273740 字节，SHA-256 为 <code>9680117111261f9fb5f687dfce64766177c3d4ca5ffb8e2022ca8cf15dc3a9f3</code>，1402794 个顶点、2805572 个三角形，和 <code>scene.json</code> 一致。课程程序 <code>main.cpp</code> 仍只渲染空房间，还没有把这尊雕塑接进去。另一份 <code>meshes/large/lucy.obj</code> 仍是 108289229 字节的 LFS 指针。下一步是用 Blender 按场景相机把已有网格，包括这尊雕塑，渲出来。</p>
 
   <h2>各次分析</h2>
   <ul>
+    <li>
+      <p>2026-12-04 01:15（Asia/Shanghai） · <a href="20261204-0115-lucy-download.html">下载 Lucy 雕塑网格</a> · 已完成</p>
+      <p><code>Lucy_marmo_statuario.obj</code> 已从 LFS 落到工作区，307273740 字节，2805572 个三角形，哈希与清单一致。<code>meshes/large/lucy.obj</code> 还没下载。</p>
+    </li>
     <li>
       <p>2026-12-04 01:08（Asia/Shanghai） · <a href="20261204-0108-rendercomp-render.html">渲染当前 rendercomp 课程场景</a> · 已完成</p>
       <p>当前 <code>main.cpp</code> 渲染出空房间的光锥，960×540，9.16053 秒，PPM 的 SHA-256 是 <code>4a71eb0d0a23102ce015996a1a47547f4eebd6692bc8bf1ee597ff14030283bd</code>。和仓库里的 <code>result.ppm</code> 有 2 个通道各差 1。</p>
