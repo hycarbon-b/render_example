@@ -42,7 +42,7 @@ align_pose.apply_opening_inset()
 for name, energy in (
     ("Level 0 | indirect ceiling wash", 0.0),
     ("Level 0 | north wall wash", 0.0),
-    ("Area", 18.0),
+    ("Area", 0.0),
 ):
     obj = bpy.data.objects[name]
     obj.data.energy = energy
@@ -50,7 +50,7 @@ for name, energy in (
 
 world = scene.world
 background = world.node_tree.nodes["Background"]
-background.inputs["Strength"].default_value = 0.030
+background.inputs["Strength"].default_value = 0.014
 
 scene.render.resolution_x = 960
 scene.render.resolution_y = 720

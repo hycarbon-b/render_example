@@ -176,27 +176,78 @@ def apply_camera_and_key(nose):
     camera.data.shift_x = 0.0
     camera.data.shift_y = 0.0
 
-    # Key stays under the glass, in front of the face, aimed at the upper chest.
+    apply_form_lights()
+    key = bpy.data.objects["Spot"]
+    return key.location.copy(), Vector((float(LUCY_CENTER[0]), float(LUCY_CENTER[1]), 2.20))
+
+
+def apply_form_lights():
+    """Two spots. The key lights the face and upper chest and dies on the chest.
+    The arm spot lights the torch. Neither is aimed at the skirt."""
+    forward = camera_forward()
     front = Vector((-forward.x, -forward.y, 0.0)).normalized()
-    chest_z = min(float(nose[2]) - 0.55, 3.15)
-    chest = Vector((
-        float(LUCY_CENTER[0]) + front.x * 0.05,
-        float(LUCY_CENTER[1]) + front.y * 0.05,
-        chest_z,
-    ))
-    key_pos = chest + front * 1.45 + Vector((0.0, 0.0, 0.85))
-    if key_pos.z > 3.72:
-        key_pos.z = 3.72
+    right = Vector(forward).cross(Vector((0.0, 0.0, 1.0)))
+    right.z = 0.0
+    right.normalize()
+    left = -right
+    center = Vector((float(LUCY_CENTER[0]), float(LUCY_CENTER[1]), 0.0))
+
+    key_pos = center + front * 0.78 + Vector((0.0, 0.0, 3.58))
+    chest = center + left * 0.04 + Vector((0.0, 0.0, 2.58))
     key = bpy.data.objects["Spot"]
     key.location = key_pos
     key.rotation_euler = (chest - key_pos).to_track_quat("-Z", "Y").to_euler()
-    key.data.energy = 720.0
-    key.data.spot_size = 0.55
-    key.data.spot_blend = 0.72
-    key.data.color = (1.25, 0.95, 0.71)
-    key.data.shadow_soft_size = 0.06
+    key.data.energy = 155.0
+    key.data.spot_size = 0.50
+    key.data.spot_blend = 0.50
+    key.data.color = (1.20, 0.95, 0.74)
+    key.data.shadow_soft_size = 0.07
     key.hide_render = False
-    return key_pos, chest
+
+    arm_pos = center + left * 0.85 + front * 0.05 + Vector((0.0, 0.0, 3.62))
+    arm_aim = center + left * 0.34 + Vector((0.0, 0.0, 2.78))
+    arm = bpy.data.objects.get("Spot arm")
+    if arm is None:
+        arm_data = bpy.data.lights.new("Spot arm", "SPOT")
+        arm = bpy.data.objects.new("Spot arm", arm_data)
+        bpy.context.scene.collection.objects.link(arm)
+    arm.location = arm_pos
+    arm.rotation_euler = (arm_aim - arm_pos).to_track_quat("-Z", "Y").to_euler()
+    arm.data.energy = 70.0
+    arm.data.spot_size = 0.32
+    arm.data.spot_blend = 0.50
+    arm.data.color = (1.30, 0.92, 0.64)
+    arm.data.shadow_soft_size = 0.06
+    arm.hide_render = False
+
+    sky = bpy.data.objects.get("Skylight form")
+    if sky is None:
+        sky_data = bpy.data.lights.new("Skylight form", "AREA")
+        sky = bpy.data.objects.new("Skylight form", sky_data)
+        bpy.context.scene.collection.objects.link(sky)
+    sky.location = (-1.60, 1.60, 3.78)
+    sky.rotation_euler = (0.0, 0.0, 0.0)
+    sky.data.energy = 8.0
+    sky.data.shape = "SQUARE"
+    sky.data.size = 1.6
+    sky.data.color = (1.12, 0.98, 0.84)
+    sky.hide_render = False
+
+    for name in ("Level 0 | indirect ceiling wash", "Level 0 | north wall wash", "Area"):
+        obj = bpy.data.objects.get(name)
+        if obj is None or obj.type != "LIGHT":
+            continue
+        obj.data.energy = 0.0
+        obj.hide_render = True
+    background = bpy.context.scene.world.node_tree.nodes["Background"]
+    background.inputs["Strength"].default_value = 0.014
+    print(
+        "FORM_KEY",
+        [round(v, 3) for v in key_pos],
+        "ARM",
+        [round(v, 3) for v in arm_pos],
+        flush=True,
+    )
 
 
 def refit_height():

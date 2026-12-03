@@ -222,14 +222,13 @@ scene.render.image_settings.color_mode = "RGB"
 preview_image.save_render(preview_path, scene=scene)
 print("PREVIEW", preview_path, "peak99.5", round(peak, 6), flush=True)
 
-# Form light: in front of the resized face, under the glass.
-key.location = (-0.543, -0.073, 3.123)
-direction = Vector((-1.250, 1.250, 2.050)) - key.location
-key.rotation_euler = direction.to_track_quat("-Z", "Y").to_euler()
-key.data.energy = 720.0
-key.data.spot_size = 0.55
-key.data.spot_blend = 0.72
-key.data.shadow_soft_size = 0.06
+# Put the form key back. The arm spot and the skylight area stay where they are.
+key.location = direct["location"]
+key.rotation_euler = direct["rotation"]
+key.data.energy = direct["energy"]
+key.data.spot_size = direct["spot_size"]
+key.data.spot_blend = direct["spot_blend"]
+key.data.shadow_soft_size = direct["shadow_soft_size"]
 key.data.color = direct["color"]
 key.hide_render = False
 
