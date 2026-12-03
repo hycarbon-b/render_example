@@ -1,0 +1,54 @@
+material Anodized grey aluminium: base=(0.105,0.115,0.120) rough=0.320 metal=0.650 trans=0.000 ior=1.500 emit=0.000
+object Skylight | recessed graphite reveal: verts=16 slots=1 bbox=(-3.000,1.000,3.999)-(-1.000,3.000,4.003) listed=(-3.000,1.000,3.999)-(-1.000,3.000,4.003)
+material ARCH | Satin Polished Concrete.001: base=(0.558,0.527,0.468) rough=0.500 metal=0.000 trans=0.000 ior=1.500 emit=0.000
+object floor: verts=8 slots=1 bbox=(-3.000,-3.000,-0.200)-(3.000,3.000,0.000) listed=(-3.000,-3.000,-0.200)-(3.000,3.000,0.000)
+material ARCH | Warm Architectural Concrete.002: base=(0.485,0.462,0.413) rough=0.500 metal=0.000 trans=0.000 ior=1.500 emit=0.000
+object back: verts=8 slots=1 bbox=(-3.200,3.000,0.000)-(3.200,3.200,4.000) listed=(-3.200,3.000,0.000)-(3.200,3.200,4.000)
+material ARCH | Warm Architectural Concrete.001: base=(0.485,0.462,0.413) rough=0.500 metal=0.000 trans=0.000 ior=1.500 emit=0.000
+object left: verts=8 slots=1 bbox=(-3.200,-3.000,0.000)-(-3.000,3.000,4.000) listed=(-3.200,-3.000,0.000)-(-3.000,3.000,4.000)
+material OPTICS | Pale Blue Water: base=(0.672,0.815,0.855) rough=0.004 metal=0.000 trans=1.000 ior=1.333 emit=0.000
+object Water: verts=13217 slots=1 bbox=(-3.000,1.000,4.028)-(-1.000,3.000,4.064) listed=(-3.000,1.000,4.028)-(-1.000,3.000,4.064)
+material OPTICS | Clear Glass: base=(1.000,1.000,1.000) rough=0.003 metal=0.000 trans=1.000 ior=1.500 emit=0.000
+material Water to glass | Scene: base=(1.000,1.000,1.000) rough=0.003 metal=0.000 trans=1.000 ior=1.125 emit=0.000
+object glass: verts=25538 slots=2 bbox=(-3.000,1.000,4.004)-(-1.000,3.000,4.028) listed=(-3.000,1.000,4.004)-(-1.000,3.000,4.028)
+material ARCH | Warm Concrete Ceiling: base=(0.376,0.356,0.314) rough=0.500 metal=0.000 trans=0.000 ior=1.500 emit=0.000
+object ceiling 2: verts=8 slots=1 bbox=(-1.000,1.000,4.000)-(3.000,3.000,4.200) listed=(-1.000,1.000,4.000)-(3.000,3.000,4.200)
+object ceiling 3: verts=8 slots=1 bbox=(-3.000,-3.000,4.000)-(3.000,1.000,4.200) listed=(-3.000,-3.000,4.000)-(3.000,1.000,4.200)
+material LUCY | Natural Aged Marble.001: base=(0.807,0.776,0.708) rough=0.500 metal=0.000 trans=0.000 ior=1.500 emit=0.000
+object Lucy | marmo statuario: verts=1402794 slots=1 bbox=(-2.587,1.409,-0.020)-(-1.422,2.600,2.448) listed=(-2.587,1.409,-0.020)-(-1.422,2.600,2.448)
+material ARCH | Satin Polished Concrete: base=(0.558,0.527,0.468) rough=0.500 metal=0.000 trans=0.000 ior=1.500 emit=0.000
+object Level 0 | west floor extension: verts=8 slots=1 bbox=(-7.500,-3.000,4.000)-(-3.000,9.500,4.200) listed=(-7.500,-3.000,4.000)-(-3.000,9.500,4.200)
+object Level 0 | north floor extension: verts=8 slots=1 bbox=(-3.000,3.000,4.000)-(3.000,9.500,4.200) listed=(-3.000,3.000,4.000)-(3.000,9.500,4.200)
+material ARCH | Warm Architectural Concrete: base=(0.485,0.462,0.413) rough=0.500 metal=0.000 trans=0.000 ior=1.500 emit=0.000
+object Level 0 | west: verts=8 slots=1 bbox=(-7.660,-3.000,4.200)-(-7.500,9.500,7.700) listed=(-7.660,-3.000,4.200)-(-7.500,9.500,7.700)
+object Level 0 | east: verts=8 slots=1 bbox=(3.000,-3.000,4.200)-(3.160,9.500,7.700) listed=(3.000,-3.000,4.200)-(3.160,9.500,7.700)
+object Level 0 | north: verts=8 slots=1 bbox=(-7.650,9.500,4.200)-(3.150,9.660,7.700) listed=(-7.650,9.500,4.200)-(3.150,9.660,7.700)
+object Level 0 | south: verts=8 slots=1 bbox=(-7.650,-3.160,4.200)-(3.150,-3.000,7.700) listed=(-7.650,-3.160,4.200)-(3.150,-3.000,7.700)
+object Level 0 | ceiling: verts=8 slots=1 bbox=(-7.650,-3.150,7.700)-(3.150,9.650,7.880) listed=(-7.650,-3.150,7.700)-(3.150,9.650,7.880)
+material Level 0 | bronze-grey joint: base=(0.170,0.155,0.135) rough=0.500 metal=0.000 trans=0.000 ior=1.500 emit=0.000
+object Ceiling rib 1: verts=8 slots=1 bbox=(-7.500,2.620,7.500)-(3.000,2.780,7.700) listed=(-7.500,2.620,7.500)-(3.000,2.780,7.700)
+material Indoor linear fixture | opal diffuser: base=(1.000,0.890,0.730) rough=0.350 metal=0.000 trans=0.000 ior=1.500 emit=5.000
+object Inset linear diffuser 1: verts=8 slots=1 bbox=(-7.375,2.780,7.523)-(2.875,2.805,7.557) listed=(-7.375,2.780,7.523)-(2.875,2.805,7.557)
+object Ceiling rib 2: verts=8 slots=1 bbox=(-7.500,5.270,7.500)-(3.000,5.430,7.700) listed=(-7.500,5.270,7.500)-(3.000,5.430,7.700)
+object Inset linear diffuser 2: verts=8 slots=1 bbox=(-7.375,5.430,7.523)-(2.875,5.454,7.557) listed=(-7.375,5.430,7.523)-(2.875,5.454,7.557)
+object Ceiling rib 3: verts=8 slots=1 bbox=(-7.500,7.870,7.500)-(3.000,8.030,7.700) listed=(-7.500,7.870,7.500)-(3.000,8.030,7.700)
+object Inset linear diffuser 3: verts=8 slots=1 bbox=(-7.375,8.030,7.523)-(2.875,8.054,7.557) listed=(-7.375,8.030,7.523)-(2.875,8.054,7.557)
+object North wall | vertical panel joint 0: verts=8 slots=1 bbox=(-6.374,9.472,4.210)-(-6.326,9.500,7.630) listed=(-6.374,9.472,4.210)-(-6.326,9.500,7.630)
+object North wall | vertical panel joint 1: verts=8 slots=1 bbox=(-4.574,9.472,4.210)-(-4.526,9.500,7.630) listed=(-4.574,9.472,4.210)-(-4.526,9.500,7.630)
+object North wall | vertical panel joint 2: verts=8 slots=1 bbox=(-2.774,9.472,4.210)-(-2.726,9.500,7.630) listed=(-2.774,9.472,4.210)-(-2.726,9.500,7.630)
+object West wall | vertical panel joint 0: verts=8 slots=1 bbox=(-7.500,5.276,4.210)-(-7.472,5.324,7.630) listed=(-7.500,5.276,4.210)-(-7.472,5.324,7.630)
+object West wall | vertical panel joint 1: verts=8 slots=1 bbox=(-7.500,7.076,4.210)-(-7.472,7.124,7.630) listed=(-7.500,7.076,4.210)-(-7.472,7.124,7.630)
+object West wall | vertical panel joint 2: verts=8 slots=1 bbox=(-7.500,8.876,4.210)-(-7.472,8.924,7.630) listed=(-7.500,8.876,4.210)-(-7.472,8.924,7.630)
+object Ceiling rib | end bay: verts=8 slots=1 bbox=(-7.500,8.920,7.500)-(3.000,9.080,7.700) listed=(-7.500,8.920,7.500)-(3.000,9.080,7.700)
+camera 03 Close: location=(3.616589,-3.229555,2.560000) lens=25.428mm shift_y=0.008812
+light Skylight | stationary caustic projector: type=SPOT energy=0.0 hidden=True location=(-1.055,1.080,3.990)
+light Spot: type=SPOT energy=896.0 hidden=False location=(-1.974,2.073,5.930)
+light Area: type=AREA energy=105.0 hidden=False location=(1.500,-1.500,3.500)
+light Level 0 | indirect ceiling wash: type=AREA energy=820.0 hidden=False location=(-4.000,4.400,5.350)
+light Level 0 | north wall wash: type=AREA energy=480.0 hidden=False location=(-3.000,5.000,7.250)
+world color=[0.8600000143051147, 0.9100000262260437, 1.0, 1.0] strength=0.07500000298023224
+saved /workspace/samples/sample-001/sample-001.blend
+loaded_meshes 29
+rendered /workspace/samples/sample-001/render.png
+
+second pass: Cycles CPU 128 samples, 960x540, Time 00:58.42, wrote samples/sample-001/render.png and resaved sample-001.blend
