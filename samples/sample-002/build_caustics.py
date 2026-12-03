@@ -223,8 +223,8 @@ preview_image.save_render(preview_path, scene=scene)
 print("PREVIEW", preview_path, "peak99.5", round(peak, 6), flush=True)
 
 # Form light: in front of the resized face, under the glass.
-key.location = (-0.519, 0.560, 3.084)
-direction = Vector((-1.564, 1.565, 2.234)) - key.location
+key.location = (-0.169, 0.210, 3.123)
+direction = Vector((-1.214, 1.215, 2.273)) - key.location
 key.rotation_euler = direction.to_track_quat("-Z", "Y").to_euler()
 key.data.energy = 720.0
 key.data.spot_size = 0.55

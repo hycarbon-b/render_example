@@ -1,9 +1,8 @@
 """Place Lucy from the reference photo's projection.
 
 The camera is the pose solved from the skylight's outer frame and the wall
-edges. Lucy's plan-view caliper is set just under the 2 m opening's diagonal,
-her plan centroid goes to the opening center (-2, 2), and she yaws about that
-axis until her face points at the camera.
+edges. Lucy stands on a flat disc past the opening center, and she yaws about
+that axis until her face points at the camera.
 
 Run on the unscaled sample 002 blend:
 
@@ -11,6 +10,7 @@ Run on the unscaled sample 002 blend:
 """
 
 import math
+import os
 from pathlib import Path
 
 import bpy
@@ -36,7 +36,14 @@ TARGET_TOP = 3.10
 # separates it from x = -3 and y = 3, so the opening moves toward the room.
 OPENING_PAD = 0.40
 OPENING_CENTER = np.array([-2.0 + OPENING_PAD, 2.0 - OPENING_PAD])
-PEDESTAL_HEIGHT = 0.16
+# Another step out from the corner, past the opening center, toward the camera.
+LUCY_EXTRA = 0.35
+LUCY_CENTER = OPENING_CENTER + np.array([LUCY_EXTRA, -LUCY_EXTRA])
+PEDESTAL_HEIGHT = 0.06
+PEDESTAL_RADIUS = 1.05
+# Extra yaw past the camera-facing pose. -50 deg puts the torch on the viewer's
+# left and the open hand on the viewer's right, matching the reference gap.
+PHOTO_YAW_DEG = -50.0
 
 
 def camera_forward():
@@ -78,16 +85,16 @@ def apply_pose():
     z_min = float(world[:, 2].min())
     height = float(world[:, 2].max() - z_min)
 
-    world[:, :2] = (world[:, :2] - centroid) * scale + OPENING_CENTER
+    world[:, :2] = (world[:, :2] - centroid) * scale + LUCY_CENTER
     world[:, 2] = (world[:, 2] - z_min) * scale + PEDESTAL_HEIGHT
 
-    theta = face_yaw()
+    theta = face_yaw() + math.radians(PHOTO_YAW_DEG)
     cosine, sine = math.cos(theta), math.sin(theta)
-    offset = world[:, :2] - OPENING_CENTER
+    offset = world[:, :2] - LUCY_CENTER
     rotated = np.empty_like(offset)
     rotated[:, 0] = cosine * offset[:, 0] - sine * offset[:, 1]
     rotated[:, 1] = sine * offset[:, 0] + cosine * offset[:, 1]
-    world[:, :2] = rotated + OPENING_CENTER
+    world[:, :2] = rotated + LUCY_CENTER
 
     # Nose: the torch is the highest point and also the most -Y, so it is excluded.
     # The head sits just below that. Minimum original Y in that band is the face.
@@ -105,9 +112,11 @@ def apply_pose():
     mesh.vertices.foreach_set("co", world.reshape(-1))
     mesh.update()
     lucy["projection_align"] = "v2"
+    lucy["extra_pull"] = LUCY_EXTRA
+    lucy["yaw_add"] = PHOTO_YAW_DEG
 
     base = world[:, 2] < (PEDESTAL_HEIGHT + 0.08 * scale)
-    base_radius = float(np.percentile(np.linalg.norm(world[base, :2] - OPENING_CENTER, axis=1), 90))
+    base_radius = float(np.percentile(np.linalg.norm(world[base, :2] - LUCY_CENTER, axis=1), 90))
 
     info = {
         "caliper_before": caliper,
@@ -133,12 +142,12 @@ def apply_pedestal(base_radius):
     if old is not None:
         bpy.data.objects.remove(old, do_unlink=True)
 
-    radius = max(base_radius * 1.35, 0.55)
+    radius = PEDESTAL_RADIUS
     bpy.ops.mesh.primitive_cylinder_add(
-        vertices=64,
+        vertices=96,
         radius=radius,
         depth=PEDESTAL_HEIGHT,
-        location=(float(OPENING_CENTER[0]), float(OPENING_CENTER[1]), PEDESTAL_HEIGHT * 0.5),
+        location=(float(LUCY_CENTER[0]), float(LUCY_CENTER[1]), PEDESTAL_HEIGHT * 0.5),
     )
     pedestal = bpy.context.active_object
     pedestal.name = "Lucy pedestal"
@@ -171,8 +180,8 @@ def apply_camera_and_key(nose):
     front = Vector((-forward.x, -forward.y, 0.0)).normalized()
     chest_z = min(float(nose[2]) - 0.55, 3.15)
     chest = Vector((
-        float(OPENING_CENTER[0]) + front.x * 0.05,
-        float(OPENING_CENTER[1]) + front.y * 0.05,
+        float(LUCY_CENTER[0]) + front.x * 0.05,
+        float(LUCY_CENTER[1]) + front.y * 0.05,
         chest_z,
     ))
     key_pos = chest + front * 1.45 + Vector((0.0, 0.0, 0.85))
@@ -270,7 +279,7 @@ def measure_aligned():
     }
 
 
-def shift_mesh_xy(obj, dx, dy):
+def shift_mesh(obj, dx, dy, dz=0.0):
     mesh = obj.data
     count = len(mesh.vertices)
     coords = np.empty(count * 3, dtype=np.float64)
@@ -278,6 +287,27 @@ def shift_mesh_xy(obj, dx, dy):
     coords = coords.reshape(-1, 3)
     coords[:, 0] += dx
     coords[:, 1] += dy
+    coords[:, 2] += dz
+    mesh.vertices.foreach_set("co", coords.reshape(-1))
+    mesh.update()
+
+
+def shift_mesh_xy(obj, dx, dy):
+    shift_mesh(obj, dx, dy, 0.0)
+
+
+def yaw_about(obj, center, degrees):
+    theta = math.radians(degrees)
+    cosine, sine = math.cos(theta), math.sin(theta)
+    mesh = obj.data
+    count = len(mesh.vertices)
+    coords = np.empty(count * 3, dtype=np.float64)
+    mesh.vertices.foreach_get("co", coords)
+    coords = coords.reshape(-1, 3)
+    x = coords[:, 0] - center[0]
+    y = coords[:, 1] - center[1]
+    coords[:, 0] = cosine * x - sine * y + center[0]
+    coords[:, 1] = sine * x + cosine * y + center[1]
     mesh.vertices.foreach_set("co", coords.reshape(-1))
     mesh.update()
 
@@ -324,6 +354,25 @@ def apply_opening_inset(pad=OPENING_PAD):
     )
 
 
+def pull_further():
+    """Step Lucy out past the opening center and down onto the flat disc."""
+    lucy = bpy.data.objects["Lucy | marmo statuario"]
+    if lucy.get("extra_pull"):
+        return
+    # Feet were planted on the previous 0.16 m pedestal.
+    shift_mesh(lucy, LUCY_EXTRA, -LUCY_EXTRA, PEDESTAL_HEIGHT - 0.16)
+    lucy["extra_pull"] = LUCY_EXTRA
+    print(
+        "LUCY_EXTRA",
+        LUCY_EXTRA,
+        "center",
+        [round(float(v), 3) for v in LUCY_CENTER],
+        "pedestal_h",
+        PEDESTAL_HEIGHT,
+        flush=True,
+    )
+
+
 def pull_placed_lucy(pad=OPENING_PAD):
     """Move an already-centered Lucy out from the corner with the opening."""
     lucy = bpy.data.objects["Lucy | marmo statuario"]
@@ -341,6 +390,14 @@ def main():
     if tag == "v2" and not scene.get("opening_inset"):
         pull_placed_lucy()
         apply_opening_inset()
+    if tag == "v2":
+        pull_further()
+    if not lucy.get("yaw_add"):
+        yaw_add = float(os.environ.get("LUCY_YAW_ADD", str(PHOTO_YAW_DEG)))
+        if yaw_add:
+            yaw_about(lucy, LUCY_CENTER, yaw_add)
+            lucy["yaw_add"] = yaw_add
+            print("YAW_ADD", yaw_add, flush=True)
     if tag == "v2":
         info = measure_aligned()
         print("ALREADY_FIT", flush=True)
@@ -430,6 +487,39 @@ def main():
     scene.render.filepath = str(OUT / "render-align.png")
     bpy.ops.render.render(write_still=True)
     print("ALIGN_RENDER", scene.render.filepath, flush=True)
+    sweep_yaws()
+
+
+def sweep_yaws():
+    """Render a few extra yaws without writing them back into the blend."""
+    if os.environ.get("LUCY_YAW_SWEEP") != "1":
+        return
+    lucy = bpy.data.objects["Lucy | marmo statuario"]
+    key = bpy.data.objects["Spot"]
+    base_key = key.location.copy()
+    base_rot = key.rotation_euler.copy()
+    for name in ("glass", "Water"):
+        obj = bpy.data.objects.get(name)
+        if obj is not None:
+            obj.hide_render = True
+    scene = bpy.context.scene
+    scene.cycles.samples = 6
+    cx, cy = float(LUCY_CENTER[0]), float(LUCY_CENTER[1])
+    for deg in (-36, -18, 18, 36):
+        yaw_about(lucy, LUCY_CENTER, deg)
+        theta = math.radians(deg)
+        cosine, sine = math.cos(theta), math.sin(theta)
+        dx, dy = base_key.x - cx, base_key.y - cy
+        key.location.x = cosine * dx - sine * dy + cx
+        key.location.y = sine * dx + cosine * dy + cy
+        aim = Vector((cx, cy, 2.05)) - key.location
+        key.rotation_euler = aim.to_track_quat("-Z", "Y").to_euler()
+        scene.render.filepath = "/tmp/yaw-{0:+d}.png".format(deg)
+        bpy.ops.render.render(write_still=True)
+        print("YAW_RENDER", deg, flush=True)
+        yaw_about(lucy, LUCY_CENTER, -deg)
+    key.location = base_key
+    key.rotation_euler = base_rot
 
 
 if __name__ == "__main__":
