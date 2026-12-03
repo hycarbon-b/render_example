@@ -11,6 +11,7 @@ Dispersion gain is 2.6, not 14, so each streak keeps a single core and a fringe.
 Cache watts are 1000 so that core stays bright and the shoulder can still fade.
 """
 
+import math
 import shutil
 import sys
 import time
@@ -18,7 +19,7 @@ from pathlib import Path
 
 import bpy
 import numpy as np
-from mathutils import Vector
+from mathutils import Quaternion, Vector
 
 ROOT = Path("/workspace")
 EXPORT = ROOT / "rendercomp/rendercomp/Lucy_RayTracer_Export"
@@ -221,22 +222,28 @@ scene.render.image_settings.color_mode = "RGB"
 preview_image.save_render(preview_path, scene=scene)
 print("PREVIEW", preview_path, "peak99.5", round(peak, 6), flush=True)
 
-# Form light: in front of the face, aimed at the neck, soft edge across the chest.
-key.location = (-1.74, 0.98, 3.92)
-direction = Vector((-1.94, 1.64, 2.30)) - key.location
+# Form light: in front of the resized face, under the glass.
+key.location = (-0.919, 0.960, 3.084)
+direction = Vector((-1.964, 1.965, 2.234)) - key.location
 key.rotation_euler = direction.to_track_quat("-Z", "Y").to_euler()
-key.data.energy = 640.0
-key.data.spot_size = 0.48
-key.data.spot_blend = 0.80
-key.data.shadow_soft_size = 0.05
+key.data.energy = 720.0
+key.data.spot_size = 0.55
+key.data.spot_blend = 0.72
+key.data.shadow_soft_size = 0.06
 key.data.color = direct["color"]
 key.hide_render = False
 
+# Keep the projection-solved camera from align_pose.py. 4:3, 27.26 mm.
 camera = scene.camera
-camera.location = (-0.82, -2.35, 0.82)
-aim = Vector((-1.95, 1.86, 1.42)) - camera.location
-camera.rotation_euler = aim.to_track_quat("-Z", "Y").to_euler()
-camera.data.lens = 28.0
+camera.location = (3.0625, -2.7839, 1.8375)
+_yaw, _pitch, _roll = math.radians(136.11), math.radians(-5.0), math.radians(1.40)
+_cp, _sp = math.cos(_pitch), math.sin(_pitch)
+_cy, _sy = math.cos(_yaw), math.sin(_yaw)
+_forward = Vector((_cp * _cy, _cp * _sy, _sp))
+camera.rotation_euler = (Quaternion(_forward, _roll) @ _forward.to_track_quat("-Z", "Y")).to_euler()
+camera.data.lens = 27.26
+camera.data.sensor_fit = "HORIZONTAL"
+camera.data.sensor_width = 36.0
 camera.data.shift_x = 0.0
 camera.data.shift_y = 0.0
 
@@ -249,7 +256,7 @@ if stone is not None and stone.use_nodes:
 reconnect_caustics()
 
 scene.render.resolution_x = 960
-scene.render.resolution_y = 540
+scene.render.resolution_y = 720
 scene.render.resolution_percentage = 100
 scene.cycles.samples = 32
 scene.cycles.use_denoising = False

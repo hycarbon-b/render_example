@@ -1,0 +1,361 @@
+"""Place Lucy from the reference photo's projection.
+
+The camera is the pose solved from the skylight's outer frame and the wall
+edges. Lucy's plan-view caliper is set just under the 2 m opening's diagonal,
+her plan centroid goes to the opening center (-2, 2), and she yaws about that
+axis until her face points at the camera.
+
+Run on the unscaled sample 002 blend:
+
+  blender --background samples/sample-002/sample-002.blend --python samples/sample-002/align_pose.py
+"""
+
+import math
+from pathlib import Path
+
+import bpy
+import numpy as np
+from mathutils import Quaternion, Vector
+
+OUT = Path("/workspace/samples/sample-002")
+
+# Solved from the outer frame of the opening (z = 4) plus the ceiling-wall
+# and floor-wall edges. Focal length is for a 36 mm wide sensor.
+CAM_LOCATION = (3.0625, -2.7839, 1.8375)
+CAM_YAW = math.radians(136.11)
+CAM_PITCH = math.radians(-5.0)
+CAM_ROLL = math.radians(1.40)
+LENS_MM = 27.26
+
+OPENING_DIAGONAL = math.sqrt(8.0)  # 2 m by 2 m, reported only
+# Flame tip in the reference is about pixel (632, 242) on the 1448x1086 photo.
+# The solved camera puts that ray on the statue plane at z = 3.10. The glass is
+# at z = 4, so this leaves about 0.9 m of air above the torch.
+TARGET_TOP = 3.10
+OPENING_CENTER = np.array([-2.0, 2.0])
+PEDESTAL_HEIGHT = 0.16
+
+
+def camera_forward():
+    cp, sp = math.cos(CAM_PITCH), math.sin(CAM_PITCH)
+    cy, sy = math.cos(CAM_YAW), math.sin(CAM_YAW)
+    return Vector((cp * cy, cp * sy, sp))
+
+
+def face_yaw():
+    """Yaw that turns the original -Y facing onto the camera."""
+    forward = camera_forward()
+    front = Vector((-forward.x, -forward.y)).normalized()
+    # (sin theta, -cos theta) maps (0, -1) onto front.
+    return math.atan2(front.x, -front.y)
+
+
+def apply_pose():
+    """Scale, center, and yaw Lucy. Returns a dict of the measured numbers."""
+    lucy = bpy.data.objects["Lucy | marmo statuario"]
+    if lucy.get("projection_align") == "v1":
+        raise RuntimeError("Lucy is already aligned; refusing to scale again")
+
+    mesh = lucy.data
+    count = len(mesh.vertices)
+    local = np.empty(count * 3, dtype=np.float64)
+    mesh.vertices.foreach_get("co", local)
+    local = local.reshape(-1, 3)
+    world = local.copy()
+    world[:, 0] += lucy.location.x
+    world[:, 1] += lucy.location.y
+    world[:, 2] += lucy.location.z
+
+    angles = np.linspace(0.0, math.pi, 180, endpoint=False)
+    directions = np.stack((np.cos(angles), np.sin(angles)), axis=1)
+    projected = world[:, :2] @ directions.T
+    caliper = float((projected.max(axis=0) - projected.min(axis=0)).max())
+    scale = (TARGET_TOP - PEDESTAL_HEIGHT) / height
+    centroid = world[:, :2].mean(axis=0)
+    z_min = float(world[:, 2].min())
+    height = float(world[:, 2].max() - z_min)
+
+    world[:, :2] = (world[:, :2] - centroid) * scale + OPENING_CENTER
+    world[:, 2] = (world[:, 2] - z_min) * scale + PEDESTAL_HEIGHT
+
+    theta = face_yaw()
+    cosine, sine = math.cos(theta), math.sin(theta)
+    offset = world[:, :2] - OPENING_CENTER
+    rotated = np.empty_like(offset)
+    rotated[:, 0] = cosine * offset[:, 0] - sine * offset[:, 1]
+    rotated[:, 1] = sine * offset[:, 0] + cosine * offset[:, 1]
+    world[:, :2] = rotated + OPENING_CENTER
+
+    # Nose: the torch is the highest point and also the most -Y, so it is excluded.
+    # The head sits just below that. Minimum original Y in that band is the face.
+    fraction = (world[:, 2] - PEDESTAL_HEIGHT) / (height * scale)
+    head_ids = np.where((fraction > 0.82) & (fraction < 0.94))[0]
+    undone = np.empty_like(offset)
+    undone[:, 0] = cosine * rotated[:, 0] + sine * rotated[:, 1]
+    undone[:, 1] = -sine * rotated[:, 0] + cosine * rotated[:, 1]
+    nose_id = head_ids[int(np.argmin(undone[head_ids, 1]))]
+    nose = world[nose_id].copy()
+
+    lucy.location = (0.0, 0.0, 0.0)
+    lucy.rotation_euler = (0.0, 0.0, 0.0)
+    lucy.scale = (1.0, 1.0, 1.0)
+    mesh.vertices.foreach_set("co", world.reshape(-1))
+    mesh.update()
+    lucy["projection_align"] = "v2"
+
+    base = world[:, 2] < (PEDESTAL_HEIGHT + 0.08 * scale)
+    base_radius = float(np.percentile(np.linalg.norm(world[base, :2] - OPENING_CENTER, axis=1), 90))
+
+    info = {
+        "caliper_before": caliper,
+        "caliper_after": caliper * scale,
+        "scale": scale,
+        "height_before": height,
+        "z_min": float(world[:, 2].min()),
+        "z_max": float(world[:, 2].max()),
+        "yaw_deg": math.degrees(theta),
+        "nose": nose,
+        "centroid_before": centroid,
+        "base_radius": base_radius,
+        "opening_diagonal": OPENING_DIAGONAL,
+    }
+    return info
+
+
+def apply_pedestal(base_radius):
+    ring = bpy.data.objects.get("Lucy pedestal ring")
+    if ring is not None:
+        bpy.data.objects.remove(ring, do_unlink=True)
+    old = bpy.data.objects.get("Lucy pedestal")
+    if old is not None:
+        bpy.data.objects.remove(old, do_unlink=True)
+
+    radius = max(base_radius * 1.35, 0.55)
+    bpy.ops.mesh.primitive_cylinder_add(
+        vertices=64,
+        radius=radius,
+        depth=PEDESTAL_HEIGHT,
+        location=(-2.0, 2.0, PEDESTAL_HEIGHT * 0.5),
+    )
+    pedestal = bpy.context.active_object
+    pedestal.name = "Lucy pedestal"
+    material = bpy.data.materials.get("Pedestal stone")
+    if material is None:
+        material = bpy.data.materials.new("Pedestal stone")
+        material.use_nodes = True
+    bsdf = material.node_tree.nodes.get("Principled BSDF")
+    bsdf.inputs["Base Color"].default_value = (0.80, 0.76, 0.70, 1.0)
+    bsdf.inputs["Roughness"].default_value = 0.28
+    pedestal.data.materials.append(material)
+    return radius
+
+
+def apply_camera_and_key(nose):
+    scene = bpy.context.scene
+    camera = scene.camera
+    camera.location = CAM_LOCATION
+    forward = camera_forward()
+    aim = forward.to_track_quat("-Z", "Y")
+    rolled = Quaternion(forward, CAM_ROLL) @ aim
+    camera.rotation_euler = rolled.to_euler()
+    camera.data.lens = LENS_MM
+    camera.data.sensor_fit = "HORIZONTAL"
+    camera.data.sensor_width = 36.0
+    camera.data.shift_x = 0.0
+    camera.data.shift_y = 0.0
+
+    # Key stays under the glass, in front of the face, aimed at the upper chest.
+    front = Vector((-forward.x, -forward.y, 0.0)).normalized()
+    chest_z = min(float(nose[2]) - 0.55, 3.15)
+    chest = Vector((-2.0 + front.x * 0.05, 2.0 + front.y * 0.05, chest_z))
+    key_pos = chest + front * 1.45 + Vector((0.0, 0.0, 0.85))
+    if key_pos.z > 3.72:
+        key_pos.z = 3.72
+    key = bpy.data.objects["Spot"]
+    key.location = key_pos
+    key.rotation_euler = (chest - key_pos).to_track_quat("-Z", "Y").to_euler()
+    key.data.energy = 720.0
+    key.data.spot_size = 0.55
+    key.data.spot_blend = 0.72
+    key.data.color = (1.25, 0.95, 0.71)
+    key.data.shadow_soft_size = 0.06
+    key.hide_render = False
+    return key_pos, chest
+
+
+def refit_height():
+    """Shrink the already-yawed mesh so the torch stops at TARGET_TOP."""
+    lucy = bpy.data.objects["Lucy | marmo statuario"]
+    mesh = lucy.data
+    count = len(mesh.vertices)
+    world = np.empty(count * 3, dtype=np.float64)
+    mesh.vertices.foreach_get("co", world)
+    world = world.reshape(-1, 3)
+    z0 = float(world[:, 2].min())
+    z1 = float(world[:, 2].max())
+    span = z1 - z0
+    factor = (TARGET_TOP - PEDESTAL_HEIGHT) / span
+    world[:, :2] = OPENING_CENTER + (world[:, :2] - OPENING_CENTER) * factor
+    world[:, 2] = PEDESTAL_HEIGHT + (world[:, 2] - z0) * factor
+    angles = np.linspace(0.0, math.pi, 180, endpoint=False)
+    directions = np.stack((np.cos(angles), np.sin(angles)), axis=1)
+    projected = world[:, :2] @ directions.T
+    caliper = float((projected.max(axis=0) - projected.min(axis=0)).max())
+    mesh.vertices.foreach_set("co", world.reshape(-1))
+    mesh.update()
+    lucy["projection_align"] = "v2"
+    forward = camera_forward()
+    front = np.array([-forward.x, -forward.y], dtype=np.float64)
+    front /= np.linalg.norm(front)
+    height = TARGET_TOP - PEDESTAL_HEIGHT
+    fraction = (world[:, 2] - PEDESTAL_HEIGHT) / height
+    head = np.where((fraction > 0.82) & (fraction < 0.94))[0]
+    nose_id = head[int(np.argmax(world[head, :2] @ front))]
+    base = world[:, 2] < (PEDESTAL_HEIGHT + 0.12)
+    base_radius = float(np.percentile(np.linalg.norm(world[base, :2] - OPENING_CENTER, axis=1), 90))
+    return {
+        "caliper_before": caliper / factor,
+        "caliper_after": caliper,
+        "scale": factor,
+        "height_before": span,
+        "z_min": float(world[:, 2].min()),
+        "z_max": float(world[:, 2].max()),
+        "yaw_deg": math.degrees(face_yaw()),
+        "nose": world[nose_id].copy(),
+        "centroid_before": OPENING_CENTER,
+        "base_radius": base_radius,
+        "opening_diagonal": OPENING_DIAGONAL,
+    }
+
+
+def measure_aligned():
+    """Read an already-aligned Lucy. The nose is the head point closest to the camera."""
+    lucy = bpy.data.objects["Lucy | marmo statuario"]
+    mesh = lucy.data
+    count = len(mesh.vertices)
+    world = np.empty(count * 3, dtype=np.float64)
+    mesh.vertices.foreach_get("co", world)
+    world = world.reshape(-1, 3)
+    world[:, 0] += lucy.location.x
+    world[:, 1] += lucy.location.y
+    world[:, 2] += lucy.location.z
+    forward = camera_forward()
+    front = np.array([-forward.x, -forward.y], dtype=np.float64)
+    front /= np.linalg.norm(front)
+    span = float(world[:, 2].max() - PEDESTAL_HEIGHT)
+    fraction = (world[:, 2] - PEDESTAL_HEIGHT) / span
+    head = np.where((fraction > 0.82) & (fraction < 0.94))[0]
+    nose_id = head[int(np.argmax(world[head, :2] @ front))]
+    base = world[:, 2] < (PEDESTAL_HEIGHT + 0.15)
+    base_radius = float(np.percentile(np.linalg.norm(world[base, :2] - OPENING_CENTER, axis=1), 90))
+    return {
+        "caliper_before": float("nan"),
+        "caliper_after": float("nan"),
+        "scale": float("nan"),
+        "height_before": span,
+        "z_min": float(world[:, 2].min()),
+        "z_max": float(world[:, 2].max()),
+        "yaw_deg": math.degrees(face_yaw()),
+        "nose": world[nose_id].copy(),
+        "centroid_before": OPENING_CENTER,
+        "base_radius": base_radius,
+        "opening_diagonal": OPENING_DIAGONAL,
+    }
+
+
+def main():
+    lucy = bpy.data.objects["Lucy | marmo statuario"]
+    tag = lucy.get("projection_align")
+    if tag == "v2":
+        info = measure_aligned()
+        print("ALREADY_FIT", flush=True)
+    elif tag == "v1":
+        info = refit_height()
+        print("REFIT_HEIGHT", flush=True)
+    else:
+        info = apply_pose()
+    radius = apply_pedestal(info["base_radius"])
+    key_pos, chest = apply_camera_and_key(info["nose"])
+
+    scene = bpy.context.scene
+    scene.render.resolution_x = 960
+    scene.render.resolution_y = 720
+    scene.render.resolution_percentage = 100
+    scene.cycles.use_denoising = False
+    scene.frame_set(240)
+
+    print(
+        "ALIGN caliper {caliper_before:.4f} -> {caliper_after:.4f} scale {scale:.4f} "
+        "height {height_before:.3f} z {z_min:.3f}..{z_max:.3f} yaw {yaw_deg:.2f} "
+        "diag {opening_diagonal:.4f} base_r {base_radius:.3f}".format(**info),
+        flush=True,
+    )
+    print(
+        "NOSE",
+        [round(float(v), 3) for v in info["nose"]],
+        "KEY",
+        [round(float(v), 3) for v in key_pos],
+        "CHEST",
+        [round(float(v), 3) for v in chest],
+        "PEDESTAL_R",
+        round(radius, 3),
+        flush=True,
+    )
+
+    # Save geometry and camera before the preview changes emission or hides meshes.
+    bpy.ops.wm.save_as_mainfile(filepath=str(OUT / "sample-002.blend"))
+    print("BLEND_SAVED", flush=True)
+
+    # Preview raises the world so the opening and the wall edges stay readable,
+    # and drops the caustic emission. Those overrides are not written back.
+    background = scene.world.node_tree.nodes["Background"]
+    background.inputs["Strength"].default_value = 0.10
+    for material in bpy.data.materials:
+        if not material.use_nodes:
+            continue
+        for node in material.node_tree.nodes:
+            if node.type != "EMISSION":
+                continue
+            strength = node.inputs.get("Strength")
+            if strength is None:
+                continue
+            for link in list(strength.links):
+                material.node_tree.links.remove(link)
+            strength.default_value = 0.0
+
+    nose = info["nose"]
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.045, location=(float(nose[0]), float(nose[1]), float(nose[2])))
+    marker = bpy.context.active_object
+    marker.name = "nose marker"
+    emit = bpy.data.materials.new("Nose marker")
+    emit.use_nodes = True
+    node = emit.node_tree.nodes.new("ShaderNodeEmission")
+    node.inputs["Color"].default_value = (0.1, 1.0, 0.2, 1.0)
+    node.inputs["Strength"].default_value = 40.0
+    emit.node_tree.links.new(node.outputs["Emission"], emit.node_tree.nodes["Material Output"].inputs["Surface"])
+    marker.data.materials.append(emit)
+
+    hidden = []
+    for name in ("ceiling 2", "ceiling 3", "glass", "Water"):
+        obj = bpy.data.objects.get(name)
+        if obj is not None and not obj.hide_render:
+            obj.hide_render = True
+            hidden.append(obj)
+
+    scene.cycles.samples = 8
+    scene.render.filepath = "/tmp/align-pose.png"
+    bpy.ops.render.render(write_still=True)
+    print("POSE_RENDER", scene.render.filepath, flush=True)
+
+    for obj in hidden:
+        obj.hide_render = False
+    bpy.data.objects.remove(marker, do_unlink=True)
+
+    scene.cycles.samples = 12
+    scene.render.filepath = str(OUT / "render-align.png")
+    bpy.ops.render.render(write_still=True)
+    print("ALIGN_RENDER", scene.render.filepath, flush=True)
+
+
+if __name__ == "__main__":
+    main()
