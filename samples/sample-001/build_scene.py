@@ -216,6 +216,18 @@ group_lookup = {}
 
 def prepare_atlas():
     global atlas
+    exr = OUT / "cache" / "irradiance_0240.exr"
+    if exr.exists():
+        atlas = bpy.data.images.load(str(exr))
+        atlas.name = "Optical irradiance | animated atlas"
+        atlas.colorspace_settings.name = "Non-Color"
+        atlas.pack()
+        note(
+            "atlas loaded {0} {1}x{2} Non-Color".format(
+                exr.name, atlas.size[0], atlas.size[1]
+            )
+        )
+        return
     atlas = bpy.data.images.new(
         "Optical irradiance | animated atlas",
         768,
@@ -224,10 +236,8 @@ def prepare_atlas():
         float_buffer=True,
     )
     atlas.colorspace_settings.name = "Non-Color"
-    # The export names this sequence and then omits the frames. A black
-    # stand-in keeps the image node connected without painting the receivers magenta.
     atlas.pixels.foreach_set([0.0] * (768 * 616 * 4))
-    note("atlas placeholder 768x616 Non-Color, sequence frames are not in the export")
+    note("atlas placeholder 768x616 Non-Color; cache/irradiance_0240.exr is not built yet")
 
 
 def build_groups():

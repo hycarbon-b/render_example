@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>sample 001 的水面焦散</title>
+  <style>
+    body { font-family: "Source Han Sans SC", "Noto Sans CJK SC", sans-serif; max-width: 48rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.65; color: #1c1c1c; }
+    h1 { font-size: 1.55rem; line-height: 1.3; }
+    .meta { color: #444; }
+    code { font-family: ui-monospace, monospace; font-size: 0.92em; }
+    img { max-width: 100%; height: auto; background: #111; }
+    figcaption { font-size: 0.95rem; color: #333; }
+    a { color: #0b4f8a; }
+  </style>
+</head>
+<body>
+  <p><a href="index.html">回到总览</a> · 上一份：<a href="20261204-0212-sample-001-nodes.html">sample 001 补上材质节点和灯光记录</a></p>
+  <h1>sample 001 的水面焦散</h1>
+  <p class="meta">时间：2026-12-04 02:28（Asia/Shanghai） · 状态：已完成</p>
+
+  <h2>这次要回答的问题</h2>
+  <p>第 240 帧已经烘焙进 OBJ 的水面，加上玻璃，能不能按 <code>photon_cache.py</code> 算出焦散，并在 sample 001 的画面里看见。</p>
+
+  <h2>做过的事</h2>
+  <p>水面 OBJ 有 13217 个顶点。最后 113×113 个是顶面，x 从 -3 到 -1、y 从 1 到 3，z 从 4.043 到 4.064。前面 448 个顶点是接触高度 4.028 上的侧壁。玻璃 25538 个顶点正好是两层 113×113：下面一层 z 在 4.004 附近，上面一层是平的接触面。网格行列和脚本里的 <code>(xy+1)*56</code> 对齐，x 沿列增加，y 沿行增加。</p>
+  <p><code>photon_cache.py</code> 的 <code>surface</code> 会把高度再加 4.016，因为它原来读的是局部高度。这份 OBJ 的 z 已经是世界坐标。不加修正时，顶面被抬到 8.06，灯在 5.93，采样全部朝上，锥角权重是 0，图是全黑。把送进 <code>surface</code> 的高度先减 4.016 之后，顶面回到 4.043 到 4.064。64×64 的试追踪里 4096 条里有 3382 条穿过水面、玻璃并落在开口内。</p>
+  <p>正式追踪用脚本自带的 512×512 分层采样、种子 514、三个波长。水的折射率是 1.331、1.333、1.338，玻璃是 1.488、1.505、1.538。色散增益用 <code>optics.json</code> 里的 14。缓存功率用同一份记录里的 3200 W。材质节点里的 Cached light weight 是 0.72，只加在相机光线和光泽光线上，旁边仍是场景里 896 W 的 Spot。追踪用了 3.74 秒，其中光线 1.135 秒、溅射 0.149 秒。结果写到 <code>samples/sample-001/cache/irradiance_0240.exr</code>，768×616。非零像素 106239 个。三个通道的最大值是 18.328、17.672、21.641，平均值是 0.113、0.106、0.095。这张图打包进工程，5 个图像节点在用它。</p>
+  <p>图的布局和脚本一致：左下 256×256 是地面，旁边两块是后墙和左墙，上方是 Lucy 的体素切片。地面那一块是亮的水纹网，雕像脚下留出一个暗影；两面墙上是两条垂下来的波纹光帘。</p>
+  <p>核对渲染是 960×540、32 采样，Blender 打印 <code>Time: 00:54.11</code>，文件 <code>samples/sample-001/render-caustic-check.png</code>。天花开口仍是那块发亮的水面。地面上有一张水纹网，两面墙上有垂下的波纹，边缘带色散的彩边。Lucy 站在这些光纹中间。32 采样没有降噪，雕像和墙面仍有颗粒。</p>
+
+  <h2>结论</h2>
+  <p>第 240 帧的水面和玻璃已经能产出焦散，并加到 sample 001 的地面、两面墙和 Lucy 上。这个结论依赖的前提是：高度先减 4.016 再交给原来的 <code>surface</code>；缓存用 3200 W 和色散 14；材质自己再乘 0.72。水面 OBJ 就是这一帧求值后的波浪，几何节点没有再套上去。</p>
+
+  <h2>尚未验证</h2>
+  <p>没有渲 3840×2160，也没有做第 1 帧到第 480 帧的序列。32 采样看得到光纹的形状，看不清细纹里的噪声和真实亮度差。体素里的 Lucy 焦散是脚本里的近似，没有和一张高采样参考逐像素对过。</p>
+
+  <figure>
+    <img src="assets/20261204-0228-sample-001-caustics/caustic-atlas-preview.png" alt="焦散图：地面水纹、墙面光帘和 Lucy 体素切片">
+    <figcaption>768×616 焦散图按 99.5 百分位拉开后的预览，不是线性亮度。左下是地面，旁边是两面墙，上方是 Lucy 的切片。用来证明追踪写出了水纹，而不是一张黑图。</figcaption>
+  </figure>
+  <figure>
+    <img src="assets/20261204-0228-sample-001-caustics/render-caustic-check.png" alt="960×540：地面和墙上的水纹焦散，天花开口是水面">
+    <figcaption>960×540、32 采样，用时 00:54.11。图证明这些焦散进了相机画面：地面一张网，墙上两条光帘，开口里仍是水面。</figcaption>
+  </figure>
+
+  <p><a href="index.html">回到总览</a></p>
+</body>
+</html>
