@@ -182,11 +182,11 @@ def apply_camera_and_key(nose):
 
 
 def apply_form_lights():
-    """Key, torch, and a wide fill from the same front-above direction.
+    """Key, torch, and a wide fill from the front-above direction.
 
-    The key edge stays soft. The key and fill sit toward the camera's right,
-    so the cheek turned toward the camera falls in shadow. The skirt stays
-    darker than the chest.
+    The key edge stays soft. The fill is only a low floor, so the skirt is
+    darker than the chest and the folds stay visible. Angle trials live in
+    face_angles.py and are not written here until one is chosen.
     """
     forward = camera_forward()
     front = Vector((-forward.x, -forward.y, 0.0)).normalized()
@@ -196,8 +196,8 @@ def apply_form_lights():
     left = -right
     center = Vector((float(LUCY_CENTER[0]), float(LUCY_CENTER[1]), 0.0))
 
-    key_pos = center + front * 0.55 + right * 0.62 + Vector((0.0, 0.0, 3.58))
-    chest = center + right * 0.14 + Vector((0.0, 0.0, 2.22))
+    key_pos = center + front * 0.78 + Vector((0.0, 0.0, 3.58))
+    chest = center + left * 0.04 + Vector((0.0, 0.0, 2.15))
     key = bpy.data.objects["Spot"]
     key.location = key_pos
     key.rotation_euler = (chest - key_pos).to_track_quat("-Z", "Y").to_euler()
@@ -208,8 +208,8 @@ def apply_form_lights():
     key.data.shadow_soft_size = 0.24
     key.hide_render = False
 
-    arm_pos = center + left * 0.72 + front * -0.22 + Vector((0.0, 0.0, 3.78))
-    arm_aim = center + left * 0.46 + Vector((0.0, 0.0, 2.92))
+    arm_pos = center + left * 0.85 + front * 0.05 + Vector((0.0, 0.0, 3.62))
+    arm_aim = center + left * 0.34 + Vector((0.0, 0.0, 2.55))
     arm = bpy.data.objects.get("Spot arm")
     if arm is None:
         arm_data = bpy.data.lights.new("Spot arm", "SPOT")
@@ -237,8 +237,8 @@ def apply_form_lights():
     sky.data.color = (1.14, 0.97, 0.82)
     sky.hide_render = False
 
-    fill_pos = center + front * 0.95 + right * 0.72 + Vector((0.0, 0.0, 2.50))
-    fill_aim = center + right * 0.08 + Vector((0.0, 0.0, 1.40))
+    fill_pos = center + front * 1.35 + Vector((0.0, 0.0, 2.55))
+    fill_aim = center + Vector((0.0, 0.0, 1.35))
     fill = bpy.data.objects.get("Form fill")
     if fill is None:
         fill_data = bpy.data.lights.new("Form fill", "AREA")
