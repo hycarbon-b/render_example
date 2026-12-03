@@ -182,11 +182,10 @@ def apply_camera_and_key(nose):
 
 
 def apply_form_lights():
-    """Key, torch, and a wide fill from the front-above direction.
+    """Key from the viewer's left, the G angle on the sheet.
 
-    The key edge stays soft. The fill is only a low floor, so the skirt is
-    darker than the chest and the folds stay visible. Angle trials live in
-    face_angles.py and are not written here until one is chosen.
+    Wattage stays at the accepted ratio. The key sits 1.25 m to the camera's
+    left of Lucy, so the cheek turned toward the camera is the shadow side.
     """
     forward = camera_forward()
     front = Vector((-forward.x, -forward.y, 0.0)).normalized()
@@ -196,8 +195,8 @@ def apply_form_lights():
     left = -right
     center = Vector((float(LUCY_CENTER[0]), float(LUCY_CENTER[1]), 0.0))
 
-    key_pos = center + front * 0.78 + Vector((0.0, 0.0, 3.58))
-    chest = center + left * 0.04 + Vector((0.0, 0.0, 2.15))
+    key_pos = center + left * 1.25 + Vector((0.0, 0.0, 3.55))
+    chest = center + Vector((0.0, 0.0, 2.15))
     key = bpy.data.objects["Spot"]
     key.location = key_pos
     key.rotation_euler = (chest - key_pos).to_track_quat("-Z", "Y").to_euler()
@@ -237,7 +236,7 @@ def apply_form_lights():
     sky.data.color = (1.14, 0.97, 0.82)
     sky.hide_render = False
 
-    fill_pos = center + front * 1.35 + Vector((0.0, 0.0, 2.55))
+    fill_pos = center + left * 1.70 + Vector((0.0, 0.0, 2.55))
     fill_aim = center + Vector((0.0, 0.0, 1.35))
     fill = bpy.data.objects.get("Form fill")
     if fill is None:

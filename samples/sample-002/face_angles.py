@@ -1,7 +1,7 @@
 """Render a ring of key angles. Wattage stays at the accepted ratio.
 
-The saved blend is put back to the frontal key after the sheet. None of these
-angles is chosen here.
+G, the viewer's left at 90 degrees, is the angle kept in align_pose.py.
+Re-running this script renders the sheet, then saves that chosen light.
 """
 
 import math
@@ -127,7 +127,7 @@ def main():
         print("ANGLE_DONE", letter, flush=True)
     align_pose.apply_form_lights()
     bpy.ops.wm.save_as_mainfile(filepath="/workspace/samples/sample-002/sample-002.blend")
-    print("RESTORED_FRONTAL", flush=True)
+    print("SAVED_CHOSEN", flush=True)
 
 
 if __name__ == "__main__":
