@@ -1,0 +1,497 @@
+{
+  "current": 240,
+  "start": 1,
+  "end": 480,
+  "fps": 24.0,
+  "water_references": [
+    {
+      "name": "Water",
+      "path": "geometry/optics/Water_0001.obj",
+      "vertices": 13217,
+      "polygons": 12992,
+      "triangles": 25984,
+      "normals": 12773,
+      "uvs": 0,
+      "bbox": [
+        [
+          -3.0,
+          1.0,
+          4.0279998779296875
+        ],
+        [
+          -1.0,
+          3.0,
+          4.06381893157959
+        ]
+      ],
+      "materials": [
+        "OPTICS | Pale Blue Water"
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -2.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          2.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          4.015999794006348
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "local": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -2.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          2.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          4.015999794006348
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "origin": [
+        -2.0,
+        2.0,
+        4.015999794006348
+      ],
+      "dimensions": [
+        2.0,
+        2.0,
+        0.03581932932138443
+      ],
+      "rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "frame": 1,
+      "category": "optics"
+    },
+    {
+      "name": "Water",
+      "path": "geometry/optics/Water_0480.obj",
+      "vertices": 13217,
+      "polygons": 12992,
+      "triangles": 25984,
+      "normals": 12773,
+      "uvs": 0,
+      "bbox": [
+        [
+          -3.0,
+          1.0,
+          4.0279998779296875
+        ],
+        [
+          -1.0,
+          3.0,
+          4.063752174377441
+        ]
+      ],
+      "materials": [
+        "OPTICS | Pale Blue Water"
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -2.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          2.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          4.015999794006348
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "local": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -2.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          2.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          4.015999794006348
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "origin": [
+        -2.0,
+        2.0,
+        4.015999794006348
+      ],
+      "dimensions": [
+        2.0,
+        2.0,
+        0.03575221449136734
+      ],
+      "rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "frame": 480,
+      "category": "optics"
+    }
+  ],
+  "water_group": "Optical pool | periodic gradient-noise heights",
+  "water_inputs": [
+    [
+      "Geometry",
+      null
+    ],
+    [
+      "Geometry",
+      null
+    ],
+    [
+      "Wave Amplitude",
+      0.02800000086426735
+    ],
+    [
+      "Wave Frequency",
+      5.199999809265137
+    ],
+    [
+      "Lacunarity",
+      2.049999952316284
+    ],
+    [
+      "Persistence",
+      0.33000001311302185
+    ],
+    [
+      "Animation Speed",
+      1.0
+    ],
+    [
+      "Seed",
+      2.740000009536743
+    ],
+    [
+      "Boundary Falloff",
+      0.1599999964237213
+    ],
+    [
+      "Number of Octaves",
+      3
+    ]
+  ],
+  "object_animation": {
+    "Skylight | recessed graphite reveal": {
+      "action": null,
+      "drivers": 0,
+      "constraints": 0,
+      "parent": null
+    },
+    "Skylight | stationary caustic projector": {
+      "action": null,
+      "drivers": 0,
+      "constraints": 0,
+      "parent": null
+    },
+    "01 Balanced": {
+      "action": null,
+      "drivers": 0,
+      "constraints": 0,
+      "parent": null
+    },
+    "02 Cinematic": {
+      "action": null,
+      "drivers": 0,
+      "constraints": 0,
+      "parent": null
+    },
+    "03 Close": {
+      "action": null,
+      "drivers": 0,
+      "constraints": 0,
+      "parent": null
+    },
+    "floor": {
+      "action": null,
+      "drivers": 0,
+      "constraints": 0,
+      "parent": null
+    },
+    "back": {
+      "action": null,
+      "drivers": 0,
+      "constraints": 0,
+      "parent": null
+    },
+    "left": {
+      "action": null,
+      "drivers": 0,
+      "constraints": 0,
+      "parent": null
+    },
+    "Water": {
+      "action": null,
+      "drivers": 0,
+      "constraints": 0,
+      "parent": null
+    },
+    "Spot": {
+      "action": null,
+      "drivers": 0,
+      "constraints": 0,
+      "parent": null
+    },
+    "Camera": {
+      "action": null,
+      "drivers": 0,
+      "constraints": 0,
+      "parent": null
+    },
+    "Cylinder": {
+      "action": null,
+      "drivers": 0,
+      "constraints": 0,
+      "parent": null
+    },
+    "glass": {
+      "action": null,
+      "drivers": 0,
+      "constraints": 0,
+      "parent": null
+    },
+    "ceiling 1": {
+      "action": null,
+      "drivers": 0,
+      "constraints": 0,
+      "parent": null
+    },
+    "ceiling 2": {
+      "action": null,
+      "drivers": 0,
+      "constraints": 0,
+      "parent": null
+    },
+    "ceiling 4": {
+      "action": null,
+      "drivers": 0,
+      "constraints": 0,
+      "parent": null
+    },
+    "ceiling 3": {
+      "action": null,
+      "drivers": 0,
+      "constraints": 0,
+      "parent": null
+    },
+    "Area": {
+      "action": null,
+      "drivers": 0,
+      "constraints": 0,
+      "parent": null
+    },
+    "Lucy | marmo statuario": {
+      "action": null,
+      "drivers": 0,
+      "constraints": 0,
+      "parent": null
+    },
+    "Level 0 | west floor extension": {
+      "action": null,
+      "drivers": 0,
+      "constraints": 0,
+      "parent": null
+    },
+    "Level 0 | north floor extension": {
+      "action": null,
+      "drivers": 0,
+      "constraints": 0,
+      "parent": null
+    },
+    "Level 0 | west": {
+      "action": null,
+      "drivers": 0,
+      "constraints": 0,
+      "parent": null
+    },
+    "Level 0 | east": {
+      "action": null,
+      "drivers": 0,
+      "constraints": 0,
+      "parent": null
+    },
+    "Level 0 | north": {
+      "action": null,
+      "drivers": 0,
+      "constraints": 0,
+      "parent": null
+    },
+    "Level 0 | south": {
+      "action": null,
+      "drivers": 0,
+      "constraints": 0,
+      "parent": null
+    },
+    "Level 0 | ceiling": {
+      "action": null,
+      "drivers": 0,
+      "constraints": 0,
+      "parent": null
+    },
+    "Ceiling rib 1": {
+      "action": null,
+      "drivers": 0,
+      "constraints": 0,
+      "parent": null
+    },
+    "Inset linear diffuser 1": {
+      "action": null,
+      "drivers": 0,
+      "constraints": 0,
+      "parent": null
+    },
+    "Ceiling rib 2": {
+      "action": null,
+      "drivers": 0,
+      "constraints": 0,
+      "parent": null
+    },
+    "Inset linear diffuser 2": {
+      "action": null,
+      "drivers": 0,
+      "constraints": 0,
+      "parent": null
+    },
+    "Ceiling rib 3": {
+      "action": null,
+      "drivers": 0,
+      "constraints": 0,
+      "parent": null
+    },
+    "Inset linear diffuser 3": {
+      "action": null,
+      "drivers": 0,
+      "constraints": 0,
+      "parent": null
+    },
+    "Level 0 | indirect ceiling wash": {
+      "action": null,
+      "drivers": 0,
+      "constraints": 0,
+      "parent": null
+    },
+    "Level 0 | north wall wash": {
+      "action": null,
+      "drivers": 0,
+      "constraints": 0,
+      "parent": null
+    },
+    "North wall | vertical panel joint 0": {
+      "action": null,
+      "drivers": 0,
+      "constraints": 0,
+      "parent": null
+    },
+    "North wall | vertical panel joint 1": {
+      "action": null,
+      "drivers": 0,
+      "constraints": 0,
+      "parent": null
+    },
+    "North wall | vertical panel joint 2": {
+      "action": null,
+      "drivers": 0,
+      "constraints": 0,
+      "parent": null
+    },
+    "West wall | vertical panel joint 0": {
+      "action": null,
+      "drivers": 0,
+      "constraints": 0,
+      "parent": null
+    },
+    "West wall | vertical panel joint 1": {
+      "action": null,
+      "drivers": 0,
+      "constraints": 0,
+      "parent": null
+    },
+    "West wall | vertical panel joint 2": {
+      "action": null,
+      "drivers": 0,
+      "constraints": 0,
+      "parent": null
+    },
+    "Ceiling rib | end bay": {
+      "action": null,
+      "drivers": 0,
+      "constraints": 0,
+      "parent": null
+    }
+  },
+  "evaluated_modifier_controls": {
+    "Wave Amplitude": 0.02800000086426735,
+    "Wave Frequency": 5.199999809265137,
+    "Lacunarity": 2.049999952316284,
+    "Persistence": 0.33000001311302185,
+    "Animation Speed": 1.0,
+    "Seed": 2.740000009536743,
+    "Boundary Falloff": 0.1599999964237213,
+    "Number of Octaves": 3
+  }
+}

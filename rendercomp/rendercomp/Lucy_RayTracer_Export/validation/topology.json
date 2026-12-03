@@ -1,0 +1,6 @@
+{
+  "components": 1,
+  "boundary_edges": 128,
+  "overused_edges": 28,
+  "inconsistent_two_face_edges": 3
+}

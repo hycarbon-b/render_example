@@ -1,0 +1,47 @@
+# C++ / CMake 构建产物
+/cpp/build/
+/build/
+CMakeCache.txt
+CMakeFiles/
+cmake-build-*/
+*.o
+*.exe
+*.pdb
+*.ilk
+*.idb
+*.exp
+*.lib
+*.a
+a.out
+# 课程目录里已有的 macOS 可执行文件，不是源码
+rendercomp/rendercomp/code/raytracer
+
+# 脚手架示例的默认输出（课程包里的 result.ppm 不在此列）
+/mini_render.ppm
+/cpp/mini_render.ppm
+
+# 操作系统与压缩包残留
+.DS_Store
+__MACOSX/
+._*
+
+# 本地 IDE
+.idea/
+.vs/
+*.user
+*.suo
+
+# 密钥与本地环境，不要提交
+.env
+.env.*
+*.pem
+*.key
+credentials.json
+secrets.json
+**/api-keys.json
+
+# 若后续在本机安装 Python 工具，缓存留在本机
+.venv/
+__pycache__/
+*.pyc
+.uv/

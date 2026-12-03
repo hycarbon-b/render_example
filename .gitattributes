@@ -1,0 +1,2 @@
+rendercomp/rendercomp/code/geometry/sculpture/Lucy_marmo_statuario.obj filter=lfs diff=lfs merge=lfs -text
+rendercomp/rendercomp/code/meshes/large/lucy.obj filter=lfs diff=lfs merge=lfs -text

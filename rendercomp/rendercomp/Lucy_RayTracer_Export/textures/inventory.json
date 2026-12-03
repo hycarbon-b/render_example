@@ -1,0 +1,11 @@
+[
+  {
+    "name": "Optical irradiance | animated atlas",
+    "dimensions": [
+      768,
+      616
+    ],
+    "source": "SEQUENCE",
+    "colorspace": "Non-Color"
+  }
+]

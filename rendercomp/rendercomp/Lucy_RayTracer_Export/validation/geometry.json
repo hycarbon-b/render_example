@@ -1,0 +1,219 @@
+[
+  {
+    "path": "geometry/architecture/Skylight_recessed_graphite_reveal.obj",
+    "sha256": "cbd063bfff8554cfeb57cbe620af655cac9ec1809974d32860b168a6a96e7e94",
+    "bytes": 1237,
+    "triangles": 32,
+    "indexed_memory_bytes": 1056
+  },
+  {
+    "path": "geometry/architecture/floor.obj",
+    "sha256": "e4f55497fceed105c525aedfe67e93d0b7f059b35cfa1e6c7c85889e122088d4",
+    "bytes": 703,
+    "triangles": 12,
+    "indexed_memory_bytes": 712
+  },
+  {
+    "path": "geometry/architecture/back.obj",
+    "sha256": "fc41250f2551224d8e77163a04389bdb9682a217746cd32bc0bb2c770c94d96a",
+    "bytes": 779,
+    "triangles": 12,
+    "indexed_memory_bytes": 712
+  },
+  {
+    "path": "geometry/architecture/left.obj",
+    "sha256": "eb8266d2ce9611948736b9575a05e5de09c34210dcfcceaf5bcc73b409dc0e08",
+    "bytes": 707,
+    "triangles": 12,
+    "indexed_memory_bytes": 712
+  },
+  {
+    "path": "geometry/optics/Water.obj",
+    "sha256": "95bbf7e055dfac916d31849fc5f411128562a0a7f5f821fa15703192a393f47f",
+    "bytes": 1952076,
+    "triangles": 25984,
+    "indexed_memory_bytes": 935496
+  },
+  {
+    "path": "geometry/optics/glass.obj",
+    "sha256": "f3f90abbca4794e06980e1296626e449ce9707bb66ed07e0801f3edd1cfccece",
+    "bytes": 3398576,
+    "triangles": 51072,
+    "indexed_memory_bytes": 1685472
+  },
+  {
+    "path": "geometry/architecture/ceiling_2.obj",
+    "sha256": "9cc3522362b193c1bc8851717a45640fe0a2196e1d0fb078dbbfbcb85f5d7366",
+    "bytes": 689,
+    "triangles": 12,
+    "indexed_memory_bytes": 712
+  },
+  {
+    "path": "geometry/architecture/ceiling_3.obj",
+    "sha256": "f1421bb2c0d16e929c3a8a8c4fe12c620d6bc5fb4b69aa8f9c73c8edd6e7ba57",
+    "bytes": 693,
+    "triangles": 12,
+    "indexed_memory_bytes": 712
+  },
+  {
+    "path": "geometry/sculpture/Lucy_marmo_statuario.obj",
+    "sha256": "9680117111261f9fb5f687dfce64766177c3d4ca5ffb8e2022ca8cf15dc3a9f3",
+    "bytes": 307273740,
+    "triangles": 2805572,
+    "indexed_memory_bytes": 117834012
+  },
+  {
+    "path": "geometry/architecture/Level_0_west_floor_extension.obj",
+    "sha256": "32d5382cdca912d273a9652d7291e047057140e7190353163953026f4662625d",
+    "bytes": 715,
+    "triangles": 12,
+    "indexed_memory_bytes": 712
+  },
+  {
+    "path": "geometry/architecture/Level_0_north_floor_extension.obj",
+    "sha256": "8deaab1e472868970280a20fe86bdedbc50f4cac0451577e910fdf595a207239",
+    "bytes": 699,
+    "triangles": 12,
+    "indexed_memory_bytes": 712
+  },
+  {
+    "path": "geometry/architecture/Level_0_west.obj",
+    "sha256": "8a4654191ef8da9e0e6d4ee6261221a30eca9d5ae03e9ec112f17702d788e28c",
+    "bytes": 799,
+    "triangles": 12,
+    "indexed_memory_bytes": 712
+  },
+  {
+    "path": "geometry/architecture/Level_0_east.obj",
+    "sha256": "5fbbe4cf473d46087a4ae2d8b51bdf68cf16200d6aa9bf1bc76d277a5067b4de",
+    "bytes": 783,
+    "triangles": 12,
+    "indexed_memory_bytes": 712
+  },
+  {
+    "path": "geometry/architecture/Level_0_north.obj",
+    "sha256": "ef4e0f617989fde7121487bf1f6f15997906e8014259ad2c844fd774283041a3",
+    "bytes": 863,
+    "triangles": 12,
+    "indexed_memory_bytes": 712
+  },
+  {
+    "path": "geometry/architecture/Level_0_south.obj",
+    "sha256": "689a4c10f8f33f3d3def8bfbcd3f5eaab884470ab95083e07781c6b797a62079",
+    "bytes": 863,
+    "triangles": 12,
+    "indexed_memory_bytes": 712
+  },
+  {
+    "path": "geometry/architecture/Level_0_ceiling.obj",
+    "sha256": "19bd990decc5afe8dc46afc9413841ed75e136dd5dee2100c428b1f114b36fb5",
+    "bytes": 893,
+    "triangles": 12,
+    "indexed_memory_bytes": 712
+  },
+  {
+    "path": "geometry/architecture/Ceiling_rib_1.obj",
+    "sha256": "363364766abb3c05ba1edea31a63f014ecaecafe755827f3ae0dcb712218bd07",
+    "bytes": 784,
+    "triangles": 12,
+    "indexed_memory_bytes": 712
+  },
+  {
+    "path": "geometry/architecture/Inset_linear_diffuser_1.obj",
+    "sha256": "4b3bfd32cad33d93dff02be696b6a43b72bcdc0a324696f7463c08f393da89d1",
+    "bytes": 850,
+    "triangles": 12,
+    "indexed_memory_bytes": 712
+  },
+  {
+    "path": "geometry/architecture/Ceiling_rib_2.obj",
+    "sha256": "5f10d02376b6ffe3da8cc18fe82a0dd4fc4f593ae0a9d1c85499895559224adf",
+    "bytes": 784,
+    "triangles": 12,
+    "indexed_memory_bytes": 712
+  },
+  {
+    "path": "geometry/architecture/Inset_linear_diffuser_2.obj",
+    "sha256": "6bcf9d79457afe81954dcce16bde960c7a34d4bbe5d41735efb1e2856fd95b98",
+    "bytes": 850,
+    "triangles": 12,
+    "indexed_memory_bytes": 712
+  },
+  {
+    "path": "geometry/architecture/Ceiling_rib_3.obj",
+    "sha256": "1cdf14907a88d223aa1efec19b0c15fe2e0ac1c8d1a197c997746043958fb8e0",
+    "bytes": 784,
+    "triangles": 12,
+    "indexed_memory_bytes": 712
+  },
+  {
+    "path": "geometry/architecture/Inset_linear_diffuser_3.obj",
+    "sha256": "e3363ccf1ccde4ce8e501b32b695bbbf4859a90c074c8fd97caa69a0f32ab1f0",
+    "bytes": 850,
+    "triangles": 12,
+    "indexed_memory_bytes": 712
+  },
+  {
+    "path": "geometry/architecture/North_wall_vertical_panel_joint_0.obj",
+    "sha256": "8eaaa5d7d04f1408efccc58b37b472c18b2d5d9e6c2540113ab82be2cb7069e5",
+    "bytes": 892,
+    "triangles": 12,
+    "indexed_memory_bytes": 712
+  },
+  {
+    "path": "geometry/architecture/North_wall_vertical_panel_joint_1.obj",
+    "sha256": "f4e84ac88c707f0469c80251873d35784c85f7ec640a71ea3ff25e760d9a65e7",
+    "bytes": 892,
+    "triangles": 12,
+    "indexed_memory_bytes": 712
+  },
+  {
+    "path": "geometry/architecture/North_wall_vertical_panel_joint_2.obj",
+    "sha256": "20f8b4431a5d84e084ad83ff69214a3800e3ca13784c0c6394b8b33445dac586",
+    "bytes": 892,
+    "triangles": 12,
+    "indexed_memory_bytes": 712
+  },
+  {
+    "path": "geometry/architecture/West_wall_vertical_panel_joint_0.obj",
+    "sha256": "25d47d8aedcb08cef34035f72883c938b1376bef423df9218f87a566c7d05280",
+    "bytes": 860,
+    "triangles": 12,
+    "indexed_memory_bytes": 712
+  },
+  {
+    "path": "geometry/architecture/West_wall_vertical_panel_joint_1.obj",
+    "sha256": "fe51d886694999f489e07b8ffca8582041f90d57052bfb038c5db38288a5573d",
+    "bytes": 860,
+    "triangles": 12,
+    "indexed_memory_bytes": 712
+  },
+  {
+    "path": "geometry/architecture/West_wall_vertical_panel_joint_2.obj",
+    "sha256": "173de9e56a8d94626ba06917c9993472cf0ceb56b294bb015fecf66411c67614",
+    "bytes": 860,
+    "triangles": 12,
+    "indexed_memory_bytes": 712
+  },
+  {
+    "path": "geometry/architecture/Ceiling_rib_end_bay.obj",
+    "sha256": "0f5d02f22bbbc5d1b738128d80ce714ac76e783bc358a357905074ba22ebcf1d",
+    "bytes": 784,
+    "triangles": 12,
+    "indexed_memory_bytes": 712
+  },
+  {
+    "path": "geometry/optics/Water_0001.obj",
+    "sha256": "a66d859666e533347a69e707582ec64f8d817f8a782acf7bfdc8831aa8636601",
+    "bytes": 1951603,
+    "triangles": 25984,
+    "indexed_memory_bytes": 935496
+  },
+  {
+    "path": "geometry/optics/Water_0480.obj",
+    "sha256": "7c30aa13f49932b50c3cfdb58a1b634e845ff351ac0399f73437c64ed7ce7aa1",
+    "bytes": 1951494,
+    "triangles": 25984,
+    "indexed_memory_bytes": 935496
+  }
+]
