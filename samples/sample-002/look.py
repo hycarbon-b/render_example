@@ -37,6 +37,7 @@ for material in bpy.data.materials:
 info = align_pose.apply_pose()
 align_pose.apply_pedestal(info["base_radius"])
 align_pose.apply_camera_and_key(info["nose"])
+align_pose.apply_opening_inset()
 
 for name, energy in (
     ("Level 0 | indirect ceiling wash", 0.0),

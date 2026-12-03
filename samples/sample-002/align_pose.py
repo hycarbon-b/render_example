@@ -32,7 +32,10 @@ OPENING_DIAGONAL = math.sqrt(8.0)  # 2 m by 2 m, reported only
 # The solved camera puts that ray on the statue plane at z = 3.10. The glass is
 # at z = 4, so this leaves about 0.9 m of air above the torch.
 TARGET_TOP = 3.10
-OPENING_CENTER = np.array([-2.0, 2.0])
+# The 2 m opening is not flush with the corner. A 0.40 m ceiling margin
+# separates it from x = -3 and y = 3, so the opening moves toward the room.
+OPENING_PAD = 0.40
+OPENING_CENTER = np.array([-2.0 + OPENING_PAD, 2.0 - OPENING_PAD])
 PEDESTAL_HEIGHT = 0.16
 
 
@@ -135,7 +138,7 @@ def apply_pedestal(base_radius):
         vertices=64,
         radius=radius,
         depth=PEDESTAL_HEIGHT,
-        location=(-2.0, 2.0, PEDESTAL_HEIGHT * 0.5),
+        location=(float(OPENING_CENTER[0]), float(OPENING_CENTER[1]), PEDESTAL_HEIGHT * 0.5),
     )
     pedestal = bpy.context.active_object
     pedestal.name = "Lucy pedestal"
@@ -167,7 +170,11 @@ def apply_camera_and_key(nose):
     # Key stays under the glass, in front of the face, aimed at the upper chest.
     front = Vector((-forward.x, -forward.y, 0.0)).normalized()
     chest_z = min(float(nose[2]) - 0.55, 3.15)
-    chest = Vector((-2.0 + front.x * 0.05, 2.0 + front.y * 0.05, chest_z))
+    chest = Vector((
+        float(OPENING_CENTER[0]) + front.x * 0.05,
+        float(OPENING_CENTER[1]) + front.y * 0.05,
+        chest_z,
+    ))
     key_pos = chest + front * 1.45 + Vector((0.0, 0.0, 0.85))
     if key_pos.z > 3.72:
         key_pos.z = 3.72
@@ -263,9 +270,77 @@ def measure_aligned():
     }
 
 
+def shift_mesh_xy(obj, dx, dy):
+    mesh = obj.data
+    count = len(mesh.vertices)
+    coords = np.empty(count * 3, dtype=np.float64)
+    mesh.vertices.foreach_get("co", coords)
+    coords = coords.reshape(-1, 3)
+    coords[:, 0] += dx
+    coords[:, 1] += dy
+    mesh.vertices.foreach_set("co", coords.reshape(-1))
+    mesh.update()
+
+
+def add_ceiling_box(name, x0, x1, y0, y1, material):
+    bpy.ops.mesh.primitive_cube_add(location=((x0 + x1) / 2, (y0 + y1) / 2, 4.1))
+    box = bpy.context.active_object
+    box.name = name
+    box.scale = ((x1 - x0) / 2, (y1 - y0) / 2, 0.1)
+    bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+    if not box.data.materials:
+        box.data.materials.append(material)
+    return box
+
+
+def apply_opening_inset(pad=OPENING_PAD):
+    """Leave a ceiling margin between the 2 m opening and the two corner walls."""
+    scene = bpy.context.scene
+    if scene.get("opening_inset"):
+        return
+    for name in ("Water", "glass"):
+        obj = bpy.data.objects.get(name)
+        if obj is not None:
+            shift_mesh_xy(obj, pad, -pad)
+    source = bpy.data.objects.get("ceiling 2") or bpy.data.objects.get("ceiling 3")
+    material = source.data.materials[0] if source and source.data.materials else None
+    for name in ("ceiling 2", "ceiling 3"):
+        obj = bpy.data.objects.get(name)
+        if obj is not None:
+            obj.hide_render = True
+            obj.hide_set(True)
+    x0, x1 = -3.0 + pad, -1.0 + pad
+    y0, y1 = 1.0 - pad, 3.0 - pad
+    add_ceiling_box("ceiling south", -3.0, 3.0, -3.0, y0, material)
+    add_ceiling_box("ceiling north", -3.0, 3.0, y1, 3.0, material)
+    add_ceiling_box("ceiling west", -3.0, x0, y0, y1, material)
+    add_ceiling_box("ceiling east", x1, 3.0, y0, y1, material)
+    scene["opening_inset"] = pad
+    print(
+        "OPENING_INSET pad {0:.2f} hole x[{1:.2f},{2:.2f}] y[{3:.2f},{4:.2f}]".format(
+            pad, x0, x1, y0, y1
+        ),
+        flush=True,
+    )
+
+
+def pull_placed_lucy(pad=OPENING_PAD):
+    """Move an already-centered Lucy out from the corner with the opening."""
+    lucy = bpy.data.objects["Lucy | marmo statuario"]
+    if lucy.get("opening_pulled"):
+        return
+    shift_mesh_xy(lucy, pad, -pad)
+    lucy["opening_pulled"] = pad
+    print("LUCY_PULLED", pad, flush=True)
+
+
 def main():
+    scene = bpy.context.scene
     lucy = bpy.data.objects["Lucy | marmo statuario"]
     tag = lucy.get("projection_align")
+    if tag == "v2" and not scene.get("opening_inset"):
+        pull_placed_lucy()
+        apply_opening_inset()
     if tag == "v2":
         info = measure_aligned()
         print("ALREADY_FIT", flush=True)
