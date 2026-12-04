@@ -1,4 +1,8 @@
-"""Trace many glass and water shapes. Does not save the blend.
+"""Trace the 44 glass and water shapes. Does not save the blend.
+
+The shape kept in the finished scene is X03 in the cross route.
+build_caustics.py writes that one. Output of a survey stays under the
+directory passed with --out.
 
   blender --background samples/sample-002/sample-002.blend --python samples/sample-002/caustic_survey.py -- --route glass --out /tmp/caustic-survey/glass
 """

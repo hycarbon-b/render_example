@@ -1,7 +1,8 @@
-"""Compare caustic recipes on the moved opening. Does not save the blend.
+"""Compare three flat-glass recipes. Does not save the blend.
 
-C-mid-waves was the flat-glass recipe. build_caustics.py now writes the
-crossing glass slab from caustic_survey.py, X03.
+C-mid-waves was an intermediate. The finished atlas is the crossing glass
+slab X03, written by build_caustics.py. This file only reports numbers under
+/tmp/caustic-trials.
 
   blender --background samples/sample-002/sample-002.blend --python samples/sample-002/caustic_trials.py
 

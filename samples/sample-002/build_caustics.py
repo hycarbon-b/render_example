@@ -1,4 +1,10 @@
-"""Caustics through a rippled glass slab, with a little of the water left in.
+"""Refresh the finished sample 002 caustic and render it.
+
+This is the script that updates the blend's atlas, the EXR, and
+render-caustic.png. Pose and the G lights stay as align_pose.py left them.
+The other scripts in this folder either refuse to run or do not save.
+
+Caustics through a rippled glass slab, with a little of the water left in.
 
 Run with:
   blender --background samples/sample-002/sample-002.blend --python samples/sample-002/build_caustics.py

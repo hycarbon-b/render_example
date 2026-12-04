@@ -1,4 +1,12 @@
-"""Place Lucy from the reference photo's projection.
+"""Pose, pedestal, camera, and the G lights for the finished sample 002.
+
+Running this file writes those back into sample-002.blend, then renders
+render-align.png with the caustic emission turned off. That preview is not
+saved into the blend. The current picture of the scene is render-caustic.png.
+Refresh it with build_caustics.py. Lucy tagged projection_align=v2 is measured
+instead of scaled again.
+
+Place Lucy from the reference photo's projection.
 
 The camera is the pose solved from the skylight's outer frame and the wall
 edges. Lucy stands on a flat disc past the opening center, and she yaws about

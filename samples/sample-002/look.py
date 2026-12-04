@@ -1,16 +1,24 @@
-"""Look development for sample 002.
+"""Historical bootstrap that builds sample 002 from sample 001.
 
-Opens the sample 001 blend, turns off the caustic emission so lighting can be
-judged quickly, then places Lucy with align_pose.py: torch top at z = 3.10,
-centered under the opening, facing the solved camera. Run:
+It turns caustic emission off and then saves over sample-002.blend. The
+finished scene is already in that blend. Do not run this on it. The current
+picture is render-caustic.png, refreshed by build_caustics.py. To rebuild
+from sample 001 anyway:
 
-  blender --background samples/sample-001/sample-001.blend --python samples/sample-002/look.py
+  SAMPLE002_REBUILD=1 blender --background samples/sample-001/sample-001.blend --python samples/sample-002/look.py
 """
 
+import os
 import sys
 
 import bpy
 from pathlib import Path
+
+if os.environ.get("SAMPLE002_REBUILD") != "1":
+    sys.exit(
+        "look.py 会从 sample 001 重搭场景，并在关掉焦散后覆盖 sample-002.blend。"
+        "成品已经在这个工程里。要重搭时设置 SAMPLE002_REBUILD=1。"
+    )
 
 OUT = Path("/workspace/samples/sample-002")
 OUT.mkdir(parents=True, exist_ok=True)

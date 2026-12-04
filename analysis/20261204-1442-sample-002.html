@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>sample 002 的当前状态</title>
+  <style>
+    body { font-family: "Source Han Sans SC", "Noto Sans CJK SC", sans-serif; max-width: 48rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.65; color: #1c1c1c; }
+    h1 { font-size: 1.55rem; line-height: 1.3; }
+    h2 { font-size: 1.2rem; margin-top: 2rem; }
+    .meta { color: #444; }
+    code { font-family: ui-monospace, monospace; font-size: 0.92em; }
+    img { max-width: 100%; height: auto; background: #111; }
+    figcaption { font-size: 0.95rem; color: #333; }
+    a { color: #0b4f8a; }
+    table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+    th, td { border-bottom: 1px solid #ddd; text-align: left; padding: 0.3rem 0.35rem; vertical-align: top; }
+  </style>
+</head>
+<body>
+  <p><a href="index.html">回到总览</a> · 上一份：<a href="20261204-0532-glass-caustics.html">44 组玻璃焦散</a></p>
+  <h1>sample 002 的当前状态</h1>
+  <p class="meta">时间：2026-12-04 14:42（Asia/Shanghai） · 状态：已完成</p>
+
+  <p>这页汇总 sample 002 现在的画面、灯光、焦散和文件夹。后面的过程页保留当时的测量。02:58 那一页里的底座、光环、640 W 主光和 4.4 周期焦散，已经不在工程里。</p>
+
+  <h2>画面</h2>
+
+  <p>工程是 <code>samples/sample-002/sample-002.blend</code>，由 sample 001 的房间和 Lucy 改出来。相机在 (3.0625, −2.7839, 1.8375)，偏航 136.11°，俯仰 −5°，滚转 1.40°，焦距 27.26 mm，传感器水平 36 mm，画面 960×720。开口是 2 m 见方，向房间内收了 0.40 m，范围 x [−2.60, −0.60]、y [0.60, 2.60]，中心 (−1.60, 1.60)。玻璃在 z = 4。</p>
+
+  <p>Lucy 的计划中心在 (−1.25, 1.25)，到转角 (−3, 3) 是 2.47 m。脚在 z = 0.06，火炬顶在 z = 3.00。绕这个中心的偏航是 −68°，火炬在画面左侧，张开的手臂在画面右侧。底座是石色圆盘，半径 1.05 m，厚 0.06 m，中心 (−1.25, 1.25, 0.03)，底色 (0.80, 0.76, 0.70)，粗糙度 0.28。没有发光环。</p>
+
+  <figure>
+    <img src="assets/20261204-1442-sample-002/reference.jpg" alt="参考图：天窗下的长条彩虹焦散">
+    <figcaption>参考图。雕像更正面，墙上是很多条斜向长光，地面是交叉的亮网。长椅和说明牌没有做进场景。</figcaption>
+  </figure>
+  <figure>
+    <img src="assets/20261204-1442-sample-002/render-caustic.png" alt="sample 002 当前核对图，墙上是分叉的彩边长条">
+    <figcaption>当前核对图 <code>samples/sample-002/render-caustic.png</code>。960×720、32 采样，2026-12-04 05:31（Asia/Shanghai）写出，Blender 打印 <code>Time: 01:19.75</code>。火炬一侧亮，朝向镜头的脸在阴影里。墙上的光会分叉，地面是交叉的亮网，彩虹留在线边上。颗粒来自 32 采样。</figcaption>
+  </figure>
+
+  <h2>灯光</h2>
+
+  <p>选定的是角度 G，主光在观众的左侧。瓦数是认可过的那一组。洗墙灯和名为 Area 的灯是 0 W，并且不参与渲染。世界背景强度 0.012。</p>
+
+  <p>主光 Spot，140 W，在 (−2.117, 0.349, 3.55)，离雕像中心水平 1.25 m，照向胸口 (−1.25, 1.25, 2.15)。光斑 0.90 rad，过渡 0.85，阴影软边 0.24，颜色 (1.16, 0.96, 0.78)。火炬灯 Spot arm，36 W，在 (−1.803, 0.603, 3.62)，照向高度 2.55 m，光斑 0.62 rad，过渡 0.88，软边 0.20，颜色 (1.20, 0.94, 0.72)。开口面光 Skylight form，8 W，边长 2.0 m，在 (−1.60, 1.60, 3.78)，颜色 (1.14, 0.97, 0.82)。补光 Form fill，8 W，边长 2.2 m，在 (−2.429, 0.025, 2.55)，和主光同一侧，照向高度 1.35 m，颜色 (1.10, 0.96, 0.82)。这些数写在 <code>align_pose.py</code> 的 <code>apply_form_lights</code>。</p>
+
+  <p>关掉焦散之后的灯光核对图是 <code>samples/sample-002/render-light.png</code>，文件时间 2026-12-04 05:04（Asia/Shanghai）。那一页量过：960×720、16 采样，头部左侧约 108，右侧约 61，裙子大约 52 到 54。焦散没有写回那次预览。</p>
+
+  <figure>
+    <img src="assets/20261204-1442-sample-002/render-light.png" alt="关掉焦散后的 G 组灯光">
+    <figcaption>G 组灯光，焦散发射关掉。火炬一侧亮，朝向镜头的脸在暗部，裙子留着褶子。</figcaption>
+  </figure>
+
+  <h2>焦散</h2>
+
+  <p>Cycles 的折射焦散和反射焦散是关的。墙上和地上的光来自第 240 帧的缓存，四个材质的自发光接在 Cached light weight 上。图集 768×616，地面左上 256×256 对应 6×6 m，左墙和后墙各 6×4 m。Lucy 在追踪里仍是 40×40×72 的体素。</p>
+
+  <p>原来的玻璃底面高低差只有 0.00045 m。平面只让光线偏一个固定角度，图案会全是水面的小格子。现在的配方是 44 组里的 X03。玻璃底面两列波：0.38 m 朝 24°，0.62 m 朝 70°，振幅各 5 mm，底面高低差 0.02033 m，写进 <code>glass</code> 网格的前 113×113 个顶点。上表面带 0.38 m 那一列，振幅 4 mm，高低差 0.008 m。这一列只加在追踪里，因为原来的水与玻璃交界锁在 z = 4.028。水面保留到 9 个周期，增益 1.2，高低差从 0.0214 m 变成 0.0237 m。色散 7，模糊核中心权重 10，缓存 1000 W，768 个分层样本。追踪 7.34 秒。非零像素 115563。三通道最大值 18.405、20.792、12.743，平均值 0.084、0.078、0.070。图存在 <code>samples/sample-002/cache/irradiance_0240.exr</code>，并打包进工程。拉伸预览是 <code>caustic-atlas-preview.png</code>。</p>
+
+  <p>32 采样的核对图里，画面下方一块地面平均亮度 121.8、99 百分位 213，左侧墙一块平均 67.5、99 百分位 171，雕像身体一块平均 93.3、99 百分位 195。身体没有被焦散照成一块白板。</p>
+
+  <h2>文件夹里哪个文件是现在的</h2>
+
+  <p><code>build_caustics.py</code> 在现有工程上重追 X03，写回图集、EXR 和 <code>render-caustic.png</code>，然后把主光放回 G。<code>align_pose.py</code> 负责位置、底座、相机和 G 组灯光；直接跑它会保存工程，接着用关掉焦散的设置写出 <code>render-align.png</code>，那次预览不写回工程。已有 <code>projection_align=v2</code> 的 Lucy 不会再被缩放。<code>caustic_survey.py</code> 和 <code>caustic_trials.py</code> 只把试验写到临时目录。<code>look.py</code> 会从 sample 001 重搭并在关掉焦散后覆盖工程。<code>face_angles.py</code> 会在焦散断开后保存。这两个现在直接退出，退出码 1，工程的修改时间不变。要重跑时设置环境变量 <code>SAMPLE002_REBUILD=1</code>。</p>
+
+  <table>
+    <tr><th>文件</th><th>现在的含义</th></tr>
+    <tr><td><code>sample-002.blend</code></td><td>成品。Git LFS。193673018 字节，保存于 2026-12-04 05:30（Asia/Shanghai）。</td></tr>
+    <tr><td><code>render-caustic.png</code></td><td>当前画面。960×720，32 采样，1406012 字节。</td></tr>
+    <tr><td><code>cache/irradiance_0240.exr</code></td><td>第 240 帧焦散图，586408 字节。</td></tr>
+    <tr><td><code>caustic-atlas-preview.png</code></td><td>同一张图集的拉伸预览。</td></tr>
+    <tr><td><code>render-light.png</code></td><td>G 组灯光、焦散关掉。05:04 的文件，不是 02:58 那版远相机。</td></tr>
+    <tr><td><code>render-align.png</code></td><td>位置预览，04:26 写出。焦散是关的。</td></tr>
+    <tr><td><code>build_caustics.py</code></td><td>重出当前焦散和核对图。</td></tr>
+    <tr><td><code>align_pose.py</code></td><td>位置、底座、相机、G 组灯光。</td></tr>
+    <tr><td><code>caustic_survey.py</code></td><td>44 组玻璃和水面。不保存工程。</td></tr>
+    <tr><td><code>caustic_trials.py</code></td><td>平面玻璃上的三组对照。不保存工程。</td></tr>
+    <tr><td><code>look.py</code></td><td>从 sample 001 重搭的旧入口。默认不跑。</td></tr>
+    <tr><td><code>face_angles.py</code></td><td>八个主光角度。默认不跑。</td></tr>
+  </table>
+
+  <h2>结论</h2>
+
+  <p>sample 002 是参考图那个展厅的当前版本：Lucy 在开口内侧，圆盘底座，主光从画面左侧打到胸口，朝向镜头的脸在阴影里，焦散来自一块两列交叉波的玻璃再加上一点水面。这个结论依赖的前提是：只追了第 240 帧，造型光和追踪用的头顶灯不是同一盏，Cycles 不自己算焦散。</p>
+
+  <p>还没有 3840×2160。条纹仍比参考图少，也还是两列正弦，不是一块不规则的教堂玻璃。上表面那列波不在网格里，下次若用原来的 <code>photon_cache.py</code> 直接追，交界会回到平面。姿态仍是 −68°，不是参考图里更正面的站法。长椅和墙上的说明牌没有加。</p>
+
+  <h2>过程页</h2>
+  <ul>
+    <li><a href="20261204-0258-sample-002-look.html">02:58 最初的光影和带光环的底座</a>。那些数已经换掉。</li>
+    <li><a href="20261204-0429-lucy-pose.html">04:29 当前位置</a>。</li>
+    <li><a href="20261204-0436-form-lights.html">04:36 三盏灯</a>，<a href="20261204-0441-soft-lights.html">04:41 放软</a>，<a href="20261204-0445-darker-shadows.html">04:45 压暗</a>，<a href="20261204-0450-face-shadow.html">04:50 主光偏到右侧</a>，<a href="20261204-0457-face-angles.html">04:57 八个角度</a>，<a href="20261204-0503-angle-g.html">05:03 选定 G</a>。</li>
+    <li><a href="20261204-0516-caustic-lines.html">05:16 有芯的亮线</a>。那一版玻璃仍近乎平面，后来被 X03 替换。</li>
+    <li><a href="20261204-0532-glass-caustics.html">05:32 四十四条玻璃路线</a>。X03 的测量和 44 张接收面在这一页。</li>
+  </ul>
+</body>
+</html>

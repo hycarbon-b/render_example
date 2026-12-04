@@ -1,13 +1,22 @@
-"""Render a ring of key angles. Wattage stays at the accepted ratio.
+"""Render the eight key angles that were used to choose G.
 
-G, the viewer's left at 90 degrees, is the angle kept in align_pose.py.
-Re-running this script renders the sheet, then saves that chosen light.
+The chosen light already lives in align_pose.apply_form_lights. This script
+disconnects caustic emission and then saves the blend, so it is not part of
+refreshing the finished scene. Set SAMPLE002_REBUILD=1 to render the sheet
+again. Output goes to /tmp/face-angle-A.png through H.
 """
 
 import math
+import os
 import sys
 
 import bpy
+
+if os.environ.get("SAMPLE002_REBUILD") != "1":
+    sys.exit(
+        "face_angles.py 会在焦散断开后覆盖 sample-002.blend。"
+        "选定的灯已经在 align_pose.apply_form_lights 里。要重渲八个角度时设置 SAMPLE002_REBUILD=1。"
+    )
 
 sys.path.insert(0, "/workspace/samples/sample-002")
 import align_pose
