@@ -1,18 +1,18 @@
 {
   "count": 768,
-  "radius": 1.676275,
+  "radius": 6.7051,
   "axis": [
-    -1.425,
-    1.425
+    2.13091626,
+    -2.13091626
   ],
-  "floor_mean": 0.215961,
-  "wall_mean": 0.39954,
+  "floor_mean": 0.400559,
+  "wall_mean": 0.02646,
   "schemes": [
     {
       "id": "three-suns",
-      "seconds": 17.22,
-      "floor_mean": 0.05579,
-      "wall_mean": 0.074057,
+      "seconds": 15.76,
+      "floor_mean": 0.096863,
+      "wall_mean": 0.004678,
       "sources": [
         {
           "name": "sun 1",
@@ -33,9 +33,9 @@
     },
     {
       "id": "sun-sky",
-      "seconds": 9.94,
-      "floor_mean": 0.050975,
-      "wall_mean": 0.107758,
+      "seconds": 10.72,
+      "floor_mean": 0.098855,
+      "wall_mean": 0.006865,
       "sources": [
         {
           "name": "sun disk",
@@ -51,9 +51,9 @@
     },
     {
       "id": "lantern",
-      "seconds": 19.85,
-      "floor_mean": 0.094464,
-      "wall_mean": 0.141742,
+      "seconds": 19.99,
+      "floor_mean": 0.172764,
+      "wall_mean": 0.009014,
       "sources": [
         {
           "name": "lantern 1",
@@ -79,9 +79,9 @@
     },
     {
       "id": "g-volume",
-      "seconds": 15.13,
-      "floor_mean": 0.014732,
-      "wall_mean": 0.075983,
+      "seconds": 14.91,
+      "floor_mean": 0.032078,
+      "wall_mean": 0.005904,
       "sources": [
         {
           "name": "lifted Spot",

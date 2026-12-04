@@ -2,7 +2,8 @@
 
 The lights are the same composite as sample 003: three-suns, sun-sky,
 lantern, and the lifted G group. Rays leave the circular opening of
-radius 0.98 m. The floor is the disk. The wall is the 220 degree arc.
+radius 0.98 m. The floor is the disk. The wall is the full cylinder of
+radius 6.7051 m, centered toward the camera.
 Lucy keeps the voxel receiver. Packs the atlas into sample-4exp and
 saves that file only.
 """
@@ -27,17 +28,11 @@ import volume_lights as vl  # noqa: E402
 
 OUT = ROOT / "samples/sample-4exp/renders/caustic"
 COUNT = 768
-AXIS = np.array([-1.425, 1.425])
-RADIUS = 6.7051 / 4.0
+AXIS = np.array([2.13091626, -2.13091626])
+RADIUS = 6.7051
 FLOOR_RADIUS = RADIUS + 0.20
-FAR = 2.3882197819958386
-HALF = math.radians(110.0)
 APERTURE = 0.98
-WALL_SPAN = (2.0 * HALF * RADIUS) * 4.0
-
-
-def wrap(angle):
-    return np.arctan2(np.sin(angle), np.cos(angle))
+WALL_SPAN = (2.0 * math.pi * RADIUS) * 4.0
 
 
 def cylinder_hit(origin, direction):
@@ -55,8 +50,7 @@ def cylinder_hit(origin, direction):
     t = np.full(len(origin), np.inf)
     for candidate in (t1, t2):
         point = origin + direction * candidate[:, None]
-        delta = wrap(np.arctan2(point[:, 1] - AXIS[1], point[:, 0] - AXIS[0]) - FAR)
-        good = valid & (candidate > 1e-4) & (point[:, 2] >= 0.0) & (point[:, 2] <= 4.04) & (np.abs(delta) <= HALF + 1e-4)
+        good = valid & (candidate > 1e-4) & (point[:, 2] >= 0.0) & (point[:, 2] <= 4.04)
         t = np.where(good & (candidate < t), candidate, t)
     return t
 
@@ -111,8 +105,7 @@ def splat_round(self, atlas, origin, direction, flux):
             uv = (pts[:, [0, 1]] + 3.0) / 6.0
             span = 36.0
         else:
-            delta = wrap(np.arctan2(pts[:, 1] - AXIS[1], pts[:, 0] - AXIS[0]) - FAR)
-            along = (delta / HALF + 1.0) * 0.5
+            along = (np.arctan2(pts[:, 1] - AXIS[1], pts[:, 0] - AXIS[0]) + math.pi) / (2.0 * math.pi)
             height = np.clip(pts[:, 2] / 4.0, 0.0, 1.0)
             uv = np.column_stack([along, height])
             span = WALL_SPAN
