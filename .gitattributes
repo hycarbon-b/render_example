@@ -4,3 +4,4 @@ samples/sample-001/sample-001.blend filter=lfs diff=lfs merge=lfs -text
 samples/sample-002/sample-002.blend filter=lfs diff=lfs merge=lfs -text
 samples/sample-003/sample-003.blend filter=lfs diff=lfs merge=lfs -text
 samples/sample-004/sample-004.blend filter=lfs diff=lfs merge=lfs -text
+samples/sample-4exp/sample-4exp.blend filter=lfs diff=lfs merge=lfs -text
