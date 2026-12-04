@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>sample 004 和 sample 4exp 的高清成图</title>
+  <style>
+    body { font-family: "Source Han Sans SC", "Noto Sans CJK SC", sans-serif; max-width: 48rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.65; color: #1c1c1c; }
+    h1 { font-size: 1.55rem; line-height: 1.3; }
+    h2 { font-size: 1.2rem; margin-top: 2rem; }
+    .meta { color: #444; }
+    code { font-family: ui-monospace, monospace; font-size: 0.92em; }
+    img { max-width: 100%; height: auto; background: #111; }
+    figcaption { font-size: 0.95rem; color: #333; }
+    a { color: #0b4f8a; }
+  </style>
+</head>
+<body>
+  <p><a href="index.html">回到总览</a> · 上一份：<a href="20261204-2119-caustic-fit.html">焦散被旧的方格切掉了</a></p>
+  <h1>sample 004 和 sample 4exp 的高清成图</h1>
+  <p class="meta">时间：2026-12-04 23:21（Asia/Shanghai） · 状态：已完成</p>
+
+  <p>sample 4exp 停在圆盘焦散这一版，和 sample 004 各渲一张干净的高清图。相机仍是 03 Close，镜头 27.26 mm，传感器 36 mm，水平适配，帧 240。之前的画面是 960×720，比例 4:3。1920×1080 仍按水平适配的话，竖向只留原来的 75%。sample 4exp 里亮度超过 200 的像素，有九成会落到被裁掉的顶上那一截，圆孔会被切掉。所以两张都是 1920×1440，正好是 960×720 的两倍，构图不变。这份 Blender 4.0.2 的降噪器枚举是空的，渲出来的是线性 EXR，再用 OpenImageDenoise 2.5.1 的高质量档、4 线程去噪，然后按各自工程的视图变换写成 PNG。两个 blend 都没有被保存。sample 004 仍是 101443883 字节，sample 4exp 仍是 101318057 字节，sample 003 仍是 100547136 字节，sample 002 仍是 193673018 字节。</p>
+
+  <h2>sample 004</h2>
+
+  <p>256 采样，CPU。Cycles 在第 96 个采样打印已用 13:32.80、剩余 22:18.56，加起来 35:51。EXR 写于 22:01，10909812 字节。去噪后的 PNG 是 1920×1440，2339391 字节，RGB 平均亮度 111.57，p99 是 195，最大 244。上一张 960×720、128 采样、没有去噪的验收图平均亮度是 111.56。两条几乎一样，说明视图变换没有把图压暗或抬亮。地面和两面墙上的彩纹还在，墙角的缝没有被涂掉。</p>
+
+  <figure>
+    <img src="assets/20261204-2321-final-1080/sample-004.png" alt="sample 004 的 1920×1440 成图">
+    <figcaption>sample 004，1920×1440，256 采样后再去噪。平均亮度 111.57，p99 是 195。方房间、方孔、薄水壳。</figcaption>
+  </figure>
+
+  <h2>sample 4exp</h2>
+
+  <p>同一套采样和去噪。Cycles 在第 242 个采样打印已用 01:04:40.79、剩余 03:43.93，加起来 01:08:25。EXR 写于 23:14，10741396 字节。PNG 1828733 字节，平均亮度 95.83，p99 是 202，最大 248。上一张 32 采样的图平均 135.07，p99 顶在 255。那张的平均被顶满的噪点抬高了。这一张圆盘上的彩网还在，外缘跟着圆墙，圆孔在雕像上方。远处墙上仍是淡的。</p>
+
+  <figure>
+    <img src="assets/20261204-2321-final-1080/sample-4exp.png" alt="sample 4exp 的 1920×1440 成图">
+    <figcaption>sample 4exp 的最终版，1920×1440，256 采样后再去噪。平均亮度 95.83，p99 是 202。半径 6.7051 m，地面焦散盖住圆盘。</figcaption>
+  </figure>
+
+  <h2>结论</h2>
+
+  <p>两张都是 1920×1440、256 采样，再用 OpenImageDenoise 2.5.1 高质量档去噪。sample 004 的渲染时钟在第 96 采样加总是 35:51，平均亮度 111.57，和 128 采样的验收图 111.56 一致。sample 4exp 在第 242 采样加总是 01:08:25，平均亮度 95.83，p99 是 202。1920×1080 会裁掉圆孔，所以没有用那个比例。</p>
+
+  <h2>还没验证的</h2>
+
+  <p>去噪会让最细的彩边略软。墙上那道窄纹在 sample 4exp 里仍然淡。没有 3840×2160。太阳方向仍算了两次。</p>
+</body>
+</html>
