@@ -1,0 +1,13 @@
+{
+  "floor_p99": 4.006,
+  "floor_bright": 0.109,
+  "floor_chroma": 1.064,
+  "wall_coherence": 0.511,
+  "floor_coherence": 0.086,
+  "nonzero": 117470,
+  "floor_mean": 0.268476,
+  "base_ptp": 0.00045,
+  "g09_ptp": 0.00748,
+  "water_ptp": 0.03553,
+  "seconds": 70.85
+}
