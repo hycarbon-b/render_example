@@ -1,0 +1,109 @@
+{
+  "count": 768,
+  "radius": 1.676275,
+  "axis": [
+    -1.425,
+    1.425
+  ],
+  "floor_mean": 0.215961,
+  "wall_mean": 0.39954,
+  "schemes": [
+    {
+      "id": "three-suns",
+      "seconds": 17.22,
+      "floor_mean": 0.05579,
+      "wall_mean": 0.074057,
+      "sources": [
+        {
+          "name": "sun 1",
+          "watts": 340.0,
+          "landed": 13.7254
+        },
+        {
+          "name": "sun 2",
+          "watts": 340.0,
+          "landed": 17.3689
+        },
+        {
+          "name": "sun 3",
+          "watts": 340.0,
+          "landed": 22.2215
+        }
+      ]
+    },
+    {
+      "id": "sun-sky",
+      "seconds": 9.94,
+      "floor_mean": 0.050975,
+      "wall_mean": 0.107758,
+      "sources": [
+        {
+          "name": "sun disk",
+          "watts": 840.0,
+          "landed": 33.9065
+        },
+        {
+          "name": "sky panel",
+          "watts": 160.0,
+          "landed": 29.663
+        }
+      ]
+    },
+    {
+      "id": "lantern",
+      "seconds": 19.85,
+      "floor_mean": 0.094464,
+      "wall_mean": 0.141742,
+      "sources": [
+        {
+          "name": "lantern 1",
+          "watts": 250.0,
+          "landed": 24.0677
+        },
+        {
+          "name": "lantern 2",
+          "watts": 250.0,
+          "landed": 20.944
+        },
+        {
+          "name": "lantern 3",
+          "watts": 250.0,
+          "landed": 27.17
+        },
+        {
+          "name": "lantern 4",
+          "watts": 250.0,
+          "landed": 25.4708
+        }
+      ]
+    },
+    {
+      "id": "g-volume",
+      "seconds": 15.13,
+      "floor_mean": 0.014732,
+      "wall_mean": 0.075983,
+      "sources": [
+        {
+          "name": "lifted Spot",
+          "watts": 673.0769230769231,
+          "landed": 14.1085
+        },
+        {
+          "name": "lifted Spot arm",
+          "watts": 173.07692307692307,
+          "landed": 2.8933
+        },
+        {
+          "name": "lifted Skylight form",
+          "watts": 115.38461538461539,
+          "landed": 11.9726
+        },
+        {
+          "name": "lifted Form fill",
+          "watts": 38.46153846153846,
+          "landed": 1.5867
+        }
+      ]
+    }
+  ]
+}
