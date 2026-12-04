@@ -1,0 +1,11 @@
+{
+  "samples": 32,
+  "seconds": 70.94,
+  "floor_mean": 0.472531,
+  "sources": [
+    "three-suns",
+    "sun-sky",
+    "lantern",
+    "g-volume"
+  ]
+}

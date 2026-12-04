@@ -300,9 +300,43 @@ def render_room(samples, spots_only):
     print("RENDER_DONE", round(time.perf_counter() - started, 2), flush=True)
 
 
+def render_packed(rgb, samples, filename):
+    vl.pack_atlas(rgb.astype(np.float32))
+    scene = bpy.context.scene
+    scene.render.engine = "CYCLES"
+    scene.cycles.device = "CPU"
+    scene.cycles.samples = int(samples)
+    scene.cycles.use_denoising = False
+    scene.cycles.caustics_refractive = False
+    scene.cycles.caustics_reflective = False
+    scene.render.resolution_x = 960
+    scene.render.resolution_y = 720
+    scene.render.resolution_percentage = 100
+    scene.frame_set(240)
+    scene.render.filepath = str(OUT / filename)
+    print("RENDER_START", filename, samples, "floor_mean", round(float(rgb[:256, :256].mean()), 6), flush=True)
+    started_render = time.perf_counter()
+    bpy.ops.render.render(write_still=True)
+    seconds = round(time.perf_counter() - started_render, 2)
+    blend = Path(bpy.data.filepath)
+    print("RENDER_PACKED", filename, seconds, blend.stat().st_size, blend.stat().st_mtime, flush=True)
+    return seconds
+
+
 def main():
     if not bpy.data.filepath.endswith("sample-002.blend"):
         raise RuntimeError("open sample-002.blend and do not save it")
+    if "room-stack" in argv():
+        samples = int(next(token for token in argv() if token.isdigit()))
+        rgb = np.load(ROOT / "samples/sample-003/renders/volume/all-stack/rgb.npy").astype(np.float32)
+        seconds = render_packed(rgb, samples, "room-all-lights.png")
+        (OUT / "room-all-lights.json").write_text(json.dumps({
+            "samples": samples,
+            "seconds": seconds,
+            "floor_mean": round(float(rgb[:256, :256].mean()), 6),
+            "sources": ["three-suns", "sun-sky", "lantern", "g-volume"],
+        }, indent=2))
+        return
     grid = int(argv()[0])
     count = int(argv()[1])
     samples = int(argv()[2])
