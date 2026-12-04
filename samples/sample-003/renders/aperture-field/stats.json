@@ -1,7 +1,7 @@
 {
   "grid": 32,
   "count": 384,
-  "samples": 8,
+  "samples": 32,
   "dispersion_gain": 7.0,
   "source": [
     -1.6,
@@ -39,6 +39,7 @@
   "binned_wall_coherence": 0.103,
   "raw_floor_chroma": 1.204,
   "binned_floor_chroma": 5.464,
+  "room_field_seconds": 69.76,
   "blend_bytes": 193673018,
   "blend_mtime": 1796333426.899984
 }

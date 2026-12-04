@@ -362,6 +362,30 @@ def main():
     stats["raw_floor_chroma"] = raw_measure["floor_chroma"]
     stats["binned_floor_chroma"] = bin_measure["floor_chroma"]
     print("COMPARE", json.dumps({k: stats[k] for k in stats if "floor" in k or "wall" in k or k == "floor_corr"}), flush=True)
+    if "room-field" in argv():
+        vl.pack_atlas(reference)
+        scene = bpy.context.scene
+        scene.render.engine = "CYCLES"
+        scene.cycles.device = "CPU"
+        scene.cycles.samples = int(samples)
+        scene.cycles.use_denoising = False
+        scene.cycles.caustics_refractive = False
+        scene.cycles.caustics_reflective = False
+        scene.render.resolution_x = 960
+        scene.render.resolution_y = 720
+        scene.render.resolution_percentage = 100
+        scene.frame_set(240)
+        scene.render.filepath = str(OUT / "room-field.png")
+        print("RENDER_START room-field", samples, flush=True)
+        started_render = time.perf_counter()
+        bpy.ops.render.render(write_still=True)
+        stats["room_field_seconds"] = round(time.perf_counter() - started_render, 2)
+        blend = Path(bpy.data.filepath)
+        stats["blend_bytes"] = blend.stat().st_size
+        stats["blend_mtime"] = blend.stat().st_mtime
+        (OUT / "stats.json").write_text(json.dumps(stats, indent=2))
+        print("ROOM_FIELD_DONE", stats["room_field_seconds"], flush=True)
+        return
     if "field-only" in argv():
         stats["blend_bytes"] = Path(bpy.data.filepath).stat().st_size
         stats["blend_mtime"] = Path(bpy.data.filepath).stat().st_mtime

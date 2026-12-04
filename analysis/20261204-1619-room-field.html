@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>出口光场的房间渲染</title>
+  <style>
+    body { font-family: "Source Han Sans SC", "Noto Sans CJK SC", sans-serif; max-width: 48rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.65; color: #1c1c1c; }
+    h1 { font-size: 1.55rem; line-height: 1.3; }
+    h2 { font-size: 1.2rem; margin-top: 2rem; }
+    .meta { color: #444; }
+    img { max-width: 100%; height: auto; background: #111; }
+    figcaption { font-size: 0.95rem; color: #333; }
+    a { color: #0b4f8a; }
+  </style>
+</head>
+<body>
+  <p><a href="index.html">回到总览</a> · 上一份：<a href="20261204-1612-aperture-field.html">开口出口的色散光场</a></p>
+  <h1>出口光场的房间渲染</h1>
+  <p class="meta">时间：2026-12-04 16:19（Asia/Shanghai） · 状态：已完成</p>
+
+  <p>要回答的是：按折射规则重算的出口光线，放进房间之后的渲染图是什么样。灯仍是 (−1.60, 1.65, 5.85) 的 1000 W 点光源，玻璃仍是 X03，色散增益 7，孔径 384×384。13.4 万条出射光线投到地面、左墙、后墙和 Lucy 上，地面平均 0.253001。这张图写进材质里原来的焦散缓存，Cached light weight 仍是 0.72。G 组灯保持原位。960×720、32 采样、没有降噪，用时 69.76 秒。sample 002 的工程没有写，仍是 193673018 字节。</p>
+
+  <p>整张图 RGB 平均亮度 79.51，p99 是 193。地面是交叉的亮网，网边上有色散的彩边。左墙是几组斜着的光帘，帘的边缘同样分开成色带。雕像的明暗仍来自 G 组灯，裙子和火炬的受光和以前的成品同一档。成品那张 32 采样图的平均亮度是 80.5，p99 是 194。这次的出口光线和那张成品落在同一亮度上。</p>
+
+  <figure>
+    <img src="assets/20261204-1619-room-field/room.png" alt="出口光线写进焦散缓存后的房间">
+    <figcaption>出口光线投到接收面之后的房间图。32 采样，用时 69.76 秒，平均亮度 79.51，p99 是 193。地面是带彩边的网，左墙是带彩边的帘。</figcaption>
+  </figure>
+
+  <h2>结论</h2>
+
+  <p>重算的出口光线写进焦散缓存再渲，32 采样、69.76 秒，得到平均亮度 79.51、p99 为 193 的房间图。地面是交叉网，左墙是光帘，色边留在亮纹两侧。亮度和 sample 002 的成品同一档。</p>
+
+  <h2>还没验证的</h2>
+
+  <p>这张图走的是接收面上的自发光，强度 0.72，只对相机光线和光泽光线打开。上一页那些聚光没有参与这张图。32 采样的颗粒还在。没有 3840×2160。</p>
+</body>
+</html>
