@@ -1,0 +1,77 @@
+{
+  "mode": "all",
+  "renders": [
+    {
+      "file": "witness-gated-off.png",
+      "seconds": 59.56,
+      "samples": 48,
+      "open": false,
+      "lights": false
+    },
+    {
+      "file": "witness-open-off.png",
+      "seconds": 221.33,
+      "samples": 96,
+      "open": true,
+      "lights": false
+    },
+    {
+      "file": "hero-gated-off.png",
+      "seconds": 52.04,
+      "samples": 32,
+      "open": false,
+      "lights": false
+    },
+    {
+      "file": "hero-open-off.png",
+      "seconds": 222.48,
+      "samples": 64,
+      "open": true,
+      "lights": false
+    },
+    {
+      "file": "hero-gated-on.png",
+      "seconds": 75.01,
+      "samples": 32,
+      "open": false,
+      "lights": true
+    },
+    {
+      "file": "hero-open-on.png",
+      "seconds": 205.24,
+      "samples": 48,
+      "open": true,
+      "lights": true
+    }
+  ],
+  "witness_difference": {
+    "left": "witness-gated-off.png",
+    "right": "witness-open-off.png",
+    "difference": "witness-difference.png",
+    "difference_gain": 4.0,
+    "left_mean": 0.39392,
+    "right_mean": 0.49206,
+    "abs_mean": 0.09815,
+    "abs_p99": 0.35226
+  },
+  "hero_off_difference": {
+    "left": "hero-gated-off.png",
+    "right": "hero-open-off.png",
+    "difference": "hero-off-difference.png",
+    "difference_gain": 4.0,
+    "left_mean": 0.23443,
+    "right_mean": 0.34778,
+    "abs_mean": 0.11357,
+    "abs_p99": 0.27978
+  },
+  "hero_on_difference": {
+    "left": "hero-gated-on.png",
+    "right": "hero-open-on.png",
+    "difference": "hero-on-difference.png",
+    "difference_gain": 4.0,
+    "left_mean": 0.34672,
+    "right_mean": 0.41497,
+    "abs_mean": 0.07186,
+    "abs_p99": 0.23498
+  }
+}

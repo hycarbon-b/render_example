@@ -3,3 +3,4 @@ rendercomp/rendercomp/code/meshes/large/lucy.obj filter=lfs diff=lfs merge=lfs -
 samples/sample-001/sample-001.blend filter=lfs diff=lfs merge=lfs -text
 samples/sample-002/sample-002.blend filter=lfs diff=lfs merge=lfs -text
 samples/sample-003/sample-003.blend filter=lfs diff=lfs merge=lfs -text
+samples/sample-003/exp-caustic-light/exp-caustic-light.blend filter=lfs diff=lfs merge=lfs -text

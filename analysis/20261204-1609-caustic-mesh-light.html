@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>焦散自发光当作面光源</title>
+  <style>
+    body { font-family: "Source Han Sans SC", "Noto Sans CJK SC", sans-serif; max-width: 48rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.65; color: #1c1c1c; }
+    h1 { font-size: 1.55rem; line-height: 1.3; }
+    h2 { font-size: 1.2rem; margin-top: 2rem; }
+    .meta { color: #444; }
+    code { font-family: ui-monospace, monospace; font-size: 0.92em; }
+    a { color: #0b4f8a; }
+    img { max-width: 100%; height: auto; background: #111; }
+    figure { margin: 1.2rem 0; }
+    figcaption { color: #333; font-size: 0.95rem; }
+  </style>
+</head>
+<body>
+  <p><a href="index.html">回到总览</a> · 上一份：<a href="20261204-1542-caustic-shader.html">焦散图怎样进到材质上</a></p>
+  <h1>焦散自发光当作面光源</h1>
+  <p class="meta">时间：2026-12-04 16:09（Asia/Shanghai） · 状态：已完成</p>
+
+  <p>要回答的是：sample 003 里已经算好的焦散图，能不能从“只画在画面上的自发光”变成一盏灯，让旁边的表面用自己的 Principled 着色器去接这层光。实验单独放在 <code>samples/sample-003/exp-caustic-light/</code>。工程文件是 <code>exp-caustic-light.blend</code>，脚本是 <code>build_exp.py</code>。<code>sample-003.blend</code> 和 sample 002 都没有改。</p>
+
+  <h2>图集和节点</h2>
+
+  <p>用的是 <code>sample-003.blend</code> 里已经打包的 <code>Optical irradiance | animated atlas</code>，768×616，Non-Color。读出来的最大值是红 18.405、绿 20.792、蓝 12.743，平均是 0.0835、0.0783、0.0704，大于 0.0001 的像素有 112164 个。这一轮没有重新追光子。源文件里四块接收材质的 Emission Strength 是断开的，默认值 0，所以打开源文件时焦散其实不亮。<code>Cached light weight</code> 仍在，第一项默认 0.72，第二项接着 <code>max(Is Camera Ray, Is Glossy Ray)</code>。四块材质是地板的 ARCH | Satin Polished Concrete.001、左墙的 ARCH | Warm Architectural Concrete.001、后墙的 ARCH | Warm Architectural Concrete.002，以及 Lucy 的 LUCY | Natural Aged Marble.001。</p>
+
+  <p>实验把 <code>Cached light weight</code> 的输出重新接到 Emission 的 Strength。两侧对照都把第一项设成 1，所以相机看到的落点亮度是底色 ×（E/π），比 sample 002 成品里的 0.72 更亮，但两张对照图彼此用的是同一个 1。限制那一侧，第二项仍由相机光线和光泽光线的最大值驱动，并且 <code>emission_sampling</code> 设成 NONE。打开的一侧，第二项改成常数 1，漫反射光线也能看到这层光，<code>emission_sampling</code> 设成 FRONT_BACK。Cycles 的 light tree 开着，折射焦散和反射焦散都关着，漫反射和光泽的弹射次数都是 4。世界背景强度仍是 0.012。</p>
+
+  <p>源场景里还有一盏 sample 003 方案测试留下的 Caustic overhead，位置 (−1.60, 1.65, 5.85)，280 W。实验里把它隐藏，能量写成 0，避免它和焦散图抢光。G 组四盏灯的瓦数没改：Spot 140 W，Spot arm 36 W，Skylight form 8 W，Form fill 8 W。保存下来的 <code>exp-caustic-light.blend</code> 是打开的那一侧，G 组灯参与渲染，相机是原来的 03 Close，960×720，48 采样。</p>
+
+  <h2>三颗没有焦散图的球</h2>
+
+  <p>地板、左墙、后墙和 Lucy 自己带着焦散自发光，表面不会被自己的 Emission 照亮。要看着色器怎么接这层光，得用没有这张图的物体。底座本来就没有。另外在底座朝向相机的一侧放了三颗半径 0.12 m 的球，球心高度 0.12 m，都只有 Principled BSDF。灰球在 (−0.518, 0.100, 0.12)，底色 0.75，粗糙度 1。黑亮球在 (−0.286, 0.348, 0.12)，底色 0.03，粗糙度 0.05，Specular IOR Level 为 1。绿球在 (−0.054, 0.597, 0.12)，底色 (0.12, 0.42, 0.16)，粗糙度 0.85。近景相机 Exp witness camera 在 (1.264, −1.002, 0.54)，50 mm，对着黑亮球。</p>
+
+  <h2>关掉 G 组灯</h2>
+
+  <p>近景 960×720。限制的一侧 48 采样，用时 59.56 秒。打开的一侧 96 采样，用时 221.33 秒。两张图都没有降噪。这台 Blender 4.0.2 的 <code>cycles.denoiser</code> 枚举是空的，接不上 OpenImageDenoise。</p>
+
+  <p>限制的一侧，灰球和绿球几乎是黑的，雕像和底座也是剪影。黑亮球的表面上映出地面的焦散纹，因为光泽光线本来就看得到这层自发光。地面和墙的亮纹是相机直接看到的 Emission。打开之后，灰球变成受光的灰色，绿球显出自己的绿色，底座顶面和雕像的大理石被地面和墙照亮。黑亮球仍然映着焦散纹。显示参考下的整幅平均亮度从 0.39392 变成 0.49206，绝对差的平均是 0.09815，99 分位是 0.35226。差图把绝对差乘了 4。</p>
+
+  <figure>
+    <img src="assets/20261204-1609-caustic-mesh-light/witness-gated-off.png" alt="关灯且焦散只对相机和光泽可见，灰球和绿球是黑的">
+    <figcaption>G 组灯关闭，焦散只对相机和光泽光线可见。灰球、绿球、底座和雕像没有接到这层光。黑亮球映出地面焦散。</figcaption>
+  </figure>
+  <figure>
+    <img src="assets/20261204-1609-caustic-mesh-light/witness-open-off.png" alt="关灯且焦散对所有光线可见，灰球发灰、绿球发绿">
+    <figcaption>同一相机、同一张图集、强度仍是 1，漫反射也能看到自发光。灰球按自己的 0.75 底色受光，绿球按自己的绿色受光，雕像和底座被照亮。</figcaption>
+  </figure>
+  <figure>
+    <img src="assets/20261204-1609-caustic-mesh-light/witness-difference.png" alt="两张近景的绝对差乘 4，球和雕像是亮的">
+    <figcaption>显示参考亮度的绝对差乘 4。亮的是三颗球、底座和雕像。地面上已经由相机直接看到的焦散纹大部分抵消了。</figcaption>
+  </figure>
+
+  <p>同一组开关放到展厅相机 03 Close 上。限制的一侧 32 采样，52.04 秒，平均亮度 0.23443。打开的一侧 64 采样，222.48 秒，平均亮度 0.34778。绝对差平均 0.11357，99 分位 0.27978。打开之后，天花板、远处的墙和雕像都接到了焦散面光源，画面比近景更噪。采样数已经是限制一侧的两倍，颗粒仍然更重。打开一侧每个采样大约 3.5 秒，限制一侧大约 1.6 秒，光树要把四块带贴图的网格算进去。</p>
+
+  <figure>
+    <img src="assets/20261204-1609-caustic-mesh-light/hero-gated-off.png" alt="关灯的展厅，雕像是剪影，墙和地面有焦散纹">
+    <figcaption>展厅相机，G 组灯关闭，焦散只对相机和光泽可见。雕像是剪影，墙和地面的纹是直接看到的自发光。</figcaption>
+  </figure>
+  <figure>
+    <img src="assets/20261204-1609-caustic-mesh-light/hero-open-off.png" alt="关灯的展厅，雕像、墙和天花板被焦散照亮">
+    <figcaption>焦散对所有光线可见。雕像、底座、天花板和焦散照不到的墙面被这层光照亮，同时颗粒变多。</figcaption>
+  </figure>
+
+  <h2>G 组灯开着</h2>
+
+  <p>G 组四盏灯参与之后，主光已经把雕像和三颗球照亮，焦散面光源变成额外的一份。限制的一侧 32 采样，75.01 秒，平均亮度 0.34672。打开的一侧 48 采样，205.24 秒，平均亮度 0.41497。绝对差平均 0.07186，99 分位 0.23498，比关灯时的 0.11357 小。绿球在两侧都是绿的，因为 140 W 的主光已经打到它。打开一侧的雕像和墙更亮，也更噪。每个采样大约 4.3 秒，限制一侧大约 2.3 秒。</p>
+
+  <figure>
+    <img src="assets/20261204-1609-caustic-mesh-light/hero-gated-on.png" alt="G 组灯开着，焦散只对相机和光泽可见">
+    <figcaption>G 组灯开着，焦散仍只对相机和光泽可见。雕像的明暗来自主光，墙和地面的焦散纹是自发光。</figcaption>
+  </figure>
+  <figure>
+    <img src="assets/20261204-1609-caustic-mesh-light/hero-open-on.png" alt="G 组灯开着，焦散同时作为面光源">
+    <figcaption>G 组灯开着，焦散同时是面光源。房间更亮，雕像上的颗粒也更明显。主光仍占着明暗的大部分。</figcaption>
+  </figure>
+
+  <h2>结论</h2>
+
+  <p>可以把这张焦散图当成灯。前提是 Emission 的强度对漫反射光线也是 1，并且材质的 emission sampling 打开。关灯时，没有焦散图的表面会按自己的底色和粗糙度接这层光：灰球是灰的，绿球是绿的，黑亮球在两侧都会映出焦散，因为它走的是本来就放行的光泽光线。G 组灯开着时，这份光还在，只是叠在 140 W 主光上面，差别更小。</p>
+
+  <p>地板和墙上那些亮纹，相机看到的仍是底色 ×（E/π）这层自发光。图集里没有入射方向，落点自己的高光和法线没有改用 Principled 去对入射光着色。打开之后的噪声来自高频贴图铺在大网格上，Cycles 按面积抽样。96 采样的近景和 64 采样的展厅图都还是颗粒状的。</p>
+
+  <h2>还没验证的</h2>
+
+  <p>没有换一张新的光子图，也没有把强度改回 0.72 再渲一张。没有测到入射方向，所以落点上的纹还不是着色器对焦散入射光的高光。这台 Blender 没有可用的降噪器，画面都是原始采样。采样没有超过近景的 96 和展厅关灯的 64。分辨率是 960×720。</p>
+</body>
+</html>
