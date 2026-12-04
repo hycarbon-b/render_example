@@ -1,0 +1,54 @@
+[
+  {
+    "name": "Spot",
+    "z": 3.55,
+    "axis_z": -0.746,
+    "radius": 0.23999999463558197,
+    "size": [
+      0.0,
+      0.0
+    ],
+    "energy": 140.0,
+    "fraction": 0.0,
+    "mean_base": 0.0
+  },
+  {
+    "name": "Spot arm",
+    "z": 3.62,
+    "axis_z": -0.902,
+    "radius": 0.20000000298023224,
+    "size": [
+      0.0,
+      0.0
+    ],
+    "energy": 36.0,
+    "fraction": 0.0,
+    "mean_base": 0.0
+  },
+  {
+    "name": "Skylight form",
+    "z": 3.78,
+    "axis_z": -1.0,
+    "radius": 0.0,
+    "size": [
+      2.0,
+      2.0
+    ],
+    "energy": 8.0,
+    "fraction": 0.0,
+    "mean_base": 0.0
+  },
+  {
+    "name": "Form fill",
+    "z": 2.55,
+    "axis_z": -0.577,
+    "radius": 0.0,
+    "size": [
+      2.2,
+      2.2
+    ],
+    "energy": 8.0,
+    "fraction": 0.0,
+    "mean_base": 0.0
+  }
+]

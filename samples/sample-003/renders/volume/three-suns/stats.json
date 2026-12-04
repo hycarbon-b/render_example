@@ -1,0 +1,57 @@
+{
+  "floor_p99": 1.152,
+  "floor_bright": 0.176,
+  "floor_chroma": 0.258,
+  "wall_coherence": 0.55,
+  "floor_coherence": 0.21,
+  "nonzero": 114459,
+  "floor_core": 0.0542,
+  "floor_soft": 0.3823,
+  "floor_mean": 0.121155,
+  "id": "three-suns",
+  "seconds": 18.0,
+  "sources": [
+    {
+      "name": "sun 1",
+      "kind": "sphere",
+      "watts": 340.0,
+      "radius": 0.045,
+      "size": [],
+      "center": [
+        -1.05,
+        2.85,
+        7.4
+      ],
+      "landed": 17.0098,
+      "seconds": 6.31
+    },
+    {
+      "name": "sun 2",
+      "kind": "sphere",
+      "watts": 340.0,
+      "radius": 0.045,
+      "size": [],
+      "center": [
+        -2.35,
+        2.35,
+        6.9
+      ],
+      "landed": 21.2999,
+      "seconds": 6.0
+    },
+    {
+      "name": "sun 3",
+      "kind": "sphere",
+      "watts": 340.0,
+      "radius": 0.045,
+      "size": [],
+      "center": [
+        -0.75,
+        2.05,
+        6.7
+      ],
+      "landed": 26.9948,
+      "seconds": 5.65
+    }
+  ]
+}
