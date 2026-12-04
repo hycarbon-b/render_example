@@ -1,0 +1,47 @@
+{
+  "grid": 32,
+  "count": 384,
+  "samples": 16,
+  "dispersion_gain": 7.0,
+  "source": [
+    -1.6,
+    1.65,
+    5.85
+  ],
+  "watts": {
+    "R": 58.186,
+    "G": 52.35,
+    "B": 43.131
+  },
+  "cells": {
+    "R": 1024,
+    "G": 1024,
+    "B": 1024
+  },
+  "spread_deg_median": {
+    "R": 0.787,
+    "G": 0.801,
+    "B": 0.874
+  },
+  "spread_deg_p90": {
+    "R": 1.264,
+    "G": 1.331,
+    "B": 1.471
+  },
+  "split_deg_median": 0.787,
+  "split_deg_p90": 1.44,
+  "raw_floor_mean": 0.253001,
+  "binned_floor_mean": 0.257192,
+  "floor_corr": 0.441,
+  "raw_floor_coherence": 0.572,
+  "binned_floor_coherence": 0.13,
+  "raw_wall_coherence": 0.506,
+  "binned_wall_coherence": 0.103,
+  "raw_floor_chroma": 1.204,
+  "binned_floor_chroma": 5.464,
+  "spots": 3072,
+  "spot_watts": 153.667,
+  "spots_only": true,
+  "blend_bytes": 193673018,
+  "blend_mtime": 1796333426.899984
+}
