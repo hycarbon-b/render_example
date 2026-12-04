@@ -5,13 +5,13 @@
     2.13091626,
     -2.13091626
   ],
-  "floor_mean": 0.400559,
+  "floor_mean": 0.098869,
   "wall_mean": 0.02646,
   "schemes": [
     {
       "id": "three-suns",
-      "seconds": 15.76,
-      "floor_mean": 0.096863,
+      "seconds": 17.01,
+      "floor_mean": 0.021985,
       "wall_mean": 0.004678,
       "sources": [
         {
@@ -33,8 +33,8 @@
     },
     {
       "id": "sun-sky",
-      "seconds": 10.72,
-      "floor_mean": 0.098855,
+      "seconds": 9.85,
+      "floor_mean": 0.025279,
       "wall_mean": 0.006865,
       "sources": [
         {
@@ -51,8 +51,8 @@
     },
     {
       "id": "lantern",
-      "seconds": 19.99,
-      "floor_mean": 0.172764,
+      "seconds": 20.03,
+      "floor_mean": 0.040859,
       "wall_mean": 0.009014,
       "sources": [
         {
@@ -79,8 +79,8 @@
     },
     {
       "id": "g-volume",
-      "seconds": 14.91,
-      "floor_mean": 0.032078,
+      "seconds": 16.33,
+      "floor_mean": 0.010746,
       "wall_mean": 0.005904,
       "sources": [
         {

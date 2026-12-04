@@ -31,6 +31,8 @@ COUNT = 768
 AXIS = np.array([2.13091626, -2.13091626])
 RADIUS = 6.7051
 FLOOR_RADIUS = RADIUS + 0.20
+FLOOR_SIDE = FLOOR_RADIUS * 2.0
+FLOOR_ORIGIN = AXIS - FLOOR_RADIUS
 APERTURE = 0.98
 WALL_SPAN = (2.0 * math.pi * RADIUS) * 4.0
 
@@ -102,8 +104,8 @@ def splat_round(self, atlas, origin, direction, flux):
                 atlas[yy : yy + photon_cache.VX, xx : xx + photon_cache.VX] += density[iz]
             continue
         if receiver == 0:
-            uv = (pts[:, [0, 1]] + 3.0) / 6.0
-            span = 36.0
+            uv = (pts[:, [0, 1]] - FLOOR_ORIGIN) / FLOOR_SIDE
+            span = FLOOR_SIDE * FLOOR_SIDE
         else:
             along = (np.arctan2(pts[:, 1] - AXIS[1], pts[:, 0] - AXIS[0]) + math.pi) / (2.0 * math.pi)
             height = np.clip(pts[:, 2] / 4.0, 0.0, 1.0)
