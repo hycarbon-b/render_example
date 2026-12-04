@@ -1,0 +1,96 @@
+{
+  "scheme": "square",
+  "lucy": {
+    "flame_verts": 17863,
+    "plinth_verts": 81347,
+    "remaining_verts": 1303584,
+    "flame_axis": [
+      -1.5282,
+      0.7351
+    ],
+    "cup": [
+      -1.5306,
+      0.7328,
+      2.7587
+    ],
+    "plinth_cut_z": 0.255,
+    "new_min_z_before_drop": 0.255,
+    "drop_m": -0.194,
+    "bottom_band_z": [
+      0.255,
+      0.259,
+      0.2747
+    ],
+    "bottom_radius_m": [
+      0.2837,
+      0.4048
+    ],
+    "bottom_radius_ratio": 1.427,
+    "base_boundary_verts": 0,
+    "crystal_location": [
+      -1.5282,
+      0.7351,
+      2.5567
+    ],
+    "crystal_verts": 38,
+    "crystal_faces": 42
+  },
+  "disc": {
+    "center": [
+      -1.25,
+      1.25,
+      0.03
+    ],
+    "radius_m": 1.05,
+    "top_z": 0.06,
+    "gold_inner_m": 1.018,
+    "gold_outer_m": 1.048,
+    "gold_z": [
+      0.058,
+      0.065
+    ],
+    "gold_object": "Pedestal | gold inlay"
+  },
+  "shell": {
+    "ceiling": {
+      "ceiling west": 4,
+      "ceiling east": 4,
+      "ceiling south": "rebuilt",
+      "ceiling north": "rebuilt"
+    },
+    "hole": [
+      -2.678,
+      -0.522,
+      0.522,
+      2.678
+    ],
+    "trim_inner": [
+      -2.612,
+      -0.588,
+      0.588,
+      2.612
+    ],
+    "trim_z": [
+      4.013,
+      4.046
+    ],
+    "trim_min_z": 4.013
+  },
+  "joints": [
+    {
+      "object": "Joint | left-back",
+      "faces": 400,
+      "uv": "Joint"
+    },
+    {
+      "object": "Joint | left-ceiling",
+      "faces": 352,
+      "uv": "Joint"
+    },
+    {
+      "object": "Joint | back-ceiling",
+      "faces": 352,
+      "uv": "Joint"
+    }
+  ]
+}
