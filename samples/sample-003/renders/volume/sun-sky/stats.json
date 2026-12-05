@@ -1,0 +1,46 @@
+{
+  "floor_p99": 1.129,
+  "floor_bright": 0.144,
+  "floor_chroma": 0.275,
+  "wall_coherence": 0.6,
+  "floor_coherence": 0.169,
+  "nonzero": 190198,
+  "floor_core": 0.052,
+  "floor_soft": 0.3478,
+  "floor_mean": 0.118296,
+  "id": "sun-sky",
+  "seconds": 10.23,
+  "sources": [
+    {
+      "name": "sun disk",
+      "kind": "sphere",
+      "watts": 840.0,
+      "radius": 0.06,
+      "size": [],
+      "center": [
+        -1.05,
+        2.85,
+        7.4
+      ],
+      "landed": 42.0211,
+      "seconds": 6.02
+    },
+    {
+      "name": "sky panel",
+      "kind": "rect",
+      "watts": 160.0,
+      "radius": 0.0,
+      "size": [
+        1.5,
+        1.5
+      ],
+      "center": [
+        -1.6,
+        1.6,
+        5.3
+      ],
+      "landed": 34.4776,
+      "seconds": 4.18
+    }
+  ]
+}

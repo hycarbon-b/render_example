@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>sample 001 的完整分辨率渲染</title>
+  <style>
+    body { font-family: "Source Han Sans SC", "Noto Sans CJK SC", sans-serif; max-width: 48rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.65; color: #1c1c1c; }
+    h1 { font-size: 1.55rem; line-height: 1.3; }
+    .meta { color: #444; }
+    code { font-family: ui-monospace, monospace; font-size: 0.92em; }
+    img { max-width: 100%; height: auto; background: #111; }
+    figcaption { font-size: 0.95rem; color: #333; }
+    a { color: #0b4f8a; }
+  </style>
+</head>
+<body>
+  <p><a href="index.html">回到总览</a> · 上一份：<a href="20261204-0124-sample-001.html">sample 001：用 OBJ 和 JSON 搭出的场景</a></p>
+  <h1>sample 001 的完整分辨率渲染</h1>
+  <p class="meta">时间：2026-12-04 01:53（Asia/Shanghai） · 状态：已完成</p>
+
+  <h2>这次要回答的问题</h2>
+  <p>按 <code>camera.json</code> 记录的分辨率，把 sample 001 渲成一张完整的图，而不是 960×540 的预览。</p>
+
+  <h2>做过的事</h2>
+  <p><code>camera.json</code> 里相机 <code>03 Close</code> 的 <code>resolution</code> 是 3840、2160、百分比 100，再重复写出 3840 和 2160。上一张预览把宽和高各缩小到四分之一。这次打开已经搭好的 <code>samples/sample-001/sample-001.blend</code>，只改输出分辨率，场景、相机、灯和材质都没有动。渲染仍是 Blender 4.0.2 的 Cycles CPU，128 采样，Filmic，曝光 0，最大反弹 8，焦散关闭，没有降噪。</p>
+  <p>Blender 打印 <code>Time: 15:00.58</code>，其中保存用了 00:00.81。输出文件是 <code>samples/sample-001/render-3840x2160.png</code>。PNG 头里的宽高是 3840×2160，文件 13017740 字节，SHA-256 是 <code>a1839421633fca779dd7e2177b68afe1d278ae624674a59c6ead92ade62df808</code>。工程随后按这个分辨率存回 <code>sample-001.blend</code>。<code>build_scene.py</code> 的输出也改成同一分辨率和同一文件名，避免以后重跑又写成 960×540。</p>
+  <p>画面和预览是同一个机位。浅色带翼人像 Lucy 站在两面墙交成的转角，地面在下方，天花偏上有一块矩形开口。开口里仍是玻璃和水面那两层网格，从相机这一侧看是一块高对比的细碎亮斑。墙和地面是灰米色。像素数是预览的 16 倍，颗粒比 960×540 那张细，但 128 采样、没有降噪，墙面近看仍有噪声。</p>
+
+  <h2>结论</h2>
+  <p>完整分辨率的图已经写出，尺寸与 <code>camera.json</code> 的 3840×2160 一致。构图和 sample 001 的预览相同：Lucy 在转角，天花开口是玻璃和水面。这个结论依赖的前提是：用的是已经装配好的工程，只提高了分辨率，没有补上噪波、凹凸和焦散缓存。</p>
+
+  <h2>尚未验证</h2>
+  <p>没有把采样加到能把墙面噪声去掉的程度，也没有打开降噪。开口里的细碎亮斑仍然没有拆成单独的玻璃层和水面层来对照。清单里的材质组节点图没有重建。</p>
+
+  <figure>
+    <img src="assets/20261204-0153-sample-001-full/render-3840x2160.png" alt="3840×2160：转角里的 Lucy，天花开口是一块发亮的矩形">
+    <figcaption>Cycles 128 采样、3840×2160，用时 15:00.58。图证明这一张是相机清单上的完整分辨率，而不是缩小的预览。文件在 <code>samples/sample-001/render-3840x2160.png</code>。</figcaption>
+  </figure>
+
+  <p><a href="index.html">回到总览</a></p>
+</body>
+</html>

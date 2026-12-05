@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>接缝 UV 没有生效，地面焦散已改回同一套</title>
+  <style>
+    body { font-family: "Source Han Sans SC", "Noto Sans CJK SC", sans-serif; max-width: 48rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.65; color: #1c1c1c; }
+    h1 { font-size: 1.55rem; line-height: 1.3; }
+    h2 { font-size: 1.2rem; margin-top: 2rem; }
+    .meta { color: #444; }
+    code { font-family: ui-monospace, monospace; font-size: 0.92em; }
+    img { max-width: 100%; height: auto; background: #111; }
+    figcaption { font-size: 0.95rem; color: #333; }
+    a { color: #0b4f8a; }
+  </style>
+</head>
+<body>
+  <p><a href="index.html">回到总览</a> · 上一份：<a href="20261204-2321-final-1080.html">sample 004 和 sample 4exp 的高清成图</a></p>
+  <h1>接缝 UV 没有生效，地面焦散已改回同一套</h1>
+  <p class="meta">时间：2026-12-05 00:16（Asia/Shanghai） · 状态：已完成</p>
+
+  <p>这次要回答两件事。第一，sample 004 墙和墙、墙和天花之间的接缝，有没有靠 UV 画出来。第二，sample 4exp 地面上的焦散为什么和 sample 004 不像。sample 004 的工程没有改。sample 4exp 的焦散图已经按 sample 004 那一套重算，并另渲了一张 1920×1440、256 采样、去噪后的成图。</p>
+
+  <h2>接缝 UV 没有留在工程里</h2>
+
+  <p>19:09 那一版曾经做过这件事。左墙和后墙按米写入 UV，材质组叫 <code>ARCH | Corner wall</code>，沿 UV 的 X 每 2 m 把颜色压暗一截，另外在墙面上切了四条 18 mm 的槽。20:05 那一版把槽拆掉，并把两面墙重新做成 8 个顶点的盒子，材质组指回 <code>ARCH | Warm Architectural Concrete</code>。重建盒子时，原来的 UV 层一起被清掉了。</p>
+
+  <p>现在打开的 <code>samples/sample-004/sample-004.blend</code> 是 101443883 字节。左墙和后墙都没有 UV 层。<code>ARCH | Corner wall</code> 这个节点组不在文件里。左墙材质是 <code>ARCH | Warm Architectural Concrete.001</code>，后墙是 <code>.002</code>，两边用的组都是 <code>ARCH | Warm Architectural Concrete</code>，不是接缝那一组。所以画面上没有沿 UV 压暗的缝。</p>
+
+  <p>交角现在只是几何叠在一起。左墙范围是 x [−3.2, −3.0]、y [−3.0, 3.025]、z [0, 4.035]，伸进后墙 2.5 cm，向上伸进天花 3.5 cm。后墙范围是 x [−3.2, 3.2]、y [3.0, 3.2]、z [0, 4.035]，同样伸进天花 3.5 cm。20:05 那页用红色世界测过，这条暗线不是穿到背景的洞，是凹角自己的阴影，再加上开口四周的旧窗框。</p>
+
+  <h2>两张地面焦散不是同一套光</h2>
+
+  <p>sample 004 的场景属性 <code>caustic_scheme</code> 是 <code>all-lights</code>，光源仍是三盏远灯、太阳加天光、四盏近灯和抬高的 G 组。打包进工程的焦散图，左下角那块 256×256 的地面，和 <code>samples/sample-003/renders/volume/all-stack/rgb.npy</code> 的地面块相关系数是 1.0，平均 0.472531。这张图是用 X03 玻璃烤的：玻璃底面 z 从 3.9938 到 4.0142，高低差 0.0203 m，标准差 0.00498；水面高低差 0.0237 m，标准差 0.00338。玻璃顶面另有一条振幅 0.004 m 的波。出射口是半宽 0.972 m 的正方形。</p>
+
+  <p>这张图烤完之后，sample 004 又把玻璃底面的起伏乘了 2，水面乘了 1.7。现在玻璃底面高低差是 0.0407 m，标准差 0.00996，正好是原来的 2 倍；水面高低差 0.0403 m，标准差 0.00575，是原来的 1.70 倍。焦散图没有跟着重烤。折射焦散在 Cycles 里是关的，所以看得见的波纹不会再在地上打出第二套纹。sample 004 地面上的网，仍是放大波纹之前的那张图。</p>
+
+  <p>sample 4exp 上一张成图用的是后来重追的圆盘图。那一次读的是已经放大过的隐藏方玻璃，高低差 0.0407 m，玻璃顶面当成平的，出射口改成半径 0.98 m 的圆。地面 256 个像素铺在边长 13.8102 m 的正方形上，一个像素 5.40 cm。sample 004 是 256 个像素铺 6 m，一个像素 2.34 cm。同一块看得见的地面，x 从 −2.6 到 0.8、y 从 −0.4 到 2.8，两张图的相关系数只有 0.719。画面上 sample 004 是细的亮线网，sample 4exp 是被抹开的彩色块。</p>
+
+  <h2>按同一套重新落在圆盘上</h2>
+
+  <p>波纹从 sample 003 的网格存进 <code>samples/sample-4exp/x03-waves.npz</code>。玻璃底面仍是 z 3.9938 到 4.0142，水面 4.0417 到 4.0654，玻璃顶面 4.024 到 4.032。出射口改回半宽 0.972 m 的正方形。四组灯的采样数仍是 768，色散增益 7，滤波中心权重 10。地面单独一张 590×590 的图，铺在同一个边长 13.8102 m 的正方形上，一个像素 2.34 cm，和 sample 004 一样。自发光权重仍是 0.72。四组用时 20.95、12.86、24.29、20.66 秒，合计 78.76 秒。整张地面图平均 0.11872，最大 6.5。这个平均数低，是因为正方形大部分在焦散网外面。墙面那一块平均 0.035494。</p>
+
+  <p>把两张地面图都采样到 x、y 各从 −2.7 到 2.7 的格子上，相关系数是 0.99924。sample 004 这块的平均是 0.5035，sample 4exp 是 0.5162。去掉靠墙的一圈之后是 0.99975。靠近原来两面墙的位置是 0.9964，因为方房间里打到墙上的光，在圆房间里继续落到地上。图案的位置和粗细是同一套，不是把旧图放大。</p>
+
+  <figure>
+    <img src="assets/20261205-0016-caustic-match/atlas-004.jpg" alt="sample 004 锁定焦散在 6 m 方地上的亮线网">
+    <figcaption>sample 004 的锁定地面图，采样到 x、y 各 −2.7 m 到 2.7 m。黑块是雕像占掉的体素。</figcaption>
+  </figure>
+
+  <figure>
+    <img src="assets/20261205-0016-caustic-match/atlas-4exp.jpg" alt="重算后的圆盘地面图，同一块地上是同一张网">
+    <figcaption>sample 4exp 新的 590×590 地面图，采到同一块地。和上一张的相关系数是 0.99924。</figcaption>
+  </figure>
+
+  <p>用这张图渲了一张 960×720、24 采样的核对图，Cycles 的 Time 是 01:36.46。整张 RGB 平均亮度 99.0。地面重新是交叉的亮线，彩色边还在，不再是抹开的色块。雕像、灯和圆墙没有动。sample 003 仍是 100547136 字节，sample 004 仍是 101443883 字节。sample 4exp 保存后是 102642183 字节。</p>
+
+  <figure>
+    <img src="assets/20261205-0016-caustic-match/preview.png" alt="焦散改回同一套之后的 24 采样圆房间">
+    <figcaption>sample 4exp，960×720，24 采样，Time 01:36.46，平均亮度 99.0。地面亮线网和 sample 004 是同一套。</figcaption>
+  </figure>
+
+  <h2>结论</h2>
+
+  <p>前提是：sample 004 的接缝指的是 19:09 那套沿 UV 每 2 m 压暗的材质，不是后来的几何重叠。在这个前提下，接缝 UV 没有生效。两面墙没有 UV 层，<code>ARCH | Corner wall</code> 不在工程里。交角只靠盒子重叠 2.5 cm 和 3.5 cm。</p>
+
+  <p>地面焦散之前确实不是一套。sample 004 显示的是放大波纹之前的 X03 方口图。sample 4exp 用了放大后的波纹、平的玻璃顶、圆出射口，并且 256 像素铺了 13.8102 m。同一块地的相关系数是 0.719。改回 X03 波纹、方出射口和 2.34 cm 的像素之后，相关系数是 0.99924。新成图 1920×1440、256 采样，Time 53:50.83，去噪后平均亮度 100.04，p99 是 204。</p>
+
+  <h2>新的成图</h2>
+
+  <p>1920×1440、256 采样，Cycles 的 Time 是 53:50.83。线性 EXR 再用 OpenImageDenoise 2.5.1 高质量档去噪，PNG 1966606 字节。整张 RGB 平均亮度 100.04，p99 是 204，最大 244。23:21 那张旧焦散的成图平均亮度是 95.83，p99 是 202。这一张地面是交叉亮线，和 sample 004 同一套，不再是抹开的色块。sample 003 仍是 100547136 字节，sample 004 仍是 101443883 字节，sample 4exp 仍是 102642183 字节。去噪没有改工程。</p>
+
+  <figure>
+    <img src="assets/20261205-0016-caustic-match/final.png" alt="焦散改回同一套之后的 1920×1440 成图">
+    <figcaption>sample 4exp，1920×1440，256 采样，Time 53:50.83，去噪后平均亮度 100.04，p99 是 204。地面亮线网和 sample 004 是同一套。</figcaption>
+  </figure>
+
+  <h2>还没验证的</h2>
+
+  <p>圆孔是半径 1 m 的圆，锁定的出射口是半宽 0.972 m 的正方形。正方形的四角有一部分不在圆孔里，这张图仍按正方形收光，好让地面和 sample 004 对齐。去噪会把最细的彩色边抹软一点。墙上的光帘比地面淡。没有长凳、墙牌和底座光环。</p>
+</body>
+</html>

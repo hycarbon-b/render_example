@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>sample 003 的当前状态</title>
+  <style>
+    body { font-family: "Source Han Sans SC", "Noto Sans CJK SC", sans-serif; max-width: 48rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.65; color: #1c1c1c; }
+    h1 { font-size: 1.55rem; line-height: 1.3; }
+    h2 { font-size: 1.2rem; margin-top: 2rem; }
+    .meta { color: #444; }
+    code { font-family: ui-monospace, monospace; font-size: 0.92em; }
+    img { max-width: 100%; height: auto; background: #111; }
+    figcaption { font-size: 0.95rem; color: #333; }
+    a { color: #0b4f8a; }
+    table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+    th, td { border-bottom: 1px solid #ddd; text-align: left; padding: 0.3rem 0.35rem; vertical-align: top; }
+  </style>
+</head>
+<body>
+  <p><a href="index.html">回到总览</a> · 过程：<a href="20261204-1506-sample-003-caustics.html">四种焦散算法</a> · <a href="20261204-1528-volume-caustics.html">有体积的灯</a> · <a href="20261204-1626-room-all-lights.html">全部灯的房间图</a></p>
+  <h1>sample 003 的当前状态</h1>
+  <p class="meta">时间：2026-12-04 16:31（Asia/Shanghai） · 状态：已完成</p>
+
+  <p>这页汇总 sample 003 锁定之后的画面。位置、相机和 G 组灯光与 sample 002 相同。焦散换成四组有体积的灯加在一起的那一张。15:06 那次保存的是阴影焦散：头顶另有一盏 280 W 的灯，缓存自发光是 0。那个文件已经被这一版盖过。sample 002 没有改，仍是 193673018 字节，保存时间仍是 2026-12-04 05:30（Asia/Shanghai）。</p>
+
+  <h2>锁定的画面</h2>
+
+  <p>工程是 <code>samples/sample-003/sample-003.blend</code>，100547136 字节，保存于 2026-12-04 16:30（Asia/Shanghai）。场景属性 <code>caustic_scheme</code> 是 <code>all-lights</code>。相机 (3.0625, −2.7839, 1.8375)，偏航 136.11°，俯仰 −5°，滚转 1.40°，焦距 27.26 mm，画面 960×720。Lucy 中心 (−1.25, 1.25)，偏航 −68°，脚 z = 0.06。底座半径 1.05 m、厚 0.06 m，没有光环。玻璃仍是 X03。</p>
+
+  <p>核对图是 <code>samples/sample-003/render-all-lights.png</code>，也就是 16:26 那次渲染。960×720、32 采样、没有降噪，用时 70.94 秒。整张图 RGB 平均亮度 98.92，p99 是 192。地面是填上暗档的碎网，左墙是几组叠在一起的帘，后墙也有一层光，亮纹边上还有色散。雕像的明暗仍来自 G 组灯。同一相机下，只有头顶点光源的那张平均亮度是 79.51，p99 是 193。</p>
+
+  <figure>
+    <img src="assets/20261204-1631-sample-003/room.png" alt="sample 003 锁定后的房间，地面是碎网，墙上是叠在一起的帘">
+    <figcaption>锁定后的核对图。32 采样，用时 70.94 秒，平均亮度 98.92，p99 是 192。四组有体积的灯叠在同一张焦散里。</figcaption>
+  </figure>
+
+  <h2>焦散里有哪些灯</h2>
+
+  <p>G 组四盏灯留在玻璃下面，负责雕像和房间的明暗：主光 140 W，火炬灯 36 W，开口面光 8 W，补光 8 W，世界背景 0.012。它们在原位时到不了玻璃上方，所以不参与焦散追踪。焦散图是另外四组、在玻璃上方追出来再相加的结果，数组在 <code>samples/sample-003/renders/volume/all-stack/rgb.npy</code>。地面平均 0.472531，左墙 0.301251，后墙 0.148534。</p>
+
+  <p>三盏远灯各 340 W、半径 4.5 cm，在 (−1.05, 2.85, 7.40)、(−2.35, 2.35, 6.90)、(−0.75, 2.05, 6.70)。太阳加天光是 6 cm、840 W 的太阳，加一块 1.50 m、160 W 的天光。四盏近灯各 250 W、半径 7 cm，高度 6.15 m。G 组按 140:36:8:8 分成 1000 W，抬到玻璃上方，主光半径用它自己的 0.24 m。地面能量里近灯占 0.437，三盏远灯占 0.256，太阳加天光占 0.250，抬高的 G 组占 0.056。后墙有一半来自抬高的 G 组。</p>
+
+  <p>太阳那个方向算了两次。三盏远灯的第一盏和太阳加天光里的太阳都在 (−1.05, 2.85, 7.40) 附近。图写进 <code>Optical irradiance | animated atlas</code>，768×616，Non-Color，已打包。四块接收材质的 Cached light weight 第一项是 0.72，第二项仍接着相机光线和光泽光线的最大值。重新打开工程后，图的地面平均仍是 0.472531，和数组一致。工程里没有 Caustic overhead 那盏灯。</p>
+
+  <h2>试过、没有锁进工程的</h2>
+
+  <p>阴影焦散在 32 采样、00:49.68 里画出分叉亮纹，没有色散。普通路径追踪和路径引导在 24 采样里没有收成线。Lightsheet 1.4.3 在粗糙度改成 0 之后生成 7 个焦散网格，16 采样的纹很淡。LuxCore 没有装。这些图留在 <code>samples/sample-003/renders/</code>。有体积的单灯、2 cm 到 25 cm 的半径曲线，以及把出口光线收成几千盏聚光的尝试，也留在 <code>renders/volume/</code> 和 <code>renders/aperture-field/</code>。聚光那一路在 16 采样里平均亮度 9.2，网没有落到材质上。</p>
+
+  <h2>exp：把焦散自发光当成灯</h2>
+
+  <p>另有一次实验，问的是同一张焦散图能不能照亮旁边、自己没有这张图的表面。它把 Cached light weight 的第一项设成 1，打开的一侧把第二项也设成 1，<code>emission_sampling</code> 设成 FRONT_BACK，于是漫反射光线也能看见这层自发光。限制的一侧仍只有相机和光泽。G 组灯关掉时，近景平均亮度从 0.39392 变成 0.49206；灰球按自己的 0.75 受光，绿球显出 (0.12, 0.42, 0.16)。展厅相机、灯关掉，平均亮度从 0.23443 变成 0.34778，打开的一侧 64 采样用了 222.48 秒。G 组灯开着时，平均亮度从 0.34672 变成 0.41497，差更小，颗粒更重。地板和墙上的亮纹仍是相机直接看到的自发光。那次实验没有并进这份锁定的工程，强度也没有改成 0.72。</p>
+
+  <h2>文件夹里哪个文件是现在的</h2>
+
+  <table>
+    <tr><th>文件</th><th>现在的含义</th></tr>
+    <tr><td><code>sample-003.blend</code></td><td>锁定的成品。Git LFS。100547136 字节，16:30 保存。焦散是四组灯的和，自发光权重 0.72。</td></tr>
+    <tr><td><code>render-all-lights.png</code></td><td>当前画面。960×720，32 采样，70.94 秒，1308392 字节。</td></tr>
+    <tr><td><code>lock_scheme.py</code></td><td>从 sample 002 拷出这份工程并写入焦散图。不保存 sample 002。</td></tr>
+    <tr><td><code>renders/volume/all-stack/rgb.npy</code></td><td>四组灯相加的焦散数组。地面平均 0.472531。</td></tr>
+    <tr><td><code>volume_lights.py</code></td><td>有体积的灯的追踪。不保存工程。</td></tr>
+    <tr><td><code>render_schemes.py</code></td><td>阴影焦散、路径引导、普通路径追踪和 Lightsheet。不是锁定画面。</td></tr>
+    <tr><td><code>renders/mnee.png</code> 等</td><td>那四条算法的核对图。</td></tr>
+  </table>
+
+  <h2>结论</h2>
+
+  <p>sample 003 锁定为四组有体积的灯叠成的焦散：三盏 4.5 cm 远灯、6 cm 太阳加 1.50 m 天光、四盏 7 cm 近灯、抬高的 G 组。工程 100547136 字节，自发光权重 0.72。核对图 32 采样、70.94 秒，平均亮度 98.92，p99 是 192。把焦散图打开给漫反射的那次实验让灰球和绿球按自己的底色受光，没有写进这份工程。</p>
+
+  <h2>还没验证的</h2>
+
+  <p>太阳那个方向在相加时算了两次。32 采样的颗粒还在。没有 3840×2160。打开给漫反射的那次没有用这张四组灯的图重渲。</p>
+</body>
+</html>

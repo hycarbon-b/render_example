@@ -1,0 +1,77 @@
+{
+  "floor_p99": 0.32,
+  "floor_bright": 0.125,
+  "floor_chroma": 0.09,
+  "wall_coherence": 0.027,
+  "floor_coherence": 0.045,
+  "nonzero": 199823,
+  "floor_core": 0.0622,
+  "floor_soft": 0.1958,
+  "floor_mean": 0.026398,
+  "id": "g-volume",
+  "seconds": 16.24,
+  "sources": [
+    {
+      "name": "lifted Spot",
+      "kind": "sphere",
+      "watts": 729.1666666666666,
+      "radius": 0.23999999463558197,
+      "size": [],
+      "center": [
+        -2.117,
+        0.349,
+        6.07
+      ],
+      "landed": 17.4871,
+      "seconds": 3.79
+    },
+    {
+      "name": "lifted Spot arm",
+      "kind": "sphere",
+      "watts": 187.5,
+      "radius": 0.20000000298023224,
+      "size": [],
+      "center": [
+        -1.803,
+        0.603,
+        6.03
+      ],
+      "landed": 3.2216,
+      "seconds": 3.73
+    },
+    {
+      "name": "lifted Skylight form",
+      "kind": "rect",
+      "watts": 41.666666666666664,
+      "radius": 0.0,
+      "size": [
+        2.0,
+        2.0
+      ],
+      "center": [
+        -1.6,
+        1.6,
+        5.8
+      ],
+      "landed": 5.1715,
+      "seconds": 4.72
+    },
+    {
+      "name": "lifted Form fill",
+      "kind": "rect",
+      "watts": 41.666666666666664,
+      "radius": 0.0,
+      "size": [
+        2.200000047683716,
+        2.200000047683716
+      ],
+      "center": [
+        -2.429,
+        0.025,
+        5.8
+      ],
+      "landed": 2.2977,
+      "seconds": 3.97
+    }
+  ]
+}

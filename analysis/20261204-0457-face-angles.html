@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>八个主光角度</title>
+  <style>
+    body { font-family: "Source Han Sans SC", "Noto Sans CJK SC", sans-serif; max-width: 52rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.65; color: #1c1c1c; }
+    h1 { font-size: 1.55rem; line-height: 1.3; }
+    .meta { color: #444; }
+    code { font-family: ui-monospace, monospace; font-size: 0.92em; }
+    img { max-width: 100%; height: auto; background: #111; }
+    figcaption { font-size: 0.95rem; color: #333; }
+    a { color: #0b4f8a; }
+  </style>
+</head>
+<body>
+  <p><a href="index.html">回到总览</a> · 上一份：<a href="20261204-0450-face-shadow.html">主光偏到画面右侧</a></p>
+  <h1>八个主光角度</h1>
+  <p class="meta">时间：2026-12-04 04:57（Asia/Shanghai） · 状态：已完成</p>
+
+  <p>上一轮把主光放到画面右侧，朝向镜头的这张脸还是亮的。这一页把主光绕雕像转一圈，瓦数保持上一份认可的光比：主光 140 W，光斑 0.90 rad，过渡 0.85，阴影软边 0.24；火炬灯 36 W；开口面光 8 W；补光 8 W；世界光 0.012。八张都是 960×720、8 采样，焦散发射关掉，没有写进工程。工程里的灯已经放回正面，主光在 (−0.688, 0.709, 3.58)。</p>
+
+  <p>角度从镜头前方算起。0° 是正对镜头，正角度在画面右侧（张开的手臂那一侧），负角度在画面左侧（火炬那一侧）。主光离雕像中心水平距离 1.25 m，高度 3.55 m，都照向胸口 z = 2.15。补光走同一个方向，距离 1.70 m。脸部读数取头部画面里同一块，左右对半。</p>
+
+  <p>A 正面 0°，主光 (−0.349, 0.383, 3.55)。脸部平均 144，左右接近，朝向镜头的脸是亮的。B 右前 45°，主光 (0.000, 1.274, 3.55)。脸部 134，和上一轮同一个方向，脸仍然亮。H 左前 45°，主光 (−1.226, 0.000, 3.55)。脸部左侧 147、右侧 101，朝向镜头的脸还有一大块是亮的。</p>
+
+  <p>C 右侧 90°，主光 (−0.383, 2.151, 3.55)。脸部 87。正面暗下来，光留在张开手臂的一侧。G 左侧 90°，主光 (−2.117, 0.349, 3.55)。脸部左侧 106、右侧 60，平均 83。火炬一侧有光，朝向镜头的另一侧更暗。</p>
+
+  <p>D 右后 135°，主光 (−1.274, 2.500, 3.55)，脸部 69。E 背后 180°，主光 (−2.151, 2.117, 3.55)，脸部 68。F 左后 135°，主光 (−2.500, 1.226, 3.55)，脸部 71。这三张里脸都在暗部，胸口也不再被正面照亮，身体更接近剪影。</p>
+
+  <figure>
+    <img src="assets/20261204-0457-face-angles/sheet.png" alt="八个角度的全身对照">
+    <figcaption>全身。上排 A 正面、B 右前、C 右侧、D 右后。下排 E 背后、F 左后、G 左侧、H 左前。</figcaption>
+  </figure>
+  <figure>
+    <img src="assets/20261204-0457-face-angles/faces.png" alt="八个角度的头部对照">
+    <figcaption>同一组的头部。A、B、H 的脸是亮的。C 和 G 脸在暗部，身体一侧还有光。D、E、F 更暗。</figcaption>
+  </figure>
+
+  <p>选定的是 G，画面左侧 90°。16 采样的定稿写在 <a href="20261204-0503-angle-g.html">主光用画面左侧</a>。焦散图还是孔和 Lucy 移到现在这个位置之前追踪的。还没有 3840×2160。</p>
+</body>
+</html>

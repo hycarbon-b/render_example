@@ -1,0 +1,180 @@
+atlas placeholder 768x616 Non-Color, sequence frames are not in the export
+skip setting Noise Texture.noise_type: not in Blender 4.0
+skip input Noise Texture.Offset: socket not in Blender 4.0
+skip input Noise Texture.Gain: socket not in Blender 4.0
+skip setting Noise Texture.001.noise_type: not in Blender 4.0
+skip input Noise Texture.001.Offset: socket not in Blender 4.0
+skip input Noise Texture.001.Gain: socket not in Blender 4.0
+skip setting Noise Texture.002.noise_type: not in Blender 4.0
+skip input Noise Texture.002.Offset: socket not in Blender 4.0
+skip input Noise Texture.002.Gain: socket not in Blender 4.0
+skip input Principled BSDF.Thin Wall: socket not in Blender 4.0
+skip input Principled BSDF.Diffuse Roughness: socket not in Blender 4.0
+skip input Principled BSDF.Thin Film Thickness: socket not in Blender 4.0
+skip input Principled BSDF.Thin Film IOR: socket not in Blender 4.0
+skip input Bump.Filter Width: socket not in Blender 4.0
+group ARCH | Satin Polished Concrete: nodes=18 links=28/28
+skip setting Noise Texture.noise_type: not in Blender 4.0
+skip input Noise Texture.Offset: socket not in Blender 4.0
+skip input Noise Texture.Gain: socket not in Blender 4.0
+skip setting Noise Texture.001.noise_type: not in Blender 4.0
+skip input Noise Texture.001.Offset: socket not in Blender 4.0
+skip input Noise Texture.001.Gain: socket not in Blender 4.0
+skip setting Noise Texture.002.noise_type: not in Blender 4.0
+skip input Noise Texture.002.Offset: socket not in Blender 4.0
+skip input Noise Texture.002.Gain: socket not in Blender 4.0
+skip input Principled BSDF.Thin Wall: socket not in Blender 4.0
+skip input Principled BSDF.Diffuse Roughness: socket not in Blender 4.0
+skip input Principled BSDF.Thin Film Thickness: socket not in Blender 4.0
+skip input Principled BSDF.Thin Film IOR: socket not in Blender 4.0
+skip input Bump.Filter Width: socket not in Blender 4.0
+group ARCH | Warm Architectural Concrete: nodes=18 links=28/28
+skip setting Noise Texture.noise_type: not in Blender 4.0
+skip input Noise Texture.Offset: socket not in Blender 4.0
+skip input Noise Texture.Gain: socket not in Blender 4.0
+skip setting Noise Texture.001.noise_type: not in Blender 4.0
+skip input Noise Texture.001.Offset: socket not in Blender 4.0
+skip input Noise Texture.001.Gain: socket not in Blender 4.0
+skip setting Noise Texture.002.noise_type: not in Blender 4.0
+skip input Noise Texture.002.Offset: socket not in Blender 4.0
+skip input Noise Texture.002.Gain: socket not in Blender 4.0
+group LIGHT | Animated Chromatic Caustics: nodes=50 links=82/82
+skip setting Noise Texture.noise_type: not in Blender 4.0
+skip input Noise Texture.Offset: socket not in Blender 4.0
+skip input Noise Texture.Gain: socket not in Blender 4.0
+skip setting Noise Texture.001.noise_type: not in Blender 4.0
+skip input Noise Texture.001.Offset: socket not in Blender 4.0
+skip input Noise Texture.001.Gain: socket not in Blender 4.0
+skip setting Noise Texture.002.noise_type: not in Blender 4.0
+skip input Noise Texture.002.Offset: socket not in Blender 4.0
+skip input Noise Texture.002.Gain: socket not in Blender 4.0
+skip input Principled BSDF.Thin Wall: socket not in Blender 4.0
+skip input Principled BSDF.Diffuse Roughness: socket not in Blender 4.0
+skip input Principled BSDF.Thin Film Thickness: socket not in Blender 4.0
+skip input Principled BSDF.Thin Film IOR: socket not in Blender 4.0
+skip input Bump.Filter Width: socket not in Blender 4.0
+group LUCY | Natural Aged Marble: nodes=25 links=36/36
+skip setting Noise Texture.noise_type: not in Blender 4.0
+skip input Noise Texture.Offset: socket not in Blender 4.0
+skip input Noise Texture.Gain: socket not in Blender 4.0
+skip setting Noise Texture.001.noise_type: not in Blender 4.0
+skip input Noise Texture.001.Offset: socket not in Blender 4.0
+skip input Noise Texture.001.Gain: socket not in Blender 4.0
+group Museum | contained animated water: nodes=25 links=26/26
+skip setting Noise Texture.noise_type: not in Blender 4.0
+skip input Noise Texture.Offset: socket not in Blender 4.0
+skip input Noise Texture.Gain: socket not in Blender 4.0
+skip setting Noise Texture.001.noise_type: not in Blender 4.0
+skip input Noise Texture.001.Offset: socket not in Blender 4.0
+skip input Noise Texture.001.Gain: socket not in Blender 4.0
+skip setting Noise Texture.002.noise_type: not in Blender 4.0
+skip input Noise Texture.002.Offset: socket not in Blender 4.0
+skip input Noise Texture.002.Gain: socket not in Blender 4.0
+skip setting Noise Texture.003.noise_type: not in Blender 4.0
+skip input Noise Texture.003.Offset: socket not in Blender 4.0
+skip input Noise Texture.003.Gain: socket not in Blender 4.0
+skip setting Noise Texture.004.noise_type: not in Blender 4.0
+skip input Noise Texture.004.Offset: socket not in Blender 4.0
+skip input Noise Texture.004.Gain: socket not in Blender 4.0
+group Optical pool | periodic gradient-noise heights: nodes=72 links=112/112
+group OPTICS | Shallow water tint: nodes=3 links=3/3
+group Photon receiver | back: nodes=11 links=11/11
+group Photon receiver | floor: nodes=12 links=12/12
+group Photon receiver | left: nodes=11 links=11/11
+group Photon receiver | Lucy | marmo statuario: nodes=38 links=45/45
+shader groups 9
+geometry groups 2
+skip input Principled BSDF.Thin Wall: socket not in Blender 4.0
+skip input Principled BSDF.Diffuse Roughness: socket not in Blender 4.0
+skip input Principled BSDF.Thin Film Thickness: socket not in Blender 4.0
+skip input Principled BSDF.Thin Film IOR: socket not in Blender 4.0
+material Anodized grey aluminium: nodes=2 links=1/1
+object Skylight | recessed graphite reveal: verts=16 slots=1 bbox=(-3.000,1.000,3.999)-(-1.000,3.000,4.003)
+material ARCH | Satin Polished Concrete.001: nodes=9 links=10/10
+object floor: verts=8 slots=1 bbox=(-3.000,-3.000,-0.200)-(3.000,3.000,0.000)
+material ARCH | Warm Architectural Concrete.002: nodes=9 links=10/10
+object back: verts=8 slots=1 bbox=(-3.200,3.000,0.000)-(3.200,3.200,4.000)
+material ARCH | Warm Architectural Concrete.001: nodes=9 links=10/10
+object left: verts=8 slots=1 bbox=(-3.200,-3.000,0.000)-(-3.000,3.000,4.000)
+skip input Principled BSDF.Thin Wall: socket not in Blender 4.0
+skip input Principled BSDF.Diffuse Roughness: socket not in Blender 4.0
+skip input Principled BSDF.Thin Film Thickness: socket not in Blender 4.0
+skip input Principled BSDF.Thin Film IOR: socket not in Blender 4.0
+material OPTICS | Pale Blue Water: nodes=3 links=2/2
+object Water: verts=13217 slots=1 bbox=(-3.000,1.000,4.028)-(-1.000,3.000,4.064)
+skip input Principled BSDF.Thin Wall: socket not in Blender 4.0
+skip input Principled BSDF.Diffuse Roughness: socket not in Blender 4.0
+skip input Principled BSDF.Thin Film Thickness: socket not in Blender 4.0
+skip input Principled BSDF.Thin Film IOR: socket not in Blender 4.0
+material OPTICS | Clear Glass: nodes=2 links=1/1
+skip input Principled BSDF.Thin Wall: socket not in Blender 4.0
+skip input Principled BSDF.Diffuse Roughness: socket not in Blender 4.0
+skip input Principled BSDF.Thin Film Thickness: socket not in Blender 4.0
+skip input Principled BSDF.Thin Film IOR: socket not in Blender 4.0
+material Water to glass | Scene: nodes=2 links=1/1
+object glass: verts=25538 slots=2 bbox=(-3.000,1.000,4.004)-(-1.000,3.000,4.028)
+material ARCH | Warm Concrete Ceiling: nodes=2 links=1/1
+object ceiling 2: verts=8 slots=1 bbox=(-1.000,1.000,4.000)-(3.000,3.000,4.200)
+object ceiling 3: verts=8 slots=1 bbox=(-3.000,-3.000,4.000)-(3.000,1.000,4.200)
+material LUCY | Natural Aged Marble.001: nodes=9 links=10/10
+object Lucy | marmo statuario: verts=1402794 slots=1 bbox=(-2.587,1.409,-0.020)-(-1.422,2.600,2.448)
+material ARCH | Satin Polished Concrete: nodes=2 links=1/1
+object Level 0 | west floor extension: verts=8 slots=1 bbox=(-7.500,-3.000,4.000)-(-3.000,9.500,4.200)
+object Level 0 | north floor extension: verts=8 slots=1 bbox=(-3.000,3.000,4.000)-(3.000,9.500,4.200)
+material ARCH | Warm Architectural Concrete: nodes=2 links=1/1
+object Level 0 | west: verts=8 slots=1 bbox=(-7.660,-3.000,4.200)-(-7.500,9.500,7.700)
+object Level 0 | east: verts=8 slots=1 bbox=(3.000,-3.000,4.200)-(3.160,9.500,7.700)
+object Level 0 | north: verts=8 slots=1 bbox=(-7.650,9.500,4.200)-(3.150,9.660,7.700)
+object Level 0 | south: verts=8 slots=1 bbox=(-7.650,-3.160,4.200)-(3.150,-3.000,7.700)
+object Level 0 | ceiling: verts=8 slots=1 bbox=(-7.650,-3.150,7.700)-(3.150,9.650,7.880)
+skip input Principled BSDF.Thin Wall: socket not in Blender 4.0
+skip input Principled BSDF.Diffuse Roughness: socket not in Blender 4.0
+skip input Principled BSDF.Thin Film Thickness: socket not in Blender 4.0
+skip input Principled BSDF.Thin Film IOR: socket not in Blender 4.0
+material Level 0 | bronze-grey joint: nodes=2 links=1/1
+object Ceiling rib 1: verts=8 slots=1 bbox=(-7.500,2.620,7.500)-(3.000,2.780,7.700)
+skip input Principled BSDF.Thin Wall: socket not in Blender 4.0
+skip input Principled BSDF.Diffuse Roughness: socket not in Blender 4.0
+skip input Principled BSDF.Thin Film Thickness: socket not in Blender 4.0
+skip input Principled BSDF.Thin Film IOR: socket not in Blender 4.0
+material Indoor linear fixture | opal diffuser: nodes=2 links=1/1
+object Inset linear diffuser 1: verts=8 slots=1 bbox=(-7.375,2.780,7.523)-(2.875,2.805,7.557)
+object Ceiling rib 2: verts=8 slots=1 bbox=(-7.500,5.270,7.500)-(3.000,5.430,7.700)
+object Inset linear diffuser 2: verts=8 slots=1 bbox=(-7.375,5.430,7.523)-(2.875,5.454,7.557)
+object Ceiling rib 3: verts=8 slots=1 bbox=(-7.500,7.870,7.500)-(3.000,8.030,7.700)
+object Inset linear diffuser 3: verts=8 slots=1 bbox=(-7.375,8.030,7.523)-(2.875,8.054,7.557)
+object North wall | vertical panel joint 0: verts=8 slots=1 bbox=(-6.374,9.472,4.210)-(-6.326,9.500,7.630)
+object North wall | vertical panel joint 1: verts=8 slots=1 bbox=(-4.574,9.472,4.210)-(-4.526,9.500,7.630)
+object North wall | vertical panel joint 2: verts=8 slots=1 bbox=(-2.774,9.472,4.210)-(-2.726,9.500,7.630)
+object West wall | vertical panel joint 0: verts=8 slots=1 bbox=(-7.500,5.276,4.210)-(-7.472,5.324,7.630)
+object West wall | vertical panel joint 1: verts=8 slots=1 bbox=(-7.500,7.076,4.210)-(-7.472,7.124,7.630)
+object West wall | vertical panel joint 2: verts=8 slots=1 bbox=(-7.500,8.876,4.210)-(-7.472,8.924,7.630)
+object Ceiling rib | end bay: verts=8 slots=1 bbox=(-7.500,8.920,7.500)-(3.000,9.080,7.700)
+loaded_meshes 29 worst_bbox_abs 0.000000
+camera 03 Close: location=(3.616589,-3.229555,2.560000) lens=25.428mm shift_y=0.008812
+skip light setting transmission_factor: not in Blender 4.0
+skip light setting use_soft_falloff: not in Blender 4.0
+light Skylight | stationary caustic projector: type=SPOT energy=0.0 hidden=True color=(1.000,1.000,1.000) glossy=True transmission=True location=(-1.055,1.080,3.990)
+skip light setting transmission_factor: not in Blender 4.0
+skip light setting use_soft_falloff: not in Blender 4.0
+light Spot: type=SPOT energy=896.0 hidden=False color=(1.254,0.954,0.709) glossy=True transmission=True location=(-1.974,2.073,5.930)
+skip light setting transmission_factor: not in Blender 4.0
+light Area: type=AREA energy=105.0 hidden=False color=(0.940,0.970,1.000) glossy=True transmission=True location=(1.500,-1.500,3.500)
+area Area: shape=DISK size=1.800 size_y=1.000
+skip light setting transmission_factor: not in Blender 4.0
+light Level 0 | indirect ceiling wash: type=AREA energy=820.0 hidden=False color=(0.950,0.975,1.000) glossy=False transmission=False location=(-4.000,4.400,5.350)
+area Level 0 | indirect ceiling wash: shape=DISK size=4.000 size_y=0.250
+skip light setting transmission_factor: not in Blender 4.0
+light Level 0 | north wall wash: type=AREA energy=480.0 hidden=False color=(1.000,0.980,0.945) glossy=False transmission=False location=(-3.000,5.000,7.250)
+area Level 0 | north wall wash: shape=DISK size=3.500 size_y=0.250
+world nodes=2 links=1/1
+fake user on unused group LIGHT | Animated Chromatic Caustics
+fake user on unused group Museum | contained animated water
+fake user on unused group Optical pool | periodic gradient-noise heights
+glass transmission 1.000
+floor groups ['ARCH | Satin Polished Concrete'] base=(0.558,0.527,0.468)
+missing_links 0
+saved /workspace/samples/sample-001/sample-001.blend
+check render /workspace/samples/sample-001/render-check.png samples 32
+
+caustic frame 240: 512x512 samples, 3 bands, watts 3200, dispersion 14, world-z corrected by -4.016 before photon_cache surface offset. atlas 768x616 nonzero 106239 max rgb 18.33 17.67 21.64. check render 960x540 samples 32 time 00:54.11

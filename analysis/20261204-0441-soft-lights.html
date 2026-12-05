@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>光边放软，裙子留一层暗部</title>
+  <style>
+    body { font-family: "Source Han Sans SC", "Noto Sans CJK SC", sans-serif; max-width: 48rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.65; color: #1c1c1c; }
+    h1 { font-size: 1.55rem; line-height: 1.3; }
+    .meta { color: #444; }
+    code { font-family: ui-monospace, monospace; font-size: 0.92em; }
+    img { max-width: 100%; height: auto; background: #111; }
+    figcaption { font-size: 0.95rem; color: #333; }
+    a { color: #0b4f8a; }
+  </style>
+</head>
+<body>
+  <p><a href="index.html">回到总览</a> · 上一份：<a href="20261204-0436-form-lights.html">三盏灯：胸口交界，裙子不吃直射</a> · 位置：<a href="20261204-0429-lucy-pose.html">sample 002 的当前位置</a></p>
+  <h1>光边放软，裙子留一层暗部</h1>
+  <p class="meta">时间：2026-12-04 04:41（Asia/Shanghai） · 状态：已完成</p>
+
+  <p>位置没改。上一份的主光光斑 0.50 rad、过渡 0.50、阴影软边 0.07，胸口和下臂的交界是一道清楚的边，裙子几乎全黑。这一轮把几盏灯收成同一个前上方的方向，边放软，裙子留出能看见褶子的暗部。</p>
+
+  <p>主光 <code>Spot</code> 仍在 (−0.688, 0.709, 3.58)，降到 125 W，光斑 0.90 rad，过渡 0.85，阴影软边 0.24，照向 z = 2.15，所以光从胸口一直淡到裙子。火炬灯 <code>Spot arm</code> 降到 36 W，光斑 0.62 rad，过渡 0.88，颜色改成和主光接近的 (1.20, 0.94, 0.72)，不再单独切出一块亮边。开口面光 <code>Skylight form</code> 提到 16 W，边长 2.0 m。身前加了面光 <code>Form fill</code>，在 (−0.26, 0.33, 2.55)，22 W，边长 2.2 m，朝向雕像中段，和主光同一侧。世界光 0.022。洗墙灯和原来的 <code>Area</code> 仍然关掉。</p>
+
+  <p>核对图是 960×720、16 采样，写在 <code>samples/sample-002/render-light.png</code>。焦散发射在出图前关掉，没有写回工程。顺着雕像正面一列往下读，胸口附近最亮约 218，再往下到裙子大约 120。上半身更亮，裙子暗，褶子还在，中间没有一圈硬边。地面也没有分开的两团光斑。</p>
+
+  <figure>
+    <img src="assets/20261204-0441-soft-lights/render-light.png" alt="放软之后的全图，裙子仍有层次">
+    <figcaption>960×720、16 采样。主光 125 W，过渡 0.85；身前补光 22 W。</figcaption>
+  </figure>
+  <figure>
+    <img src="assets/20261204-0441-soft-lights/body.png" alt="雕像近景，从胸口到裙子是渐变">
+    <figcaption>同一张图的雕像。亮部在脸上、胸口和火炬，往下逐渐变暗。</figcaption>
+  </figure>
+
+  <p>焦散图还是孔和 Lucy 移到现在这个位置之前追踪的。还没有 3840×2160。</p>
+</body>
+</html>
