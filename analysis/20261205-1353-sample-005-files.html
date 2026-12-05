@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>sample 005 只留两份工程</title>
+  <style>
+    body { font-family: "Source Han Sans SC", "Noto Sans CJK SC", sans-serif; max-width: 48rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.65; color: #1c1c1c; }
+    h1 { font-size: 1.55rem; line-height: 1.3; }
+    h2 { font-size: 1.2rem; margin-top: 2rem; }
+    .meta { color: #444; }
+    code { font-family: ui-monospace, monospace; font-size: 0.92em; }
+    a { color: #0b4f8a; }
+  </style>
+</head>
+<body>
+  <p><a href="index.html">回到总览</a> · 上一份：<a href="20261205-0442-joint-radius.html">接缝圆角收到原来的十分之一</a></p>
+  <h1>sample 005 只留两份工程</h1>
+  <p class="meta">时间：2026-12-05 13:53（Asia/Shanghai） · 状态：已完成</p>
+
+  <h2>这次要回答的问题</h2>
+  <p>sample 005 的当前版本已经固定。文件夹里只留两份 Blender 工程，设置保持现在这样。生成用的脚本和附带文件清掉，方便直接打开工程改。</p>
+
+  <h2>做过的事</h2>
+  <p>删掉了 <code>samples/sample-005/build_sample005.py</code>、<code>render_checks.py</code>、<code>build-report-square.json</code> 和 <code>build-report-round.json</code>。这四份是已经执行过的生成和检查脚本，以及当时写出的报告。缓存目录和 Blender 的 <code>.blend1</code> 备份也不在文件夹里。空的 <code>renders</code> 目录删了。</p>
+  <p>两份工程没有打开，也没有保存。清理前和清理后的校验一致。方房间 <code>sample-005-square.blend</code> 是 94669480 字节，SHA-256 是 <code>a39e7aca08c2500bde4bd17cebd6cc00886b903a8ca4f2a71b1657d1528fddc0</code>。圆房间 <code>sample-005-round.blend</code> 是 95873768 字节，SHA-256 是 <code>db8594345467720fe56468c99a992c8ea7f9b2b7f078bd8211e489c22715ed9f</code>。现在 <code>samples/sample-005/</code> 下面只有这两个文件。</p>
+
+  <h2>结论</h2>
+  <p>前提是：当前设置指已经写进这两份 blend 的场景，不是脚本里的常数。在这个前提下，文件夹里只剩方房间和圆房间两份工程，字节和校验都没变。脚本删了之后，不会再有一份代码和工程里的设置各说各的。</p>
+
+  <h2>还没验证的</h2>
+  <p>这一轮没有打开工程，所以没有重新数物体、灯和材质。设置是否仍是上一轮渲染时的那一套，靠的是文件没有被保存过。sample 004 和 sample 4exp 这一轮没有碰。</p>
+</body>
+</html>
