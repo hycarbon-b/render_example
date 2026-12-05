@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>生成脚本和检查脚本留着</title>
+  <style>
+    body { font-family: "Source Han Sans SC", "Noto Sans CJK SC", sans-serif; max-width: 48rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.65; color: #1c1c1c; }
+    h1 { font-size: 1.55rem; line-height: 1.3; }
+    h2 { font-size: 1.2rem; margin-top: 2rem; }
+    .meta { color: #444; }
+    code { font-family: ui-monospace, monospace; font-size: 0.92em; }
+    a { color: #0b4f8a; }
+  </style>
+</head>
+<body>
+  <p><a href="index.html">回到总览</a> · 上一份：<a href="20261205-1353-sample-005-files.html">sample 005 只留两份工程</a></p>
+  <h1>生成脚本和检查脚本留着</h1>
+  <p class="meta">时间：2026-12-05 13:59（Asia/Shanghai） · 状态：已完成</p>
+
+  <h2>这次要回答的问题</h2>
+  <p>上一轮把 sample 005 的生成脚本和检查脚本删了。这两份要留着。焦散计算也不要动。两份工程的设置仍然保持现在写在文件里的那一套。</p>
+
+  <h2>做过的事</h2>
+  <p>从删除前的提交把 <code>samples/sample-005/build_sample005.py</code> 和 <code>samples/sample-005/render_checks.py</code> 放回原处。构建报告没有放回去，那是当时运行留下的记录，不是脚本。文件夹里现在是这两份脚本，加上 <code>sample-005-square.blend</code> 和 <code>sample-005-round.blend</code>。</p>
+  <p>两份工程没有打开，也没有保存。方房间仍是 94669480 字节，SHA-256 仍是 <code>a39e7aca08c2500bde4bd17cebd6cc00886b903a8ca4f2a71b1657d1528fddc0</code>。圆房间仍是 95873768 字节，SHA-256 仍是 <code>db8594345467720fe56468c99a992c8ea7f9b2b7f078bd8211e489c22715ed9f</code>。</p>
+  <p>焦散计算不在这两份脚本里。还在的有 <code>samples/sample-002/build_caustics.py</code>、<code>samples/sample-4exp/retrace_caustics.py</code>、<code>samples/sample-4exp/match_caustic.py</code>，以及 sample 003 里 Lightsheet 的 <code>refine_caustic.py</code> 和 <code>finalize_caustic.py</code>。这些文件这一轮没有改。</p>
+
+  <h2>结论</h2>
+  <p>生成脚本和检查脚本都回到 <code>samples/sample-005/</code>。两份工程的字节和校验与放回脚本之前相同，所以里面的设置没有被重写。焦散计算脚本仍在原来的 sample 目录里。</p>
+
+  <h2>还没验证的</h2>
+  <p>没有重新运行生成脚本，也没有重新跑焦散。脚本放回去，不等于把工程又生成了一遍。</p>
+</body>
+</html>
