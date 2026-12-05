@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>接缝圆角收到原来的十分之一</title>
+  <style>
+    body { font-family: "Source Han Sans SC", "Noto Sans CJK SC", sans-serif; max-width: 48rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.65; color: #1c1c1c; }
+    h1 { font-size: 1.55rem; line-height: 1.3; }
+    h2 { font-size: 1.2rem; margin-top: 2rem; }
+    .meta { color: #444; }
+    code { font-family: ui-monospace, monospace; font-size: 0.92em; }
+    img { max-width: 100%; height: auto; background: #111; }
+    figcaption { font-size: 0.95rem; color: #333; }
+    a { color: #0b4f8a; }
+  </style>
+</head>
+<body>
+  <p><a href="index.html">回到总览</a> · 上一份：<a href="20261205-0209-sample-005.html">sample 005：水晶火炬、岩石底座、内嵌镶边和内凹墙角</a></p>
+  <h1>接缝圆角收到原来的十分之一</h1>
+  <p class="meta">时间：2026-12-05 04:42（Asia/Shanghai） · 状态：已完成</p>
+
+  <h2>这次要回答的问题</h2>
+  <p>墙和墙、墙和天花之间的内凹圆角，半径要变成现在的十分之一。水晶、圆盘、开口、材质说明和焦散都不改。改完之后用完整分辨率、比上一轮 20 采样更多的采样，把方房间和圆房间各渲一次。</p>
+
+  <h2>做过的事</h2>
+  <p>只重做了接缝网格。方房间删掉并重建 <code>Joint | left-back</code>、<code>Joint | left-ceiling</code>、<code>Joint | back-ceiling</code>。圆房间同样处理 <code>Joint | round ceiling</code>。材质 <code>ARCH | Concave joint</code> 还是原来那一份，没有新建。Lucy、水晶、圆盘、金边和开口镶边的物体都还在，工程标记 <code>sample05</code> 也没改。</p>
+  <p>截面三个数一起除以 10，形状不变，只是变小。肩宽从 0.048 m 变成 0.0048 m，喉深从 0.010 m 变成 0.0010 m，贴墙间隙从 0.006 m 变成 0.0006 m。只缩肩宽、留下 0.010 m 的喉深，弦的中点会跑到喉部外面，凹槽会反过来鼓出来，所以喉深和间隙跟着肩宽一起缩。竖缝两端收圆的长度仍是 0.13 m，天花缝仍是 0.14 m。UV 层仍叫 <code>Joint</code>，末端 5.5% 的淡出没改。</p>
+  <p>方房间竖缝改之前的包围盒是 x 从 −3.000 m 到 −2.952 m、y 从 2.952 m 到 3.000 m、z 从 0.05 m 到 3.97 m，横截面伸出交角 0.048 m。改之后是 x 到 −2.9952 m、y 从 2.9952 m 起，伸出 0.0048 m，正好是十分之一。z 的两端没变。左天花缝和后天花缝的 z 从 3.952–4.000 m 收到 3.9952–4.000 m，向下的肩也是 0.0048 m。面数没变：竖缝 400 个面，两条天花缝各 352 个面。</p>
+  <p>圆房间的接缝仍是内半径 6.7051 m 的 120 段、960 个面。改之前最低点 z = 3.952 m，改之后 z = 3.9952 m，向下的肩同样从 0.048 m 收到 0.0048 m。它是闭合的环，没有末端。</p>
+  <p>相机仍是 <code>03 Close</code>，帧 240。转角特写用的还是上一轮那两个机位：方房间从 (−2.25, 2.25, 3.05) 看 (−2.98, 2.98, 3.82)，圆房间从 (−1.55, 1.55, 2.55) 看 (−2.61, 2.61, 3.92)。四张都是 1920×1440、Cycles CPU、128 采样，线性 EXR 再用 OpenImageDenoise 2.5.1 高质量档去噪。渲染没有把工程存回去。sample 004 仍是 101443883 字节，sample 4exp 仍是 102642183 字节。</p>
+  <p>方房间转角 Time 19:09.02，去噪后 PNG 1396461 字节，平均亮度 101.44，p99 是 184，最大 192。方房间全景 Time 18:39.72，PNG 2382247 字节，平均亮度 112.06，p99 是 194，最大 246。圆房间转角 Time 19:51.31，PNG 1196789 字节，平均亮度 126.80，p99 是 221，最大 224。圆房间全景 Time 26:13.49，PNG 1955621 字节，平均亮度 100.81，p99 是 205，最大 245。</p>
+
+  <h2>图</h2>
+  <figure>
+    <img src="assets/20261205-0442-joint-radius/square-corner.png" alt="方房间墙角，圆角收到 4.8 毫米">
+    <figcaption>方房间墙角，1920×1440，128 采样，Time 19:09.02，去噪后平均亮度 101.44。三条缝是细线。上一轮同一机位上，肩宽 0.048 m，看起来是一截粗的圆头。</figcaption>
+  </figure>
+  <figure>
+    <img src="assets/20261205-0442-joint-radius/round-corner.png" alt="圆房间天花和墙的接缝">
+    <figcaption>圆房间天花与墙，1920×1440，128 采样，Time 19:51.31，去噪后平均亮度 126.80。墙和天花之间是一条细线。上面那圈仍是原来的开口镶边，这一轮没有改它。</figcaption>
+  </figure>
+  <figure>
+    <img src="assets/20261205-0442-joint-radius/square-room.png" alt="方房间 1920×1440">
+    <figcaption>方房间全景，1920×1440，128 采样，Time 18:39.72，去噪后平均亮度 112.06，p99 是 194。水晶、金边和开口都还在。</figcaption>
+  </figure>
+  <figure>
+    <img src="assets/20261205-0442-joint-radius/round-room.png" alt="圆房间 1920×1440">
+    <figcaption>圆房间全景，1920×1440，128 采样，Time 26:13.49，去噪后平均亮度 100.81，p99 是 205。雕像、水晶和圆盘与方房间是同一套，墙和开口仍是圆的。</figcaption>
+  </figure>
+
+  <h2>结论</h2>
+  <p>前提是：圆角半径指截面肩宽，原来是 0.048 m。喉深和贴墙间隙是这个截面的另外两个尺寸，按同一个比例缩，凹槽才仍然是凹的。在这个前提下，两份工程的接缝肩宽都是 0.0048 m，是原来的十分之一。竖缝和天花缝的长度、末端收圆的距离、UV 和材质都没改。水晶、圆盘、开口镶边和焦散图也没改。</p>
+
+  <h2>还没验证的</h2>
+  <p>焦散没有重追。雕像仍比烤焦散时低 0.194 m。方房间三条缝还是三块分开的网格，交角中间没有焊成一个完整的圆角。去噪会抹很细的线，4.8 mm 的肩在全景里只有几个像素，特写比全景更能看出它变细了。开口镶边这一轮没有重测，图里仍是上一轮收到天花里的那一圈。</p>
+</body>
+</html>

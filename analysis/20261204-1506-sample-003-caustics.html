@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>sample 003：四种焦散算法</title>
+  <style>
+    body { font-family: "Source Han Sans SC", "Noto Sans CJK SC", sans-serif; max-width: 48rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.65; color: #1c1c1c; }
+    h1 { font-size: 1.55rem; line-height: 1.3; }
+    h2 { font-size: 1.2rem; margin-top: 2rem; }
+    .meta { color: #444; }
+    code { font-family: ui-monospace, monospace; font-size: 0.92em; }
+    img { max-width: 100%; height: auto; background: #111; }
+    figcaption { font-size: 0.95rem; color: #333; }
+    a { color: #0b4f8a; }
+  </style>
+</head>
+<body>
+  <p><a href="index.html">回到总览</a> · 上一份：<a href="20261204-1442-sample-002.html">sample 002 的当前状态</a></p>
+  <h1>sample 003：四种焦散算法</h1>
+  <p class="meta">时间：2026-12-04 15:06（Asia/Shanghai） · 状态：已完成</p>
+
+  <p>要回答的是：除了 sample 002 那张预先算好的焦散图，Cycles 自己和专门的焦散插件能不能在同一间展厅里走出参考图那种又长又锐的光。工程是 <code>samples/sample-003/sample-003.blend</code>，从 sample 002 复制。位置、相机和 G 组灯光没改。sample 002 的缓存自发光在这四张图里都关掉了，所以画面上的水纹只来自这一页的算法。sample 002 的文件没有被改写，仍是 193673018 字节。</p>
+
+  <h2>查到的做法</h2>
+
+  <p>Cycles 从 Blender 3.2 起有阴影焦散，手册里叫做 MNEE。光、折射物体和接收面三处都要打开。它只算落在阴影里的折射焦散，反射焦散不算。一个材质里如果有多个折射 BSDF，只走其中一个。法线贴图被忽略，表面必须是光滑着色，一条光路最多穿过 6 层投射面。手册写明它是近似，亮度和弯曲表面都可以不准。Blender 4.0.2 里对应的开关是物体的 <code>cycles.is_caustics_caster</code>、<code>cycles.is_caustics_receiver</code>，以及灯光数据上的 <code>cycles.is_caustics_light</code>。这篇机器上的玻璃和水原来都是平直着色，51072 和 25984 个面，光滑面是 0。跑 MNEE 之前把这两块改成了光滑着色。</p>
+
+  <p>路径引导从 Blender 3.4 起有，只在 CPU 上。它一边采样一边记住光从哪来，用来减少噪声。Blender 自己的说明是引导直接光和间接光，不是一个焦散求解器。教程里把它和 Filter Glossy 设为 0 放在一起，用来碰普通路径追踪很难碰到的折射光。geturna 的 Cycles 焦散说明把三种做法并列：普通路径追踪、阴影焦散、路径引导。</p>
+
+  <p>专门算焦散的插件查到两个。Lightsheet 1.4.3，作者 Markus Ebke，GPL-3.0，发布在 <code>github.com/markus-ebke/Blender-Lightsheet</code>，说明帖在 Blender Artists 的 “Lightsheet - Caustics for Cycles and EEVEE”。它从太阳、聚光或点光铺一张采样片，自己追踪折射和反射，再把焦散做成贴在漫射表面上的发光网格。Cycles 和 EEVEE 都能画。它不支持面光，粗糙度必须是 0，节点树也得简单。压缩包 55261 字节，已经放在 <code>samples/sample-003/addons/lightsheet</code>。LuxCore 的 PhotonGI 有单独的焦散缓存，能算镜子里的焦散。BlendLuxCore 2.11.1 只支持 Blender 4.5 和 5.2。能对上 4.0 的是 2.8 alpha 1，Linux 包 110646752 字节。已经有人在 Blender 4.0.2 无界面、没有 OpenCL 设备的环境里报告 <code>CL_DEVICE_NOT_FOUND</code>，插件在读取场景时就退出。这台机器没有装它。</p>
+
+  <h2>四张图怎么打光</h2>
+
+  <p>G 组灯都在玻璃下面，照不到“光穿过玻璃再落到地板”这条路。四张图另外加了一盏聚光，名字是 Caustic overhead，280 W，在 (−1.60, 1.65, 5.85)，照向 (−1.60, 1.25, 0.25)，光斑 1.10 rad，过渡 0.35，颜色 (1.0, 0.96, 0.88)。玻璃和水仍是原来的 Principled，透射权重 1，折射率 1.5 和 1.333，粗糙度原来是 0.003 和 0.004。脚本是 <code>samples/sample-003/render_schemes.py</code>。画面 960×720，没有降噪，帧是 240。</p>
+
+  <h2>四种结果</h2>
+
+  <p>阴影焦散把玻璃和水标成投射，地板、左墙、后墙、底座和 Lucy 标成接收，只有头顶那盏灯打开阴影焦散。折射焦散开着，反射焦散关着，Filter Glossy 是 0。12 采样用时 00:21.49，图案已经有，但是一粒一粒的。32 采样用时 00:49.68。墙上出现分叉的亮纹，地面是交叉的网，纹路跟着玻璃上已有的两列波。没有彩虹。MNEE 不按波长拆开，所以色边不会出现。32 采样之后颗粒还在，线也不像 sample 002 那张缓存图那么干净。</p>
+
+  <figure>
+    <img src="assets/20261204-1506-sample-003-caustics/mnee.png" alt="32 采样的阴影焦散，墙上有分叉亮纹，地面有交叉网">
+    <figcaption>阴影焦散，32 采样，用时 00:49.68。亮纹来自玻璃和水的真实网格。没有色散，颗粒还在。</figcaption>
+  </figure>
+
+  <p>普通路径追踪把阴影焦散全部关掉，折射焦散开着，Filter Glossy 是 0，24 采样，用时 00:26.29。画面左侧墙上有一块头顶灯的直射光，地板和另外两面墙没有收成线的水纹。路径引导用同一组开关，再打开 <code>use_guiding</code> 和表面引导，训练样本 16，24 采样，用时 00:26.27。两张图的 SHA-256 不同，所以引导确实改了采样，但 24 采样里仍然没有收成线的焦散。引导没有把这个双层玻璃的细纹找出来。</p>
+
+  <figure>
+    <img src="assets/20261204-1506-sample-003-caustics/brute.png" alt="普通路径追踪，只有一块直射光，没有焦散线">
+    <figcaption>普通路径追踪，24 采样。左侧墙是直射光。地板上没有焦散线。</figcaption>
+  </figure>
+  <figure>
+    <img src="assets/20261204-1506-sample-003-caustics/guiding.png" alt="路径引导，画面仍是直射光和噪声">
+    <figcaption>路径引导，24 采样，训练 16。和上一张同一类画面，细纹没有收出来。</figcaption>
+  </figure>
+
+  <p>Lightsheet 第一次追踪用原来的粗糙度。插件要求粗糙度正好是 0，否则把这块玻璃整块跳过。那一次 1.2 秒，生成 0 个焦散网格。把玻璃和水的粗糙度改成 0 之后再追，采样片分辨率 48，最多 6 次反弹，1.5 秒，生成 7 个焦散网格。接着关掉 Cycles 自己的折射焦散和反射焦散，16 采样，用时 00:21.64。地板和左墙上能看见很淡的窄纹，底座上有一块亮斑。纹比阴影焦散更细，也更弱，而且因为粗糙度被改成 0，这张图的玻璃比另外三张更锐。插件不支持面光，也不读取 0.003 这种接近零的粗糙度。</p>
+
+  <figure>
+    <img src="assets/20261204-1506-sample-003-caustics/lightsheet.png" alt="Lightsheet 的 7 片焦散网格，纹很淡">
+    <figcaption>Lightsheet，7 个焦散网格，16 采样。粗糙度先被改成 0。纹在，但是淡。</figcaption>
+  </figure>
+
+  <h2>结论</h2>
+
+  <p>这四条里，只有阴影焦散在 32 采样里画出了和玻璃波纹对应的分叉亮纹和地面交叉网。它没有色散，线也不如 sample 002 的缓存图干净。普通路径追踪和路径引导在 24 采样里只有直射光。Lightsheet 能追出 7 片网格，但默认会跳过粗糙度 0.003 的玻璃，追出来的纹在这间屋里很淡。LuxCore 的焦散缓存没有在这台 Blender 4.0.2 上跑。</p>
+
+  <p>sample 003 的工程保存的是阴影焦散那一组：头顶灯还在，玻璃和水是光滑着色，缓存自发光是 0，投射和接收的标记开着。文件 193719490 字节，保存于 2026-12-04 15:06（Asia/Shanghai）。四张核对图在 <code>samples/sample-003/renders/</code>。12 采样的阴影焦散另存为 <code>mnee-12.png</code>，用来看颗粒在加倍采样之前有多密。参考图里的薄彩虹和更多更细的辐射条纹，这四种都还没有达到。sample 002 的缓存图仍然是目前最接近的一张。</p>
+</body>
+</html>

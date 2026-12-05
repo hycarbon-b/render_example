@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>渲染当前 rendercomp 课程场景</title>
+  <style>
+    body { font-family: "Source Han Sans SC", "Noto Sans CJK SC", sans-serif; max-width: 48rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.65; color: #1c1c1c; }
+    h1 { font-size: 1.55rem; line-height: 1.3; }
+    .meta { color: #444; }
+    figure { margin: 1.5rem 0; }
+    img { max-width: 100%; height: auto; background: #111; }
+    figcaption { font-size: 0.95rem; color: #333; }
+    code { font-family: ui-monospace, monospace; font-size: 0.92em; }
+    a { color: #0b4f8a; }
+  </style>
+</head>
+<body>
+  <p><a href="index.html">回到总览</a></p>
+  <h1>渲染当前 rendercomp 课程场景</h1>
+  <p class="meta">时间：2026-12-04 01:08（Asia/Shanghai） · 状态：已完成</p>
+
+  <h2>这次要回答的问题</h2>
+  <p>用仓库里现在的 <code>rendercomp/rendercomp/code/main.cpp</code> 按它写死的相机和分辨率渲染一次，画面里到底有什么，以及它和同目录已经提交的 <code>result.ppm</code> 差多少。</p>
+
+  <h2>做过的事</h2>
+  <p>编译器用的是本机 g++ 13.3.0，命令是 <code>g++ -std=c++17 -O3 -o /tmp/raytracer main.cpp</code>，源文件是 <code>rendercomp/rendercomp/code/main.cpp</code>。程序在 <code>rendercomp/rendercomp/code</code> 目录里运行，这样它能按相对路径读到 <code>geometry/architecture/</code> 下的 OBJ。输出参数是 <code>/tmp/rendercomp_now.ppm</code>，随后原样复制到 <code>analysis/assets/20261204-0108-rendercomp-render/rendercomp_now.ppm</code>。程序自己打印：<code>It took 9.16053 seconds to render the image.</code> 以及 <code>I could render at 0.109164 frames per second.</code> 墙钟时间是 9 秒，进程退出码是 0。这份 PPM 是 P3 文本，960×540，最大分量 255，文件 5657958 字节。SHA-256 是 <code>4a71eb0d0a23102ce015996a1a47547f4eebd6692bc8bf1ee597ff14030283bd</code>。程序没有打印校验和，这个哈希是对写出的文件另算的。</p>
+  <p>加载日志里有 26 次 <code>Vertices</code> / <code>Triangles</code>。其中 25 个网格各 12 个三角形，1 个网格 32 个三角形，合计 332 个三角形、216 个顶点。按 <code>sceneDefinition()</code> 的创建顺序，第 6 个网格是 <code>geometry/architecture/Skylight_recessed_graphite_reveal.obj</code>，它单独有 32 个三角形，和日志里唯一的 32 对得上。其余按顺序是 back、left、floor、ceiling_2、ceiling_3、天窗框、两块 Level 0 地面延伸、四面 Level 0 墙、Level 0 天花、3 根天花肋、3 条线形扩散片、1 根端部天花肋，以及北墙和西墙各 3 条竖缝。场景里有 4 盏灯：补光、主光学聚光、天花洗墙和北墙洗墙。相机位置是 (3.616589, 2.560000, 3.229555)，朝向是 (-0.728626, -0.103007, -0.677122)，视场角 70.58884 度，垂直偏移 <code>shiftY</code> 是 0.008812079，分辨率在 <code>main</code> 里写成 960×540。<code>MAX_DEPTH</code> 是 3。</p>
+  <p>画面是一个空的室内角落。顶部偏中有一个开口，开口边缘是深色框。一束偏暖的光打在转角的两面墙和地面上，被照到的表面是米褐色；左右和下方留在光锥外面的墙是深灰色。画面中央附近的像素大约是 (131, 118, 103)，左上角大约是 (34, 34, 33)，右下角大约是 (52, 51, 50)。全部 1,555,200 个颜色通道都大于 5，平均通道值是 88.54。画面里没有雕像，也没有玻璃或水面。</p>
+  <p><code>sceneDefinition()</code> 只 <code>new Mesh</code> 了上面这些建筑 OBJ。在 <code>main.cpp</code> 里搜索不到 Lucy、Water 或 glass。磁盘上的 <code>geometry/sculpture/Lucy_marmo_statuario.obj</code> 只有 134 字节，内容是 Git LFS 指针，写明 oid <code>9680117111261f9fb5f687dfce64766177c3d4ca5ffb8e2022ca8cf15dc3a9f3</code>、对象大小 307273740 字节。工作区里没有这份雕塑网格的本体。<code>geometry/optics/</code> 里有四份 OBJ：<code>glass.obj</code> 51072 个面，<code>Water.obj</code>、<code>Water_0001.obj</code> 和 <code>Water_0480.obj</code> 各 25984 个面。这次运行没有打开它们。</p>
+  <p>把新 PPM 和仓库里已有的 <code>rendercomp/rendercomp/code/result.ppm</code> 逐通道比较：两边都是 P3、960×540、255、5657958 字节。1,555,200 个通道里有 2 个不同，差的绝对值都是 1。像素 (432, 408) 的绿色从旧文件的 90 变成 91，像素 (684, 516) 的红色从旧文件的 150 变成 149。其余通道相同。</p>
+
+  <h2>结论</h2>
+  <p>当前课程程序渲染出来的是一间只有建筑网格的房间，主光从天花开口打下，9.16 秒写出一张 960×540 的 P3。这个结论依赖的前提是：运行的就是这份 <code>main.cpp</code>，工作目录是 <code>rendercomp/rendercomp/code</code>，编译器是 g++ 13.3.0 加 <code>-O3</code>，OBJ 就是仓库里现在这些建筑文件。它和已提交的 <code>result.ppm</code> 在观看上是同一张图；字节上差 2 个通道、各 1 级。差从哪一次浮点舍入来，这次没有单独钉死。</p>
+
+  <h2>尚未验证</h2>
+  <p>没有用 MSVC 再编一次，所以不能把那 2 个通道的差别归到某一个编译器。没有下载 LFS 对象，雕塑网格能不能被 <code>Mesh</code> 读入还没有试。光学 OBJ 也还没有接到 <code>sceneDefinition()</code> 里跑过。课程程序不打印校验和；上面的 SHA-256 只覆盖这次写出的 PPM 文件。</p>
+
+  <figure>
+    <img src="assets/20261204-0108-rendercomp-render/render.png" alt="960×540 课程渲染：天花开口下的米色光锥打在房间转角的墙和地面上">
+    <figcaption>由这次 PPM 逐像素转成的 PNG，用来在浏览器里看画面。它对应 P3 文件 <code>analysis/assets/20261204-0108-rendercomp-render/rendercomp_now.ppm</code>，分辨率 960×540。图证明的是：当前程序画出的是空房间里的一束光，开口在上方，亮部在转角的墙和地面上。</figcaption>
+  </figure>
+
+  <p><a href="index.html">回到总览</a></p>
+</body>
+</html>

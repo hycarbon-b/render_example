@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>sample 001：用 OBJ 和 JSON 搭出的场景</title>
+  <style>
+    body { font-family: "Source Han Sans SC", "Noto Sans CJK SC", sans-serif; max-width: 48rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.65; color: #1c1c1c; }
+    h1 { font-size: 1.55rem; line-height: 1.3; }
+    .meta { color: #444; }
+    code { font-family: ui-monospace, monospace; font-size: 0.92em; }
+    img { max-width: 100%; height: auto; background: #111; }
+    figcaption { font-size: 0.95rem; color: #333; }
+    a { color: #0b4f8a; }
+  </style>
+</head>
+<body>
+  <p><a href="index.html">回到总览</a> · 上一份：<a href="20261204-0118-rendercomp-no-blend.html">rendercomp 里没有 Blender 工程</a></p>
+  <h1>sample 001：用 OBJ 和 JSON 搭出的场景</h1>
+  <p class="meta">时间：2026-12-04 01:24（Asia/Shanghai） · 状态：已完成</p>
+
+  <h2>这次要回答的问题</h2>
+  <p>只用 <code>rendercomp/rendercomp/code/geometry/</code> 下的 OBJ，以及 <code>camera.json</code>、<code>lights.json</code>、<code>materials.json</code>、<code>scene.json</code> 里的坐标和材质记录，在 Blender 里搭出来的画面是什么。</p>
+
+  <h2>做过的事</h2>
+  <p>结果放在单独的目录 <code>samples/sample-001/</code>。装配脚本是 <code>build_scene.py</code>，工程是 <code>sample-001.blend</code>（179MB），出图是 <code>render.png</code>。Blender 版本是 4.0.2。OBJ 用 <code>forward_axis=Y</code>、<code>up_axis=Z</code> 导入。先用天窗框试过几种轴：只有这一组把包围盒落在 <code>scene.json</code> 写的 x 从 -3 到 -1、y 从 1 到 3、z 从 3.999 到 4.003。顶点已经是 Blender 世界坐标，导入后没有再乘 <code>scene.json</code> 里的物体矩阵。<code>scene.json</code> 写明 <code>transforms_baked</code> 为 true，<code>geometry_space</code> 为 Blender world Z-up。</p>
+  <p><code>scene.json</code> 列出 29 个物体，29 个都导入了。日志里每个物体的包围盒和清单数字按打印到小数点后三位比较，最大绝对差是 0。Lucy 是 1402794 个顶点，包围盒 x 从 -2.587 到 -1.422，y 从 1.409 到 2.600，z 从 -0.020 到 2.448。水面 13217 个顶点，玻璃 25538 个顶点、2 个材质槽。玻璃 OBJ 里的两个 <code>usemtl</code> 是 <code>OPTICS | Clear Glass</code> 和 <code>Water to glass | Scene</code>。</p>
+  <p>相机用 <code>camera.json</code> 的 <code>blender.local_to_world</code>。名字是 <code>03 Close</code>，位置 (3.616589, -3.229555, 2.560000)，镜头 25.428 mm，传感器 36×24，<code>sensor_fit</code> 为 HORIZONTAL，<code>shift_y</code> 为 0.008812。清单里的分辨率是 3840×2160。这次预览画的是同比例的 960×540。灯用 <code>lights.json</code> 的 <code>blender.local_to_world</code> 和能量。主光 Spot 是 896 W 的聚光，色温颜色 (1.254, 0.954, 0.709)，位置 (-1.974, 2.073, 5.930)。三盏面光是 DISK：Area 105 W，天花洗墙 820 W，北墙洗墙 480 W。名为 Skylight 的那盏聚光能量是 0 并且 <code>hidden</code> 为 true，放进了工程但没有参与渲染。世界背景取自 <code>scene.json</code> 的 Background 节点，颜色 (0.860, 0.910, 1.0)，强度 0.075。</p>
+  <p>材质取每条记录里第一组节点的 <code>Socket_0</code> 作为底色，再取同条记录里 Principled BSDF 的粗糙度、金属度、透射、IOR 和自发光。地板底色是 (0.558, 0.527, 0.468)，墙是 (0.485, 0.462, 0.413)，天花是 (0.376, 0.356, 0.314)，Lucy 是 (0.807, 0.776, 0.708)。玻璃透射 1、IOR 1.500、粗糙度 0.003。水面透射 1、IOR 1.333、底色 (0.672, 0.815, 0.855)。线形灯片自发光强度 5，颜色 (1.000, 0.890, 0.730)。这些组材质里的噪波、凹凸和缓存焦散没有重建，粗糙度用的是记录里 Principled 的默认值 0.5，不是节点图算出来的那一版。</p>
+  <p>渲染用 Cycles CPU，128 采样，Filmic，曝光 0，最大反弹 8，反射和折射焦散关掉。Blender 打印 <code>Time: 00:58.42</code>，保存路径是 <code>samples/sample-001/render.png</code>。画面里，房间转角站着一尊浅色带翼人像，也就是 Lucy。她背后两面墙交成直角，地面在下方，天花偏上有一块亮的矩形开口。开口里是玻璃和水面那两层网格，从相机这一侧看是一块高对比的细碎亮斑，不是干净的光锥。墙和地面是灰米色，颗粒还在，因为 128 采样没有降噪。</p>
+
+  <h2>结论</h2>
+  <p>用这组 OBJ 和 JSON 可以搭出带 Lucy 的房间，相机和 29 个网格的包围盒都落到清单上的位置。960×540 的预览里，雕塑在转角，天花开口里是玻璃和水面。这个结论依赖的前提是：导入轴用上面那一组，物体矩阵没有再乘一次，材质只用了底色和 Principled 上的那几个标量，焦散节点没有接上。</p>
+
+  <h2>尚未验证</h2>
+  <p>没有按清单的 3840×2160 再渲一版。没有把材质组里的噪波、凹凸和光子缓存重建出来，所以墙面没有记录里的那层纹理，开口里的细碎亮斑也不能分开归到玻璃或水面。能量 0 的那盏隐藏聚光没有做一次打开对照。<code>meshes/large/lucy.obj</code> 没有用。</p>
+
+  <figure>
+    <img src="assets/20261204-0124-sample-001/render.png" alt="sample 001：转角里的 Lucy，天花开口是一块发亮的矩形">
+    <figcaption>Cycles 128 采样、960×540。图证明装配后的相机看得到雕塑和天花开口。同一张图在 <code>samples/sample-001/render.png</code>。</figcaption>
+  </figure>
+
+  <p><a href="index.html">回到总览</a></p>
+</body>
+</html>

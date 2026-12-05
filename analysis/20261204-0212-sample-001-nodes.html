@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>sample 001 补上材质节点和灯光记录</title>
+  <style>
+    body { font-family: "Source Han Sans SC", "Noto Sans CJK SC", sans-serif; max-width: 48rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.65; color: #1c1c1c; }
+    h1 { font-size: 1.55rem; line-height: 1.3; }
+    .meta { color: #444; }
+    code { font-family: ui-monospace, monospace; font-size: 0.92em; }
+    img { max-width: 100%; height: auto; background: #111; }
+    figcaption { font-size: 0.95rem; color: #333; }
+    a { color: #0b4f8a; }
+  </style>
+</head>
+<body>
+  <p><a href="index.html">回到总览</a> · 上一份：<a href="20261204-0153-sample-001-full.html">sample 001 的完整分辨率渲染</a></p>
+  <h1>sample 001 补上材质节点和灯光记录</h1>
+  <p class="meta">时间：2026-12-04 02:12（Asia/Shanghai） · 状态：已完成</p>
+
+  <h2>这次要回答的问题</h2>
+  <p><code>materials.json</code> 里的节点、连线和灯光记录，有没有写进 <code>samples/sample-001/sample-001.blend</code>，以及接上之后画面还是不是原来那间带 Lucy 的房间。</p>
+
+  <h2>做过的事</h2>
+  <p>脚本按 <code>materials.json</code> 建了 11 个节点组、13 个材质。每个组的连线都对上了记录里的条数：缎面混凝土和暖混凝土各 28 条，大理石 36 条，浅水染色 3 条，四块光子接收器分别是 11、12、11、45 条，彩色焦散组 82 条，两套水面几何节点是 26 条和 112 条。13 个材质的连线也同样对上，没有缺线。29 个网格再次导入，包围盒和 <code>scene.json</code> 的最大绝对差仍是 0。</p>
+  <p>OBJ 导入会先按 <code>usemtl</code> 生成一张默认 Principled。第一次保存时脚本看见同名材质就直接返回，节点组又没有任何使用者，Blender 存盘时把零引用的组丢掉了。打开那个文件，玻璃的透射是 0、粗糙度是 1，节点组数量是 0。改成在已有材质上清空并重建节点树之后，存盘里有 11 个组。玻璃透射是 1.000、粗糙度 0.003。水面材质接上 <code>OPTICS | Shallow water tint</code>，底色 (0.672, 0.815, 0.855)，混合系数 0.630。地板材质接上缎面混凝土组，组输入的底色是 (0.558, 0.527, 0.468)。这个底色在记录里是 4 个数，组接口上却是 3 维向量；不截断的话赋值失败，底色会留在 (0, 0, 0)，房间会变成黑的。Lucy 的材质同时接了大理石组和她的光子接收器。</p>
+  <p>灯光补了记录里此前没用上的项。主光 Spot 颜色用色温换算结果 (1.254, 0.954, 0.709)，能量 896。三盏面光仍是 DISK：Area 是 1.800×1.000、105 W；天花洗墙是 4.000×0.250、820 W，而且 <code>glossy</code> 和 <code>transmission</code> 可见性是关的；北墙洗墙是 3.500×0.250、480 W，同样只照漫反射。能量为 0 的隐藏聚光仍不参与渲染。世界背景仍是 (0.860, 0.910, 1.0)，强度 0.075。</p>
+  <p>没有被材质引用的三个组用了伪用户留在文件里：<code>LIGHT | Animated Chromatic Caustics</code>、<code>Museum | contained animated water</code>、<code>Optical pool | periodic gradient-noise heights</code>。后两个是几何节点。水面 OBJ 已经是求值后的网格，所以没有把它们再挂成修改器，否则会在现有波浪上再移一次顶点。光子接收器用的图像序列不在导出里，文件里放的是一张 768×616、Non-Color 的黑图，名字是记录里的 <code>Optical irradiance | animated atlas</code>。因此缓存焦散这一项目前是黑的，不会把墙染成品红。</p>
+  <p>Blender 4.0.2 没有记录里更新版本才有的插座，这些项的记录值本身就是该版本的默认值，所以跳过：噪波的 Offset 全是 0、Gain 全是 1，<code>noise_type</code> 全是 FBM；Principled 的 Thin Wall、Diffuse Roughness、Thin Film；Bump 的 Filter Width。灯上的 <code>transmission_factor</code> 和 <code>use_soft_falloff</code> 这个版本也没有。</p>
+  <p>核对用的是部分渲染，没有重跑 3840×2160。整帧是 960×540、32 采样，Blender 打印 <code>Time: 00:53.29</code>，文件 <code>samples/sample-001/render-check.png</code>。画面里 Lucy 仍站在转角，天花开口仍是一块发亮的矩形，墙和地面是灰米色，近看有细颗粒。左墙裁了一块，64 采样，<code>Time: 00:19.91</code>，文件 <code>render-check-wall.png</code>。这块墙是连续的灰，上面是细颗粒，没有大块色斑。工程本身仍按清单保存为 3840×2160、128 采样。<code>render-3840x2160.png</code> 是接上这些节点之前渲的，不能当成现在这版材质的成图。</p>
+
+  <h2>结论</h2>
+  <p>sample 001 的工程现在包含记录里的 11 个节点组和 13 个材质，连线数量和 JSON 一致，玻璃、水面染色和地板底色都落到了记录上的数。960×540 的部分渲染确认房间、Lucy 和天花开口还在。这个结论依赖的前提是：几何节点组只存放、不堆到已经烘焙的水面 OBJ 上；焦散图序列用黑图代替；Blender 4.0.2 没有的插座保持该版本的默认行为。</p>
+
+  <h2>尚未验证</h2>
+  <p>没有用这版节点重渲 3840×2160。32 采样的整帧和 64 采样的墙面裁切都还能看见采样噪声，细颗粒里有多少来自噪波凹凸、有多少来自采样，没有分开。黑的焦散图不会产生记录里的焦散亮斑。水面几何节点没有在某一帧上和 OBJ 对过顶点。</p>
+
+  <figure>
+    <img src="assets/20261204-0212-sample-001-nodes/render-check.png" alt="960×540：接上节点后的房间，Lucy 在转角，天花开口发亮">
+    <figcaption>960×540、32 采样，用时 00:53.29。图证明节点接上之后，相机仍看见雕塑和天花开口，房间不是黑的。</figcaption>
+  </figure>
+  <figure>
+    <img src="assets/20261204-0212-sample-001-nodes/render-check-wall.png" alt="左墙裁切：灰墙上的细颗粒">
+    <figcaption>左墙裁切，64 采样，用时 00:19.91。图证明混凝土组已经铺在墙上，呈现的是细颗粒而不是大块色斑。</figcaption>
+  </figure>
+
+  <p><a href="index.html">回到总览</a></p>
+</body>
+</html>

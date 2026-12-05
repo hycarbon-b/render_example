@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>焦散图怎样进到材质上</title>
+  <style>
+    body { font-family: "Source Han Sans SC", "Noto Sans CJK SC", sans-serif; max-width: 48rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.65; color: #1c1c1c; }
+    h1 { font-size: 1.55rem; line-height: 1.3; }
+    h2 { font-size: 1.2rem; margin-top: 2rem; }
+    .meta { color: #444; }
+    code { font-family: ui-monospace, monospace; font-size: 0.92em; }
+    a { color: #0b4f8a; }
+  </style>
+</head>
+<body>
+  <p><a href="index.html">回到总览</a> · 上一份：<a href="20261204-1528-volume-caustics.html">焦散图改用有体积的多盏灯</a></p>
+  <h1>焦散图怎样进到材质上</h1>
+  <p class="meta">时间：2026-12-04 15:42（Asia/Shanghai） · 状态：已完成</p>
+
+  <p>要回答的是：sample 002 里那张焦散图，是不是先给定灯的体积和功率，再交给 Blender 的材质去着色。结论来自 <code>samples/sample-002/sample-002.blend</code> 里四套节点，以及 <code>rendercomp/rendercomp/Lucy_RayTracer_Export/algorithms/photon_cache.py</code> 和 <code>receiver_setup.py</code>。工程文件没有改。</p>
+
+  <h2>功率在算图的时候就用完了</h2>
+
+  <p>灯的位置、半径和瓦数只参与生成 768×616 的图 <code>Optical irradiance | animated atlas</code>。每个像素存的是漫射照度除以 π，也就是 E/π，颜色空间是 Non-Color。地面一格按 6×6 m 摊到 256×256，墙上按 6×4 m。光子带的是瓦，撒到格子上变成每平方米的瓦，再除以 π。上一轮那些 2 cm、8 cm 和三盏远灯，改的是这张图里的 E，不是材质上的另一套功率。</p>
+
+  <h2>材质上是自发光，加在原来的着色旁边</h2>
+
+  <p>四块表面上有这层光：<code>floor</code> 用 ARCH | Satin Polished Concrete.001，<code>left</code> 用 ARCH | Warm Architectural Concrete.001，<code>back</code> 用 ARCH | Warm Architectural Concrete.002，<code>Lucy | marmo statuario</code> 用 LUCY | Natural Aged Marble.001。节点组分别叫 Photon receiver | floor、left、back 和 Lucy。查找用的是世界坐标，不是 UV。地面用 x、y，左墙用 y 和 z，后墙用 x 和 z。Lucy 落在 40×40×72 的体素层里，相邻两层按小数部分混合。贴图插值是 Linear，超出范围是 CLIP。</p>
+
+  <p>查出来的颜色和表面底色做向量相乘，乘积接到 Emission 的 Color。这个底色和 Principled BSDF 的 Base Color 是同一个向量，混凝土和大理石都是。Emission 的 Strength 来自节点 Cached light weight：常数 0.72 乘上 max(Is Camera Ray, Is Glossy Ray)。四个材质的 0.72 都没有连线，是默认值。Add Shader 把原来的 Principled BSDF 和这个 Emission 加在一起，接到 Material Output 的 Surface。</p>
+
+  <p>所以相机看到的焦散亮度是 0.72 × 底色 ×（E/π）。0.72 是这层自发光的权重，不是灯的瓦数，也不是体积。Principled 继续吃场景里的 G 组灯，负责雕像和墙的明暗。焦散不进那一次着色。</p>
+
+  <h2>这层光不会再照亮别的表面</h2>
+
+  <p>强度门只开相机光线和光泽光线。漫反射光线、透射光线看不到这层自发光。焦散纹出现在画面上，也能出现在光泽反射里，不会当作一盏灯再弹到旁边的墙上。sample 003 里四种算法的那一轮把这四条 Strength 连线拆掉了，所以那些图上的水纹不来自这张缓存。</p>
+
+  <h2>结论</h2>
+
+  <p>不是给定体积和功率之后再着色。体积和瓦数写进焦散图，图是 E/π。材质把图乘上底色，做成强度 0.72 的自发光，加在原来的 BSDF 上，并且只对相机和光泽光线打开。</p>
+
+  <h2>还没验证的</h2>
+
+  <p>这一页只读了节点和追踪公式，没有为了这条连线再渲一张图。0.72 和门控是节点上的数。底座、天花和其余墙没有这层 Emission。</p>
+</body>
+</html>

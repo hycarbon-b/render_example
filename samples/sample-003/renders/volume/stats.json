@@ -1,0 +1,398 @@
+[
+  {
+    "floor_p99": 5.193,
+    "floor_bright": 0.053,
+    "floor_chroma": 1.184,
+    "wall_coherence": 0.57,
+    "floor_coherence": 0.587,
+    "nonzero": 115565,
+    "floor_core": 0.0225,
+    "floor_soft": 0.1935,
+    "floor_mean": 0.253008,
+    "id": "p0-point",
+    "seconds": 4.57,
+    "sources": [
+      {
+        "name": "overhead point",
+        "kind": "point",
+        "watts": 1000.0,
+        "radius": 0.0,
+        "size": [],
+        "center": [
+          -1.6,
+          1.65,
+          5.85
+        ],
+        "landed": 153.6722,
+        "seconds": 4.54
+      }
+    ]
+  },
+  {
+    "floor_p99": 1.978,
+    "floor_bright": 0.222,
+    "floor_chroma": 0.379,
+    "wall_coherence": 0.212,
+    "floor_coherence": 0.103,
+    "nonzero": 121899,
+    "floor_core": 0.08,
+    "floor_soft": 0.4222,
+    "floor_mean": 0.25208,
+    "id": "v08-sphere",
+    "seconds": 4.52,
+    "sources": [
+      {
+        "name": "overhead sphere 0.08",
+        "kind": "sphere",
+        "watts": 1000.0,
+        "radius": 0.08,
+        "size": [],
+        "center": [
+          -1.6,
+          1.65,
+          5.85
+        ],
+        "landed": 153.0212,
+        "seconds": 4.48
+      }
+    ]
+  },
+  {
+    "floor_p99": 0.993,
+    "floor_bright": 0.479,
+    "floor_chroma": 0.274,
+    "wall_coherence": 0.06,
+    "floor_coherence": 0.045,
+    "nonzero": 138129,
+    "floor_core": 0.2901,
+    "floor_soft": 0.2982,
+    "floor_mean": 0.244184,
+    "id": "v25-sphere",
+    "seconds": 4.62,
+    "sources": [
+      {
+        "name": "overhead sphere 0.25",
+        "kind": "sphere",
+        "watts": 1000.0,
+        "radius": 0.25,
+        "size": [],
+        "center": [
+          -1.6,
+          1.65,
+          5.85
+        ],
+        "landed": 147.6111,
+        "seconds": 4.58
+      }
+    ]
+  },
+  {
+    "floor_p99": 1.129,
+    "floor_bright": 0.144,
+    "floor_chroma": 0.275,
+    "wall_coherence": 0.6,
+    "floor_coherence": 0.169,
+    "nonzero": 190198,
+    "floor_core": 0.052,
+    "floor_soft": 0.3478,
+    "floor_mean": 0.118296,
+    "id": "sun-sky",
+    "seconds": 10.23,
+    "sources": [
+      {
+        "name": "sun disk",
+        "kind": "sphere",
+        "watts": 840.0,
+        "radius": 0.06,
+        "size": [],
+        "center": [
+          -1.05,
+          2.85,
+          7.4
+        ],
+        "landed": 42.0211,
+        "seconds": 6.02
+      },
+      {
+        "name": "sky panel",
+        "kind": "rect",
+        "watts": 160.0,
+        "radius": 0.0,
+        "size": [
+          1.5,
+          1.5
+        ],
+        "center": [
+          -1.6,
+          1.6,
+          5.3
+        ],
+        "landed": 34.4776,
+        "seconds": 4.18
+      }
+    ]
+  },
+  {
+    "floor_p99": 0.907,
+    "floor_bright": 0.458,
+    "floor_chroma": 0.218,
+    "wall_coherence": 0.326,
+    "floor_coherence": 0.077,
+    "nonzero": 139658,
+    "floor_core": 0.2118,
+    "floor_soft": 0.4503,
+    "floor_mean": 0.206682,
+    "id": "lantern",
+    "seconds": 20.46,
+    "sources": [
+      {
+        "name": "lantern 1",
+        "kind": "sphere",
+        "watts": 250.0,
+        "radius": 0.07,
+        "size": [],
+        "center": [
+          -1.15,
+          2.31,
+          6.15
+        ],
+        "landed": 29.2516,
+        "seconds": 5.18
+      },
+      {
+        "name": "lantern 2",
+        "kind": "sphere",
+        "watts": 250.0,
+        "radius": 0.07,
+        "size": [],
+        "center": [
+          -1.69,
+          2.47,
+          6.15
+        ],
+        "landed": 25.4543,
+        "seconds": 5.47
+      },
+      {
+        "name": "lantern 3",
+        "kind": "sphere",
+        "watts": 250.0,
+        "radius": 0.07,
+        "size": [],
+        "center": [
+          -1.27,
+          1.87,
+          6.15
+        ],
+        "landed": 32.7224,
+        "seconds": 4.78
+      },
+      {
+        "name": "lantern 4",
+        "kind": "sphere",
+        "watts": 250.0,
+        "radius": 0.07,
+        "size": [],
+        "center": [
+          -1.77,
+          2.03,
+          6.15
+        ],
+        "landed": 30.695,
+        "seconds": 4.99
+      }
+    ]
+  },
+  {
+    "floor_p99": 0.32,
+    "floor_bright": 0.125,
+    "floor_chroma": 0.09,
+    "wall_coherence": 0.027,
+    "floor_coherence": 0.045,
+    "nonzero": 199823,
+    "floor_core": 0.0622,
+    "floor_soft": 0.1958,
+    "floor_mean": 0.026398,
+    "id": "g-volume",
+    "seconds": 16.24,
+    "sources": [
+      {
+        "name": "lifted Spot",
+        "kind": "sphere",
+        "watts": 729.1666666666666,
+        "radius": 0.23999999463558197,
+        "size": [],
+        "center": [
+          -2.117,
+          0.349,
+          6.07
+        ],
+        "landed": 17.4871,
+        "seconds": 3.79
+      },
+      {
+        "name": "lifted Spot arm",
+        "kind": "sphere",
+        "watts": 187.5,
+        "radius": 0.20000000298023224,
+        "size": [],
+        "center": [
+          -1.803,
+          0.603,
+          6.03
+        ],
+        "landed": 3.2216,
+        "seconds": 3.73
+      },
+      {
+        "name": "lifted Skylight form",
+        "kind": "rect",
+        "watts": 41.666666666666664,
+        "radius": 0.0,
+        "size": [
+          2.0,
+          2.0
+        ],
+        "center": [
+          -1.6,
+          1.6,
+          5.8
+        ],
+        "landed": 5.1715,
+        "seconds": 4.72
+      },
+      {
+        "name": "lifted Form fill",
+        "kind": "rect",
+        "watts": 41.666666666666664,
+        "radius": 0.0,
+        "size": [
+          2.200000047683716,
+          2.200000047683716
+        ],
+        "center": [
+          -2.429,
+          0.025,
+          5.8
+        ],
+        "landed": 2.2977,
+        "seconds": 3.97
+      }
+    ]
+  },
+  {
+    "floor_p99": 3.874,
+    "floor_bright": 0.077,
+    "floor_chroma": 0.868,
+    "wall_coherence": 0.607,
+    "floor_coherence": 0.458,
+    "nonzero": 116636,
+    "floor_core": 0.0311,
+    "floor_soft": 0.2921,
+    "floor_mean": 0.252897,
+    "id": "v02-sphere",
+    "seconds": 4.73,
+    "sources": [
+      {
+        "name": "overhead sphere 0.02",
+        "kind": "sphere",
+        "watts": 1000.0,
+        "radius": 0.02,
+        "size": [],
+        "center": [
+          -1.6,
+          1.65,
+          5.85
+        ],
+        "landed": 153.632,
+        "seconds": 4.69
+      }
+    ]
+  },
+  {
+    "floor_p99": 2.874,
+    "floor_bright": 0.121,
+    "floor_chroma": 0.582,
+    "wall_coherence": 0.41,
+    "floor_coherence": 0.29,
+    "nonzero": 118165,
+    "floor_core": 0.0451,
+    "floor_soft": 0.3755,
+    "floor_mean": 0.252778,
+    "id": "v04-sphere",
+    "seconds": 4.72,
+    "sources": [
+      {
+        "name": "overhead sphere 0.04",
+        "kind": "sphere",
+        "watts": 1000.0,
+        "radius": 0.04,
+        "size": [],
+        "center": [
+          -1.6,
+          1.65,
+          5.85
+        ],
+        "landed": 153.511,
+        "seconds": 4.69
+      }
+    ]
+  },
+  {
+    "floor_p99": 1.152,
+    "floor_bright": 0.176,
+    "floor_chroma": 0.258,
+    "wall_coherence": 0.55,
+    "floor_coherence": 0.21,
+    "nonzero": 114459,
+    "floor_core": 0.0542,
+    "floor_soft": 0.3823,
+    "floor_mean": 0.121155,
+    "id": "three-suns",
+    "seconds": 18.0,
+    "sources": [
+      {
+        "name": "sun 1",
+        "kind": "sphere",
+        "watts": 340.0,
+        "radius": 0.045,
+        "size": [],
+        "center": [
+          -1.05,
+          2.85,
+          7.4
+        ],
+        "landed": 17.0098,
+        "seconds": 6.31
+      },
+      {
+        "name": "sun 2",
+        "kind": "sphere",
+        "watts": 340.0,
+        "radius": 0.045,
+        "size": [],
+        "center": [
+          -2.35,
+          2.35,
+          6.9
+        ],
+        "landed": 21.2999,
+        "seconds": 6.0
+      },
+      {
+        "name": "sun 3",
+        "kind": "sphere",
+        "watts": 340.0,
+        "radius": 0.045,
+        "size": [],
+        "center": [
+          -0.75,
+          2.05,
+          6.7
+        ],
+        "landed": 26.9948,
+        "seconds": 5.65
+      }
+    ]
+  }
+]

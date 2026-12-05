@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>焦散改成有芯的亮线</title>
+  <style>
+    body { font-family: "Source Han Sans SC", "Noto Sans CJK SC", sans-serif; max-width: 48rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.65; color: #1c1c1c; }
+    h1 { font-size: 1.55rem; line-height: 1.3; }
+    .meta { color: #444; }
+    code { font-family: ui-monospace, monospace; font-size: 0.92em; }
+    img { max-width: 100%; height: auto; background: #111; }
+    figcaption { font-size: 0.95rem; color: #333; }
+    a { color: #0b4f8a; }
+  </style>
+</head>
+<body>
+  <p><a href="index.html">回到总览</a> · 上一份：<a href="20261204-0503-angle-g.html">主光用画面左侧</a> · 算法：<a href="20261204-0259-caustic-method.html">焦散图的计算</a></p>
+  <h1>焦散改成有芯的亮线</h1>
+  <p class="meta">时间：2026-12-04 05:16（Asia/Shanghai） · 状态：已完成</p>
+
+  <p>要回答的是：现在这张焦散为什么不像参考画面里那种有芯、边上淡出去的水纹，以及换哪一组参数能好一些。造型光仍是 G，主光 140 W 在 (−2.117, 0.349, 3.55)。位置没改。</p>
+
+  <p>旧图有两处和现在的场景对不上。<code>photon_cache.py</code> 把水面样本放在 (−2, 2)，框内判定也是距这个点 0.972 m。开口后来向房间内收了 0.40 m，水和玻璃的网格跟着移到中心 (−1.60, 1.60)，孔是 x [−2.60, −0.60]、y [0.60, 2.60]。仓库里那张 <code>render-caustic.png</code> 还是 Lucy 背对镜头、站在旧角点下的构图。另外，原始水面高差 0.0214 m。按空间频率算，0 到 3 个周期占能量 11.8%，3 到 5 个周期占 22.7%，5 到 8 个周期占 38.9%，8 到 14 个周期占 21.5%，14 个周期以上只占 5.1%。上一版只留下不超过 4.4 个周期的分量，再放大 5.5 倍，高差变成 0.0487 m。能聚成细线的那些波被去掉了，剩下的是很宽的亮团。墙上在第一次 1-6-1 平滑之后又平滑了两次。色散增益是 2.6，色边摊在整条宽带上。早先 sample 001 用增益 14 和完整短波，每条折线拆成红绿蓝三根，交叉起来像一张密网。</p>
+
+  <p>三组都改打到 (−1.60, 1.60)，灯临时放在 (−1.60, 1.65, 5.85)，光斑 1.40 rad，过渡 0.45，缓存功率 1000 W，640 个分层样本。追完把主光放回 G。A 沿用旧配方：周期上限 4.4、增益 5.5、色散 2.6、墙面再模糊两次。地面上亮度超过 99 百分位四分之一的像素占 0.267，亮区 99 百分位 1.84，最亮一成里的通道差平均 0.15。B 保留到 12 个周期、增益 1.0、色散 4.0、墙面只模糊一次。地面亮区占比 0.083，99 百分位 3.10，通道差 0.19，线很密，又回到网。C 保留到 9 个周期、增益 1.8、高差 0.0355 m、色散 5.5、墙面只模糊一次。地面亮区占比 0.060，99 百分位 4.17，通道差 0.36。线更集中，色差留在线上。</p>
+
+  <figure>
+    <img src="assets/20261204-0516-caustic-lines/receivers-a.png" alt="A：宽亮团和几条发糊的垂带">
+    <figcaption>A，地面和两面墙。周期上限 4.4。亮区宽，边缘是一整块渐变。</figcaption>
+  </figure>
+  <figure>
+    <img src="assets/20261204-0516-caustic-lines/receivers-b.png" alt="B：密的亮线网">
+    <figcaption>B，保留到 12 个周期。线很密，地面铺成网。</figcaption>
+  </figure>
+  <figure>
+    <img src="assets/20261204-0516-caustic-lines/receivers-c.png" alt="C：较疏的亮线，芯窄、两边暗">
+    <figcaption>C，保留到 9 个周期，色散 5.5。墙上是分开的亮线，线芯窄，线与线之间是暗的。</figcaption>
+  </figure>
+
+  <p>A 和 C 又各渲了一张 960×720、16 采样的全图，灯是 G。A 的墙上仍是几条很宽的光幕，地面是大块亮斑。C 的墙上是弯的细亮线，地面是较大的水纹，线芯亮、两边很快暗下去。雕像身体平均亮度两张都在 90 左右，造型光没有被焦散盖住。C 写入工程时用 768×768 分层样本重追了一遍，核对图是 32 采样，Blender 打印 <code>Time: 01:20.63</code>，文件是 <code>samples/sample-002/render-caustic.png</code>。图集 768×616，非零像素 115120，三通道最大值 21.54、18.69、19.36，平均值 0.084、0.079、0.071。这张 32 采样图里，地面一块平均 121、99 百分位 214，左墙一块平均 81、99 百分位 181，雕像身体平均 92。朝向镜头的脸仍在阴影里，火炬一侧仍是亮的。</p>
+
+  <figure>
+    <img src="assets/20261204-0516-caustic-lines/render-a.png" alt="旧配方搬到新开口后的全图">
+    <figcaption>A 的全图，16 采样。开口位置对了，亮带仍然很宽。</figcaption>
+  </figure>
+  <figure>
+    <img src="assets/20261204-0516-caustic-lines/render-c.png" alt="选定的中频焦散全图">
+    <figcaption>写入工程的 C，32 采样。墙上和地面是有芯的亮线。主光仍从画面左侧打来。</figcaption>
+  </figure>
+
+  <p>Lucy 在焦散图里仍是 40×40×72 的体素，雕像表面上的水纹比墙面粗。第 1 到 480 帧的序列没有重算。还没有 3840×2160。</p>
+</body>
+</html>

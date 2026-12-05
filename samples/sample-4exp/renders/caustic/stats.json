@@ -1,0 +1,109 @@
+{
+  "count": 768,
+  "radius": 6.7051,
+  "axis": [
+    2.13091626,
+    -2.13091626
+  ],
+  "floor_mean": 0.098869,
+  "wall_mean": 0.02646,
+  "schemes": [
+    {
+      "id": "three-suns",
+      "seconds": 17.01,
+      "floor_mean": 0.021985,
+      "wall_mean": 0.004678,
+      "sources": [
+        {
+          "name": "sun 1",
+          "watts": 340.0,
+          "landed": 13.7254
+        },
+        {
+          "name": "sun 2",
+          "watts": 340.0,
+          "landed": 17.3689
+        },
+        {
+          "name": "sun 3",
+          "watts": 340.0,
+          "landed": 22.2215
+        }
+      ]
+    },
+    {
+      "id": "sun-sky",
+      "seconds": 9.85,
+      "floor_mean": 0.025279,
+      "wall_mean": 0.006865,
+      "sources": [
+        {
+          "name": "sun disk",
+          "watts": 840.0,
+          "landed": 33.9065
+        },
+        {
+          "name": "sky panel",
+          "watts": 160.0,
+          "landed": 29.663
+        }
+      ]
+    },
+    {
+      "id": "lantern",
+      "seconds": 20.03,
+      "floor_mean": 0.040859,
+      "wall_mean": 0.009014,
+      "sources": [
+        {
+          "name": "lantern 1",
+          "watts": 250.0,
+          "landed": 24.0677
+        },
+        {
+          "name": "lantern 2",
+          "watts": 250.0,
+          "landed": 20.944
+        },
+        {
+          "name": "lantern 3",
+          "watts": 250.0,
+          "landed": 27.17
+        },
+        {
+          "name": "lantern 4",
+          "watts": 250.0,
+          "landed": 25.4708
+        }
+      ]
+    },
+    {
+      "id": "g-volume",
+      "seconds": 16.33,
+      "floor_mean": 0.010746,
+      "wall_mean": 0.005904,
+      "sources": [
+        {
+          "name": "lifted Spot",
+          "watts": 673.0769230769231,
+          "landed": 14.1085
+        },
+        {
+          "name": "lifted Spot arm",
+          "watts": 173.07692307692307,
+          "landed": 2.8933
+        },
+        {
+          "name": "lifted Skylight form",
+          "watts": 115.38461538461539,
+          "landed": 11.9726
+        },
+        {
+          "name": "lifted Form fill",
+          "watts": 38.46153846153846,
+          "landed": 1.5867
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "floor_p99": 3.874,
+  "floor_bright": 0.077,
+  "floor_chroma": 0.868,
+  "wall_coherence": 0.607,
+  "floor_coherence": 0.458,
+  "nonzero": 116636,
+  "floor_core": 0.0311,
+  "floor_soft": 0.2921,
+  "floor_mean": 0.252897,
+  "id": "v02-sphere",
+  "seconds": 4.73,
+  "sources": [
+    {
+      "name": "overhead sphere 0.02",
+      "kind": "sphere",
+      "watts": 1000.0,
+      "radius": 0.02,
+      "size": [],
+      "center": [
+        -1.6,
+        1.65,
+        5.85
+      ],
+      "landed": 153.632,
+      "seconds": 4.69
+    }
+  ]
+}

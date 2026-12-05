@@ -1,0 +1,29 @@
+{
+  "floor_p99": 5.193,
+  "floor_bright": 0.053,
+  "floor_chroma": 1.184,
+  "wall_coherence": 0.57,
+  "floor_coherence": 0.587,
+  "nonzero": 115565,
+  "floor_core": 0.0225,
+  "floor_soft": 0.1935,
+  "floor_mean": 0.253008,
+  "id": "p0-point",
+  "seconds": 4.57,
+  "sources": [
+    {
+      "name": "overhead point",
+      "kind": "point",
+      "watts": 1000.0,
+      "radius": 0.0,
+      "size": [],
+      "center": [
+        -1.6,
+        1.65,
+        5.85
+      ],
+      "landed": 153.6722,
+      "seconds": 4.54
+    }
+  ]
+}

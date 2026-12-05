@@ -1,0 +1,150 @@
+{
+  "name": "LUCY | Natural Aged Marble",
+  "material": "LUCY | Natural Aged Marble.001",
+  "object": "Lucy | marmo statuario",
+  "blender": "4.0.2",
+  "read_at": "2026-12-06T01:49+08:00",
+  "mesh_uv": false,
+  "source": {
+    "square": "samples/sample-005/sample-005-square.blend",
+    "round": "samples/sample-005/sample-005-round.blend",
+    "square_sha256": "a39e7aca08c2500bde4bd17cebd6cc00886b903a8ca4f2a71b1657d1528fddc0",
+    "round_sha256": "db8594345467720fe56468c99a992c8ea7f9b2b7f078bd8211e489c22715ed9f",
+    "note": "Numbers were read from both sample 005 blends on 2026-12-06. The two files match. The group was written while building sample 004 and copied into sample 005. This sheet does not modify the blends."
+  },
+  "principled_bsdf": {
+    "node": "Principled BSDF inside the group LUCY | Natural Aged Marble",
+    "inputs": [
+      {"name": "Base Color", "linked": true, "note": "Driven by the group, not a constant."},
+      {"name": "Metallic", "value": 0.0},
+      {"name": "Roughness", "linked": true, "note": "Driven by Socket_4 and Socket_5."},
+      {"name": "IOR", "value": 1.5, "changed": false},
+      {"name": "Alpha", "value": 1.0},
+      {"name": "Normal", "linked": true, "note": "Bump node."},
+      {"name": "Weight", "value": 0.0},
+      {"name": "Subsurface Weight", "value": 0.9, "course_export": 0.032},
+      {"name": "Subsurface Radius", "value": [1.0, 0.4, 0.18], "course_export": [1.0, 0.2, 0.1]},
+      {"name": "Subsurface Scale", "value": 0.008, "unit": "m", "course_export": 0.008, "changed": false},
+      {"name": "Subsurface IOR", "value": 1.4, "changed": false},
+      {"name": "Subsurface Anisotropy", "value": 0.0},
+      {"name": "Specular IOR Level", "value": 0.35, "course_export": 0.5},
+      {"name": "Specular Tint", "value": [1.0, 1.0, 1.0, 1.0]},
+      {"name": "Anisotropic", "value": 0.0},
+      {"name": "Anisotropic Rotation", "value": 0.0},
+      {"name": "Transmission Weight", "value": 0.0, "changed": false},
+      {"name": "Coat Weight", "value": 0.08, "course_export": 0.0},
+      {"name": "Coat Roughness", "value": 0.03, "course_export": 0.03, "changed": false},
+      {"name": "Coat IOR", "value": 1.5},
+      {"name": "Coat Tint", "value": [1.0, 1.0, 1.0, 1.0]},
+      {"name": "Sheen Weight", "value": 0.2, "course_export": 0.0},
+      {"name": "Sheen Roughness", "value": 0.6, "course_export": 0.5},
+      {"name": "Sheen Tint", "value": [0.9, 0.86, 0.78, 1.0], "course_export": [1.0, 1.0, 1.0, 1.0]},
+      {"name": "Emission Color", "value": [1.0, 1.0, 1.0, 1.0]},
+      {"name": "Emission Strength", "value": 0.0, "note": "Caustics are a separate emission outside this group."}
+    ]
+  },
+  "group_inputs": [
+    {
+      "socket": "Socket_0",
+      "label": "底色",
+      "connects_to": "Vector Math",
+      "value": [0.86, 0.83, 0.76],
+      "course_export": [0.8069522380828857, 0.7758222222328186, 0.7083757519721985]
+    },
+    {
+      "socket": "Socket_1",
+      "label": "矿物云反差",
+      "connects_to": "Math.004",
+      "value": 0.06,
+      "course_export": 0.16
+    },
+    {
+      "socket": "Socket_2",
+      "label": "第一层噪声尺度",
+      "connects_to": "Noise Texture Scale",
+      "value": 4.0,
+      "changed": false
+    },
+    {
+      "socket": "Socket_3",
+      "label": "第二层噪声尺度",
+      "connects_to": "Noise Texture.001 Scale",
+      "value": 180.0,
+      "changed": false
+    },
+    {
+      "socket": "Socket_4",
+      "label": "粗糙度中心",
+      "connects_to": "Math.011",
+      "value": 0.33,
+      "course_export": 0.5
+    },
+    {
+      "socket": "Socket_5",
+      "label": "晶体起伏",
+      "connects_to": "Math.010",
+      "value": 0.035,
+      "course_export": 0.1
+    },
+    {
+      "socket": "Socket_6",
+      "label": "凹凸强度",
+      "connects_to": "Bump Strength",
+      "value": 0.08,
+      "course_export": 0.15
+    },
+    {
+      "socket": "Socket_7",
+      "label": "凹凸距离",
+      "connects_to": "Bump Distance",
+      "value": 0.0002,
+      "unit": "m",
+      "course_export": 0.001
+    }
+  ],
+  "internal": {
+    "ambient_occlusion_distance_m": {
+      "node": "Ambient Occlusion",
+      "input": "Distance",
+      "value": 0.008,
+      "course_export": 0.027
+    },
+    "mineral_cloud_multiply": {
+      "node": "Math.006",
+      "operation": "MULTIPLY",
+      "active_input_index": 1,
+      "value": 0.06,
+      "course_export": 0.17,
+      "note": "The 2026-12-04 19:09 analysis page recorded the pre-change factor as 0.16. The course export stores 0.17. The live sample 005 value is 0.06."
+    },
+    "occlusion_lift": {
+      "node": "Math.007",
+      "operation": "ADD",
+      "active_input_index": 0,
+      "value": 0.94,
+      "course_export": 0.83,
+      "darkening": "About 6 percent. The course export addend 0.83 leaves about 17 percent."
+    },
+    "roughness_side_multiply": {
+      "node": "Math.013",
+      "operation": "MULTIPLY",
+      "active_input_index": 1,
+      "value": 0.09,
+      "course_export": 0.09,
+      "changed": false,
+      "linked_input_0_default": 0.03,
+      "note": "Input 0 is linked, so its stored default 0.03 does not affect the shader. The build script wrote 0.03 onto that linked socket. The factor that actually multiplies is input 1, still 0.09."
+    }
+  },
+  "not_written": {
+    "diffuse_roughness": {
+      "requested": 0.25,
+      "reason": "Blender 4.0 Principled BSDF has no Diffuse Roughness socket, so 0.25 was not written."
+    }
+  },
+  "outside_this_group": {
+    "caustic_emission_weight": 0.72,
+    "caustic_rays": ["camera", "glossy"],
+    "note": "Caustic light is a separate Add Shader on the material. It is multiplied by the marble base color and is not part of this Principled setup."
+  }
+}
